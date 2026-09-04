@@ -1,0 +1,61 @@
+:root {
+  --forest-950: #062218;
+  --forest-900: #0b3526;
+  --forest-800: #104a35;
+  --forest-700: #176449;
+  --forest-600: #237d59;
+  --forest-100: #dcefe5;
+  --forest-50: #eff8f2;
+  --gold-700: #8a5a0a;
+  --gold-600: #b57a13;
+  --gold-500: #d7a63c;
+  --gold-200: #f3dfad;
+  --gold-100: #fbf4e3;
+  --ink: #14231c;
+  --muted: #66766d;
+  --canvas: #f5f7f2;
+  --surface: #ffffff;
+  --line: #dbe5dd;
+  --danger: #b42318;
+  --warning: #a6600c;
+  --shadow-soft: 0 14px 34px rgba(14, 49, 34, 0.08);
+  --shadow-lift: 0 20px 55px rgba(14, 49, 34, 0.14);
+  --radius-lg: 1.25rem;
+  --radius-md: 0.9rem;
+  --radius-sm: 0.65rem;
+}
+
+html {
+  background: var(--canvas);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 85% -10%, rgba(215, 166, 60, 0.11), transparent 27rem),
+    var(--canvas);
+  color: var(--ink);
+  font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--gold-200);
+  color: var(--forest-950);
+}
