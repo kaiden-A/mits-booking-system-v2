@@ -1,0 +1,148 @@
+'use client'
+
+import { useState } from 'react'
+import { useCreateNews, useDeleteNews, useNews } from '@/lib/api'
+import { Badge, EmptyState, Icon, PageIntro } from '@/components/ui'
+import { Modal } from '@/components/modal'
+import { useToast } from '@/components/toast'
+import { formatDate } from '@/lib/utils'
+
+const categories = ['Booking', 'Facilities', 'General', 'Event']
+
+export default function AdminNewsPage() {
+  const { data: news = [] } = useNews()
+  const createNews = useCreateNews()
+  const deleteNews = useDeleteNews()
+  const { showToast } = useToast()
+  const [modalOpen, setModalOpen] = useState(false)
+  const [title, setTitle] = useState('')
+  const [category, setCategory] = useState('Booking')
+  const [description, setDescription] = useState('')
+
+  const handlePublish = () => {
+    if (!title.trim() || !description.trim()) {
+      showToast('Complete the notice', 'Title and description are required.', 'error')
+      return
+    }
+    createNews.mutate(
+      { title: title.trim(), description: description.trim(), category },
+      {
+        onSuccess: () => {
+          setModalOpen(false)
+          setTitle('')
+          setCategory('Booking')
+          setDescription('')
+          showToast('Notice published', 'The update is now visible in the campus workspace.')
+        },
+        onError: (error) => showToast('Could not publish', error.message, 'error'),
+      }
+    )
+  }
+
+  const handleDelete = (id: string) => {
+    deleteNews.mutate(id, {
+      onSuccess: () => showToast('Notice deleted', 'The notice is no longer visible to users.'),
+      onError: (error) => showToast('Could not delete', error.message, 'error'),
+    })
+  }
+
+  return (
+    <>
+      <PageIntro
+        eyebrow="Communication"
+        title="Campus notices"
+        subtitle="Publish short updates where people will actually see them before booking."
+        action={
+          <button className="button-primary" type="button" onClick={() => setModalOpen(true)}>
+            <Icon name="fa-plus" /> Publish notice
+          </button>
+        }
+      />
+      {news.length ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          {news.map((item) => (
+            <article key={item.id} className="card flex flex-col p-5">
+              <div className="flex items-center justify-between gap-3">
+                <Badge label={item.category} tone="gold" icon="fa-tag" />
+                <span className="text-[11px] font-bold text-slate-400">
+                  {formatDate(item.createdAt.slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' })}
+                </span>
+              </div>
+              <h2 className="mt-5 text-base font-extrabold tracking-[-0.04em] text-forest-950">{item.title}</h2>
+              <p className="mt-2 flex-1 text-sm leading-6 text-slate-500">{item.description}</p>
+              <button
+                className="button-quiet mt-5 self-start"
+                type="button"
+                disabled={deleteNews.isPending}
+                onClick={() => handleDelete(item.id)}
+              >
+                <Icon name="fa-trash-can" /> Delete notice
+              </button>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <EmptyState title="No notices yet" text="Publish a short update to keep the campus informed." />
+      )}
+      {modalOpen ? (
+        <Modal
+          title="Publish a notice"
+          subtitle="Keep the campus informed with a short, useful update."
+          onClose={() => setModalOpen(false)}
+          footer={
+            <>
+              <button className="button-secondary" type="button" onClick={() => setModalOpen(false)}>
+                Cancel
+              </button>
+              <button className="button-primary" type="button" disabled={createNews.isPending} onClick={handlePublish}>
+                <Icon name="fa-paper-plane" /> Publish notice
+              </button>
+            </>
+          }
+        >
+          <div className="grid gap-4">
+            <div>
+              <label className="form-label" htmlFor="news-title">
+                Title
+              </label>
+              <input
+                className="form-control"
+                id="news-title"
+                placeholder="What should people know?"
+                value={title}
+                onChange={(event) => setTitle(event.target.value)}
+              />
+            </div>
+            <div>
+              <label className="form-label" htmlFor="news-category">
+                Category
+              </label>
+              <select
+                className="form-control"
+                id="news-category"
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+              >
+                {categories.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="form-label" htmlFor="news-description">
+                Description
+              </label>
+              <textarea
+                className="form-control"
+                id="news-description"
+                placeholder="Add the practical details..."
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+              />
+            </div>
+          </div>
+        </Modal>
+      ) : null}
+    </>
+  )
+}

@@ -169,6 +169,16 @@ Target stack: **Neon (Postgres) + FastAPI (backend) + Next.js (frontend) + Zitad
 6. **Data migration**: does the live system have production data to migrate, or a clean start?
 7. **Time slots**: keep as config in DB (`time_slots` table) or hardcoded Python constant like today?
 
+## answers
+
+3. nextjs on vercel and backend on cloud run
+4. **roles** : admin_sekolah, do all admin stuff, and can booking , guru_biasa, do booking like normal, super_admin can do the same thing as admin_sekolah
+5. design what is the best
+6. have live data but dont want to do migrations yet
+7. follow new-mockup as how the new logic works
+
+
+
 1. Prevention (you never see a conflicting slot)
 Overlap rule — overlaps() at client/js/app.js:40:
 aStart < bEnd && bStart < aEnd   // half-open intervals
