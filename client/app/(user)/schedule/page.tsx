@@ -1,23 +1,18 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useDayLane, useVenues } from '@/lib/api'
 import { Badge, EmptyState, Icon, PageIntro } from '@/components/ui'
-import { formatLongDate, fromMinutes, todayMYT, toMinutes } from '@/lib/utils'
+import { formatLongDate, todayMYT, toMinutes } from '@/lib/utils'
 
 export default function SchedulePage() {
   const { data: venues = [] } = useVenues()
   const [venueId, setVenueId] = useState('')
   const [date, setDate] = useState(todayMYT())
 
-  useEffect(() => {
-    if (!venueId && venues.length > 0) {
-      setVenueId(venues[0].id)
-    }
-  }, [venues, venueId])
-
-  const { data: segments = [] } = useDayLane(venueId, date)
-  const venue = venues.find((item) => item.id === venueId)
+  const effectiveVenueId = venueId || venues[0]?.id || ''
+  const { data: segments = [] } = useDayLane(effectiveVenueId, date, !!effectiveVenueId)
+  const venue = venues.find((item) => item.id === effectiveVenueId)
 
   const bookedCount = segments.filter((segment) => segment.type === 'booked').length
   const freeMinutes = segments
@@ -73,7 +68,7 @@ export default function SchedulePage() {
           <select
             className="form-control"
             id="schedule-venue"
-            value={venueId}
+            value={effectiveVenueId}
             onChange={(event) => setVenueId(event.target.value)}
           >
             {venues.map((item) => (

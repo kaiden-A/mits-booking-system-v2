@@ -11,8 +11,6 @@ class VenueOut(CamelModel):
     location: str
     capacity: int
     active: bool
-    key_status: str | None = None
-    key_holder: str | None = None
 
 
 class VenueCreateIn(BaseModel):

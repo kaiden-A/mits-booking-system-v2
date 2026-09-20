@@ -4,6 +4,7 @@ import {
   createSessionToken,
   exchangeCodeForTokens,
   extractRoles,
+  hasAdminRole,
   OrgForbiddenError,
   SESSION_COOKIE,
   verifyIdToken,
@@ -71,7 +72,10 @@ export async function GET(request: NextRequest) {
 
   const sessionToken = await createSessionToken(session)
 
-  const response = NextResponse.redirect(new URL('/dashboard', request.nextUrl))
+  const isAdmin = hasAdminRole(session.roles)
+  const response = NextResponse.redirect(
+    new URL(isAdmin ? '/admin' : '/dashboard', request.nextUrl)
+  )
 
   response.cookies.set(SESSION_COOKIE, sessionToken, {
     httpOnly: true,

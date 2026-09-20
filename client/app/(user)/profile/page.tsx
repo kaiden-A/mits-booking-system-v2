@@ -2,12 +2,10 @@
 
 import { useMe } from '@/lib/api'
 import { Badge, Icon, PageIntro } from '@/components/ui'
-import { useToast } from '@/components/toast'
 import { initials } from '@/lib/utils'
 
 export default function ProfilePage() {
   const { data: me } = useMe()
-  const { showToast } = useToast()
   const roleLabel = me?.roles.includes('super_admin')
     ? 'Super admin'
     : me?.roles.includes('admin_sekolah')
@@ -33,18 +31,6 @@ export default function ProfilePage() {
           <div className="mt-3 flex justify-center">
             <Badge label="Active MITS account" tone="success" icon="fa-circle-check" />
           </div>
-          <button
-            className="button-secondary mt-6 w-full"
-            type="button"
-            onClick={() =>
-              showToast(
-                'Zitadel account centre',
-                'This will open your secure identity settings (password, MFA, sessions).'
-              )
-            }
-          >
-            <Icon name="fa-arrow-up-right-from-square" /> Manage account security
-          </button>
         </section>
         <section className="card p-6">
           <p className="eyebrow">Account information</p>

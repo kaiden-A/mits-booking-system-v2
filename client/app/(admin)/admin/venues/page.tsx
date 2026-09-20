@@ -82,12 +82,6 @@ export default function AdminVenuesPage() {
                     {venue.capacity} <span className="text-xs font-medium text-slate-500">seats</span>
                   </p>
                 </div>
-                <div>
-                  <span className="form-label">Key</span>
-                  <p className="text-sm font-extrabold text-forest-950">
-                    {venue.keyStatus === 'checked_out' ? 'In use' : 'Ready'}
-                  </p>
-                </div>
               </div>
               <button
                 className={`button-${venue.active ? 'secondary' : 'primary'} mt-5 w-full`}

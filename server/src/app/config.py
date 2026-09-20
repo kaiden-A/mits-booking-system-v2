@@ -17,6 +17,13 @@ class Settings(BaseSettings):
     venue_close: str = "23:30"
     school_tz: str = "Asia/Kuala_Lumpur"
 
+    notification_lead_minutes: int = 15
+    email_api: str = ""
+    api_key: str = ""
+    email_from: str = "noreply@mits.edu.my"
+    email_enabled: bool = False
+    internal_secret: str = ""
+
     model_config = {"env_file": ".env", "extra": "ignore"}
 
     @field_validator("zitadel_required_role", "admin_roles", "frontend_origin", mode="before")

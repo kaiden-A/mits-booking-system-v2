@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routers import admin, keys, reservations, users, venues
+from app.routers import admin, internal, notifications, reservations, users, venues
 
 settings = get_settings()
 
@@ -22,9 +22,10 @@ app.add_middleware(
 
 app.include_router(venues.router)
 app.include_router(reservations.router)
-app.include_router(keys.router)
 app.include_router(users.router)
+app.include_router(notifications.router)
 app.include_router(admin.router)
+app.include_router(internal.router)
 
 
 @app.get("/healthz")

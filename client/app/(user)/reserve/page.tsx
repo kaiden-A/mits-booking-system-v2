@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAvailability, useCreateReservations, useVenues } from '@/lib/api'
 import { EmptyState, Icon, PageIntro, SlotButton } from '@/components/ui'
@@ -20,14 +20,9 @@ export default function ReservePage() {
   const createReservations = useCreateReservations()
   const { showToast } = useToast()
 
-  useEffect(() => {
-    if (!venueId && venues.length > 0) {
-      setVenueId(venues[0].id)
-    }
-  }, [venues, venueId])
-
-  const { data: slots = [], isLoading } = useAvailability(venueId, date, duration)
-  const venue = venues.find((item) => item.id === venueId)
+  const effectiveVenueId = venueId || venues[0]?.id || ''
+  const { data: slots = [], isLoading } = useAvailability(effectiveVenueId, date, duration, !!effectiveVenueId)
+  const venue = venues.find((item) => item.id === effectiveVenueId)
 
   const available = slots.filter((slot) => slot.status === 'available')
 
@@ -61,7 +56,7 @@ export default function ReservePage() {
     }
     createReservations.mutate(
       {
-        venueId,
+        venueId: effectiveVenueId,
         date,
         startTimes: selected,
         durationMin: duration,

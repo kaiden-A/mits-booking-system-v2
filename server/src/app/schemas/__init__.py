@@ -1,3 +1,3 @@
-from app.schemas import admin, keys, news, reservations, users, venues
+from app.schemas import admin, news, notifications, reservations, users, venues
 
-__all__ = ["admin", "keys", "news", "reservations", "users", "venues"]
+__all__ = ["admin", "news", "notifications", "reservations", "users", "venues"]

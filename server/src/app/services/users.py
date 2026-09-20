@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from fastapi import HTTPException
@@ -7,16 +8,38 @@ from sqlalchemy.orm import Session
 from app.models.users import User
 from app.services.availability import fmt_time, today_myt
 
+LAST_LOGIN_THROTTLE = timedelta(minutes=10)
 
-def upsert_user(db: Session, sub: str, name: str, email: str, roles: list[str]) -> User:
+
+def upsert_user(
+    db: Session,
+    sub: str,
+    name: str,
+    email: str,
+    roles: list[str],
+    email_verified: bool | None = None,
+) -> User:
     user = db.execute(select(User).where(User.zitadel_sub == sub)).scalar_one_or_none()
     roles_csv = ",".join(roles)
     if user:
-        user.name = name
-        user.email = email
+        if name:
+            user.name = name
+        if email:
+            user.email = email
         user.roles = roles_csv
+        if email_verified is not None:
+            user.email_verified = email_verified
+        if user.last_login_at is None or user.last_login_at < datetime.now(timezone.utc) - LAST_LOGIN_THROTTLE:
+            user.last_login_at = datetime.now(timezone.utc)
     else:
-        user = User(zitadel_sub=sub, name=name, email=email, roles=roles_csv)
+        user = User(
+            zitadel_sub=sub,
+            name=name or "",
+            email=email or "",
+            roles=roles_csv,
+            email_verified=email_verified,
+            last_login_at=datetime.now(timezone.utc),
+        )
         db.add(user)
     db.commit()
     db.refresh(user)

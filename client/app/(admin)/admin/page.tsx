@@ -27,9 +27,9 @@ export default function AdminOverviewPage() {
         }
       />
       <div className="stat-grid mb-7">
-        <StatCard icon="fa-calendar-check" value={data?.totalBookings ?? 0} label="Active bookings" />
+        <StatCard icon="fa-calendar-check" value={data?.totalBookings ?? 0} label="Total bookings" />
         <StatCard icon="fa-building" value={data?.activeVenues ?? 0} label="Active venues" />
-        <StatCard icon="fa-key" value={data?.keysAvailable ?? 0} label="Keys available" />
+        <StatCard icon="fa-signal" value={data?.todayCount ?? 0} label="Bookings today" />
       </div>
       <div className="grid gap-7 xl:grid-cols-[1.3fr_0.7fr]">
         <section className="card p-5 sm:p-7">

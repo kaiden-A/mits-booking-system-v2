@@ -9,10 +9,8 @@ from app.dependencies import UserPrincipal, require_admin
 from app.models.news import News
 from app.models.reservations import Reservation
 from app.models.users import User
-from app.models.venue_keys import KeyHistory, VenueKey
 from app.models.venues import Venue
 from app.schemas.admin import AdminOverviewOut
-from app.schemas.keys import AdminKeysOut, KeyHistoryOut
 from app.schemas.news import NewsIn, NewsOut
 from app.schemas.reservations import AdminReservationOut, MassBookingIn, MassBookingResult
 from app.schemas.users import UserOut, UserStatusIn
@@ -39,9 +37,6 @@ def overview(
     today = availability.today_myt(db)
     total_bookings = db.execute(select(func.count(Reservation.id))).scalar_one()
     active_venues = db.execute(select(func.count(Venue.id)).where(Venue.active.is_(True))).scalar_one()
-    keys_available = db.execute(
-        select(func.count(VenueKey.id)).where(VenueKey.status == "available")
-    ).scalar_one()
 
     today_rows = db.execute(
         select(Reservation, Venue, User)
@@ -55,31 +50,12 @@ def overview(
         select(func.count(Reservation.id)).where(Reservation.booking_date == today)
     ).scalar_one()
 
-    recent = db.execute(
-        select(KeyHistory, Venue.name, User.name)
-        .join(Venue, Venue.id == KeyHistory.venue_id)
-        .join(User, User.id == KeyHistory.user_id)
-        .order_by(KeyHistory.returned_at.desc())
-        .limit(10)
-    ).all()
-
     return {
         "total_bookings": total_bookings,
         "active_venues": active_venues,
-        "keys_available": keys_available,
         "today_count": today_count,
         "today_bookings": [_admin_reservation_out(res, venue, user, today) for res, venue, user in today_rows],
         "venues": list_venues(db),
-        "recent_returns": [
-            {
-                "id": h.id,
-                "venue": venue_name,
-                "holder": holder_name,
-                "taken_at": h.taken_at,
-                "returned_at": h.returned_at,
-            }
-            for h, venue_name, holder_name in recent
-        ],
     }
 
 
@@ -138,8 +114,6 @@ def create_venue(
 ):
     venue = Venue(name=payload.name, location=payload.location, capacity=payload.capacity)
     db.add(venue)
-    db.flush()
-    db.add(VenueKey(venue_id=venue.id))
     db.commit()
     return {
         "id": venue.id,
@@ -147,8 +121,6 @@ def create_venue(
         "location": venue.location,
         "capacity": venue.capacity,
         "active": venue.active,
-        "key_status": "available",
-        "key_holder": None,
     }
 
 
@@ -194,55 +166,6 @@ def admin_update_user(
         "email": user.email,
         "roles": [r for r in user.roles.split(",") if r],
         "is_active": user.is_active,
-    }
-
-
-@router.get("/keys", response_model=AdminKeysOut)
-def admin_keys(
-    db: Annotated[Session, Depends(get_db)] = None,
-    admin: Annotated[UserPrincipal, Depends(require_admin)] = None,
-):
-    total = db.execute(select(func.count(VenueKey.id))).scalar_one()
-    available = db.execute(select(func.count(VenueKey.id)).where(VenueKey.status == "available")).scalar_one()
-
-    key_rows = db.execute(
-        select(VenueKey, Venue.name, User.name)
-        .join(Venue, Venue.id == VenueKey.venue_id)
-        .outerjoin(User, User.id == VenueKey.current_user_id)
-        .order_by(Venue.name)
-    ).all()
-
-    history_rows = db.execute(
-        select(KeyHistory, Venue.name, User.name)
-        .join(Venue, Venue.id == KeyHistory.venue_id)
-        .join(User, User.id == KeyHistory.user_id)
-        .order_by(KeyHistory.returned_at.desc())
-        .limit(50)
-    ).all()
-
-    return {
-        "stats": {"total": total, "available": available, "checked_out": total - available},
-        "keys": [
-            {
-                "id": key.id,
-                "venue_id": key.venue_id,
-                "venue_name": venue_name,
-                "status": key.status,
-                "holder": holder_name,
-                "taken_at": key.taken_at,
-            }
-            for key, venue_name, holder_name in key_rows
-        ],
-        "history": [
-            {
-                "id": h.id,
-                "venue": venue_name,
-                "holder": holder_name,
-                "taken_at": h.taken_at,
-                "returned_at": h.returned_at,
-            }
-            for h, venue_name, holder_name in history_rows
-        ],
     }
 
 

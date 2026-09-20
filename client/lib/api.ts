@@ -10,8 +10,6 @@ export interface Venue {
   location: string
   capacity: number
   active: boolean
-  keyStatus: string | null
-  keyHolder: string | null
 }
 
 export type SlotStatus = 'available' | 'booked' | 'mine' | 'past' | 'inactive' | 'beyond'
@@ -52,33 +50,21 @@ export interface AdminBooking extends Booking {
   userEmail: string
 }
 
-export interface KeyInfo {
+export interface NotificationItem {
   id: string
-  venueId: string
-  venueName: string
-  status: 'available' | 'checked_out'
-  holder: string | null
-  takenAt: string | null
+  bookingId: string
+  type: string
+  title: string
+  message: string
+  scheduledFor: string
+  sentAt: string | null
+  readAt: string | null
+  createdAt: string
 }
 
-export interface KeyHistoryItem {
-  id: string
-  venue: string
-  holder: string
-  takenAt: string
-  returnedAt: string
-}
-
-export interface KeyStats {
-  total: number
-  available: number
-  checkedOut: number
-}
-
-export interface AdminKeys {
-  stats: KeyStats
-  keys: KeyInfo[]
-  history: KeyHistoryItem[]
+export interface NotificationsResponse {
+  items: NotificationItem[]
+  unread: number
 }
 
 export interface NewsItem {
@@ -137,11 +123,9 @@ export interface MassBookingResult {
 export interface AdminOverview {
   totalBookings: number
   activeVenues: number
-  keysAvailable: number
   todayCount: number
   todayBookings: AdminBooking[]
   venues: Venue[]
-  recentReturns: KeyHistoryItem[]
 }
 
 export class ApiError extends Error {
@@ -198,20 +182,22 @@ export function useVenues(activeOnly = false) {
   })
 }
 
-export function useAvailability(venueId: string, date: string, durationMin: number) {
+export function useAvailability(venueId: string, date: string, durationMin: number, enabled = true) {
   return useQuery({
     queryKey: ['availability', venueId, date, durationMin],
     queryFn: () =>
       request<AvailabilitySlot[]>(
         `venues/${venueId}/availability${qs({ date, durationMin })}`
       ),
+    enabled,
   })
 }
 
-export function useDayLane(venueId: string, date: string) {
+export function useDayLane(venueId: string, date: string, enabled = true) {
   return useQuery({
     queryKey: ['dayLane', venueId, date],
     queryFn: () => request<DaySegment[]>(`venues/${venueId}/day${qs({ date })}`),
+    enabled,
   })
 }
 
@@ -219,13 +205,6 @@ export function useMyBookings() {
   return useQuery({
     queryKey: ['myBookings'],
     queryFn: () => request<Booking[]>('me/bookings'),
-  })
-}
-
-export function useKeys() {
-  return useQuery({
-    queryKey: ['keys'],
-    queryFn: () => request<KeyInfo[]>('keys'),
   })
 }
 
@@ -265,27 +244,27 @@ export function useCancelReservation() {
   })
 }
 
-export function useTakeKey() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (venueId: string) =>
-      request<{ success: boolean; msg: string }>(`keys/${venueId}/take`, { method: 'POST' }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['keys'] })
-      queryClient.invalidateQueries({ queryKey: ['venues'] })
-    },
+export function useNotifications() {
+  return useQuery({
+    queryKey: ['notifications'],
+    queryFn: () => request<NotificationsResponse>('me/notifications'),
   })
 }
 
-export function useReturnKey() {
+export function useMarkNotificationRead() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (venueId: string) =>
-      request<{ success: boolean; msg: string }>(`keys/${venueId}/return`, { method: 'POST' }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['keys'] })
-      queryClient.invalidateQueries({ queryKey: ['venues'] })
-    },
+    mutationFn: (id: string) =>
+      request<{ success: boolean }>(`me/notifications/${id}/read`, { method: 'POST' }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
+  })
+}
+
+export function useMarkAllNotificationsRead() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: () => request<{ success: boolean }>('me/notifications/read-all', { method: 'POST' }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notifications'] }),
   })
 }
 
@@ -307,13 +286,6 @@ export function useAdminUsers() {
   return useQuery({
     queryKey: ['adminUsers'],
     queryFn: () => request<UserInfo[]>('admin/users'),
-  })
-}
-
-export function useAdminKeys() {
-  return useQuery({
-    queryKey: ['adminKeys'],
-    queryFn: () => request<AdminKeys>('admin/keys'),
   })
 }
 

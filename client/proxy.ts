@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
-import { ADMIN_ROLES, getSessionFromRequest } from '@/lib/auth'
+import { getSessionFromRequest } from '@/lib/auth'
+import { hasAdminRole } from '@/lib/roles'
 
 const USER_ROUTES = ['/dashboard', '/reserve', '/schedule', '/bookings', '/profile']
 const ADMIN_ROUTES = ['/admin']
@@ -14,18 +15,15 @@ export async function proxy(request: NextRequest) {
   const isLoginRoute = pathname === '/login'
 
   if (isLoginRoute && session) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
+    return NextResponse.redirect(new URL(hasAdminRole(session.roles) ? '/admin' : '/dashboard', request.url))
   }
 
   if ((isUserRoute || isAdminRoute) && !session) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  if (isAdminRoute && session) {
-    const isAdmin = session.roles.some((role) => ADMIN_ROLES.includes(role))
-    if (!isAdmin) {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
-    }
+  if (isAdminRoute && session && !hasAdminRole(session.roles)) {
+    return NextResponse.redirect(new URL('/dashboard', request.url))
   }
 
   return NextResponse.next()

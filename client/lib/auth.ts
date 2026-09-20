@@ -2,6 +2,8 @@ import { createHash, randomBytes } from 'crypto'
 import { SignJWT, createRemoteJWKSet, decodeJwt, jwtVerify } from 'jose'
 import type { NextRequest } from 'next/server'
 
+export { ADMIN_ROLES, hasAdminRole } from './roles'
+
 export const SESSION_COOKIE = 'session'
 
 export interface Session {
@@ -25,8 +27,6 @@ export class OrgForbiddenError extends Error {
     this.name = 'OrgForbiddenError'
   }
 }
-
-export const ADMIN_ROLES = ['admin_sekolah', 'super_admin']
 
 interface Discovery {
   authorization_endpoint: string

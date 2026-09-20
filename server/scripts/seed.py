@@ -1,7 +1,11 @@
-"""Seed dev data: time_slots + venues/users/keys/news/reservations from the mockup.
+"""Seed the database.
 
-Idempotent: skips seeding if the venues table already has rows.
-Usage: uv run python -m scripts.seed
+Without flags: only ensures the time_slots configuration table (safe, idempotent).
+With --dev: also inserts demo users/venues/reservations/keys/news from the mockup.
+
+Usage:
+    uv run python -m scripts.seed            # time_slots only (config)
+    uv run python -m scripts.seed --dev      # + demo data for local development
 """
 
 import sys
@@ -14,12 +18,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from sqlalchemy import select
 
 from app.config import get_settings
-from app.database import SessionLocal, engine
+from app.database import SessionLocal
 from app.models.news import News
 from app.models.reservations import Reservation
 from app.models.time_slots import TimeSlot
 from app.models.users import User
-from app.models.venue_keys import KeyHistory, VenueKey
 from app.models.venues import Venue
 
 NAMESPACE = uuid.UUID("6ba7b811-9dad-11d1-80b4-00c04fd430c8")
@@ -65,17 +68,6 @@ VENUES = [
     ("venue-007", "Perpustakaan", "Block C · Level 2", 50, True),
     ("venue-008", "Surau Utama", "Blok D", 120, True),
     ("venue-009", "Studio Kreatif", "Block C · Level 1", 20, False),
-]
-
-KEYS = [
-    ("venue-001", "available", None),
-    ("venue-002", "checked_out", "user-014"),
-    ("venue-003", "available", None),
-    ("venue-004", "available", None),
-    ("venue-005", "checked_out", "user-018"),
-    ("venue-006", "available", None),
-    ("venue-007", "available", None),
-    ("venue-009", "available", None),
 ]
 
 # (venue, user, date, start, end, reason)
@@ -134,21 +126,9 @@ NEWS = [
     ("Booking window reminder", "Please cancel unused rooms early so other teams can plan around them.", "Booking"),
 ]
 
-KEY_HISTORY = [
-    ("venue-004", "user-018", "2026-09-03 09:00", "2026-09-03 12:00"),
-    ("venue-001", "user-022", "2026-09-02 13:00", "2026-09-02 16:30"),
-    ("venue-005", "user-014", "2026-09-02 08:00", "2026-09-02 12:30"),
-    ("venue-007", "user-024", "2026-08-31 09:15", "2026-08-31 13:00"),
-    ("venue-006", "user-016", "2026-09-01 13:30", "2026-09-01 17:00"),
-]
-
 
 def parse_date(value: str):
     return date.fromisoformat(value)
-
-
-def parse_dt(value: str):
-    return date.fromisoformat(value[:10])
 
 
 def parse_time(value: str):
@@ -157,7 +137,7 @@ def parse_time(value: str):
 
 def seed(db) -> None:
     if db.execute(select(Venue.id).limit(1)).first():
-        print("venues already seeded — skipping")
+        print("venues already seeded — skipping demo data")
         return
 
     users = {label: User(zitadel_sub=f"seed-{label}", name=name, email=email, roles="guru_biasa") for label, name, email in USERS}
@@ -169,17 +149,6 @@ def seed(db) -> None:
     }
     db.add_all(venues.values())
     db.flush()
-
-    for venue_label, status, holder_label in KEYS:
-        db.add(
-            VenueKey(
-                id=uid(f"key-{venue_label}"),
-                venue_id=venues[venue_label].id,
-                status=status,
-                current_user_id=users[holder_label].id if holder_label else None,
-                taken_at=None,
-            )
-        )
 
     reservations = [
         Reservation(
@@ -194,26 +163,24 @@ def seed(db) -> None:
         for venue_label, user_label, day, start, end, reason in RESERVATIONS
     ]
 
-    for venue_label, user_label, taken, returned in KEY_HISTORY:
-        db.add(
-            KeyHistory(
-                id=uid(f"key-history-{venue_label}-{taken}"),
-                venue_id=venues[venue_label].id,
-                user_id=users[user_label].id,
-                taken_at=parse_dt(taken),
-                returned_at=parse_dt(returned),
-            )
-        )
-
     news = [News(id=uid(f"news-{title}"), title=title, description=description, category=category) for title, description, category in NEWS]
 
     db.add_all(reservations + news)
     db.commit()
-    print(f"seeded {len(users)} users, {len(venues)} venues, {len(KEYS)} keys, {len(reservations)} reservations, {len(news)} news, {len(KEY_HISTORY)} key history rows")
+    print(f"seeded {len(users)} users, {len(venues)} venues, {len(reservations)} reservations, {len(news)} news")
 
 
 if __name__ == "__main__":
-    with engine.connect() as conn:
-        seed_time_slots(SessionLocal())
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Seed MITS Booking data")
+    parser.add_argument("--dev", action="store_true", help="insert mockup demo data (for local development)")
+    args = parser.parse_args()
+
     with SessionLocal() as db:
-        seed(db)
+        seed_time_slots(db)
+    if args.dev:
+        with SessionLocal() as db:
+            seed(db)
+    else:
+        print("demo data skipped — pass --dev to seed mockup venues, users, and bookings")

@@ -4,19 +4,15 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models.users import User
-from app.models.venue_keys import VenueKey
 from app.models.venues import Venue
 
 
 def list_venues(db: Session, active_only: bool = False) -> list[dict[str, Any]]:
-    stmt = select(Venue, VenueKey.status, User.name).outerjoin(VenueKey, VenueKey.venue_id == Venue.id).outerjoin(
-        User, User.id == VenueKey.current_user_id
-    )
+    stmt = select(Venue)
     if active_only:
         stmt = stmt.where(Venue.active.is_(True))
     stmt = stmt.order_by(Venue.name)
-    rows = db.execute(stmt).all()
+    venues = db.scalars(stmt).all()
     return [
         {
             "id": v.id,
@@ -24,10 +20,8 @@ def list_venues(db: Session, active_only: bool = False) -> list[dict[str, Any]]:
             "location": v.location,
             "capacity": v.capacity,
             "active": v.active,
-            "key_status": key_status,
-            "key_holder": holder_name,
         }
-        for v, key_status, holder_name in rows
+        for v in venues
     ]
 
 

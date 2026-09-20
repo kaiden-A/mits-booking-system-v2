@@ -20,6 +20,9 @@ JWKS_TTL = 300  # seconds
 DISCOVERY_CACHE: dict = {"doc": None, "fetched_at": 0.0}
 DISCOVERY_TTL = 3600  # seconds
 
+USERINFO_CACHE: dict[str, dict] = {}
+USERINFO_TTL = 900  # seconds
+
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
@@ -88,6 +91,23 @@ def _extract_roles(claims: dict) -> list[str]:
     return sorted(roles)
 
 
+def _get_userinfo(access_token: str, sub: str) -> dict:
+    cached = USERINFO_CACHE.get(sub)
+    if cached and time.time() - cached["fetched_at"] < USERINFO_TTL:
+        return cached["data"]
+    discovery = _get_discovery()
+    resp = httpx.get(
+        discovery["userinfo_endpoint"],
+        headers={"Authorization": f"Bearer {access_token}"},
+        timeout=10,
+    )
+    if resp.status_code >= 400:
+        return {}
+    data = resp.json()
+    USERINFO_CACHE[sub] = {"data": data, "fetched_at": time.time()}
+    return data
+
+
 def verify_token(token: str) -> dict:
     settings = get_settings()
     jwks = PyJWKSet.from_dict(_fetch_jwks())
@@ -102,7 +122,7 @@ def verify_token(token: str) -> dict:
     return payload
 
 
-def _principal_from_payload(payload: dict, db: Session, required: bool = True) -> UserPrincipal:
+def _principal_from_payload(payload: dict, db: Session, token: str, required: bool = True) -> UserPrincipal:
     settings = get_settings()
     roles = _extract_roles(payload)
     if required and not (set(roles) & set(settings.zitadel_required_role)):
@@ -111,8 +131,16 @@ def _principal_from_payload(payload: dict, db: Session, required: bool = True) -
     sub = payload.get("sub") or ""
     name = payload.get("name") or payload.get("preferred_username") or ""
     email = payload.get("email") or ""
+    email_verified = payload.get("email_verified")
 
-    user = upsert_user(db, sub, name, email, roles)
+    if not name or not email:
+        info = _get_userinfo(token, sub)
+        name = name or info.get("name") or info.get("preferred_username") or ""
+        email = email or info.get("email") or ""
+        if email_verified is None:
+            email_verified = info.get("email_verified")
+
+    user = upsert_user(db, sub, name, email, roles, email_verified=email_verified)
     if not user.is_active:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account deactivated")
 
@@ -129,7 +157,7 @@ def get_current_user(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Missing bearer token")
     try:
         payload = verify_token(credentials.credentials)
-        return _principal_from_payload(payload, db)
+        return _principal_from_payload(payload, db, credentials.credentials)
     except jwt.InvalidTokenError as exc:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=f"Invalid token: {exc}") from exc
 
@@ -142,7 +170,7 @@ def get_optional_user(
         return None
     try:
         payload = verify_token(credentials.credentials)
-        return _principal_from_payload(payload, db)
+        return _principal_from_payload(payload, db, credentials.credentials)
     except jwt.InvalidTokenError:
         return None
     except HTTPException:

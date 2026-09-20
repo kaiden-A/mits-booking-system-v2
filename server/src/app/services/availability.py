@@ -34,18 +34,6 @@ def today_myt(db: Session) -> date:
     return db.execute(text("SELECT (CURRENT_TIMESTAMP AT TIME ZONE :tz)::date"), {"tz": settings.school_tz}).scalar_one()
 
 
-def venue_with_key(db: Session, venue: Venue) -> dict[str, Any]:
-    return {
-        "id": venue.id,
-        "name": venue.name,
-        "location": venue.location,
-        "capacity": venue.capacity,
-        "active": venue.active,
-        "key_status": venue.key_status,
-        "key_holder": venue.key_holder,
-    }
-
-
 def list_availability(
     db: Session, venue: Venue, target_date: date, duration_min: int, current_user_id=None
 ) -> list[dict[str, Any]]:

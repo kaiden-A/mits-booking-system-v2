@@ -1,0 +1,12 @@
+{
+  "name": "mits-booking-system-v2",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "npm install --prefix client && uv --directory server sync",
+    "dev": "concurrently -n client,server -c green,blue \"npm run dev --prefix client\" \"uv --directory server run uvicorn app.main:app --reload --port 8000\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
