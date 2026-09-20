@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b3526" />
+    <meta name="description" content="MITS Booking workspace prototype" />
+    <title>MITS Booking | Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              forest: {
+                950: '#062218',
+                900: '#0b3526',
+                800: '#104a35',
+                700: '#176449',
+                600: '#237d59',
+                100: '#dcefe5',
+                50: '#eff8f2'
+              },
+              gold: {
+                700: '#8a5a0a',
+                600: '#b57a13',
+                500: '#d7a63c',
+                200: '#f3dfad',
+                100: '#fbf4e3'
+              },
+              ink: '#14231c',
+              canvas: '#f5f7f2'
+            },
+            fontFamily: {
+              sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['DM Mono', 'ui-monospace', 'monospace']
+            },
+            boxShadow: {
+              soft: '0 14px 34px rgba(14, 49, 34, 0.08)',
+              lift: '0 20px 55px rgba(14, 49, 34, 0.14)'
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/prototype.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div id="app"></div>
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <div id="modal-root"></div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
