@@ -23,26 +23,26 @@ interface NavItem {
 }
 
 const userNavigation: NavItem[] = [
-  { key: 'dashboard', icon: 'fa-house', label: 'Overview', route: '/dashboard' },
-  { key: 'reserve', icon: 'fa-calendar-plus', label: 'Reserve a space', route: '/reserve' },
-  { key: 'schedule', icon: 'fa-table-cells-large', label: 'Check schedule', route: '/schedule' },
-  { key: 'bookings', icon: 'fa-clipboard-list', label: 'My bookings', route: '/bookings' },
-  { key: 'profile', icon: 'fa-user', label: 'Profile', route: '/profile' },
+  { key: 'dashboard', icon: 'fa-house', label: 'Ringkasan', route: '/dashboard' },
+  { key: 'reserve', icon: 'fa-calendar-plus', label: 'Tempah ruang', route: '/reserve' },
+  { key: 'schedule', icon: 'fa-table-cells-large', label: 'Semak jadual', route: '/schedule' },
+  { key: 'bookings', icon: 'fa-clipboard-list', label: 'Tempahan saya', route: '/bookings' },
+  { key: 'profile', icon: 'fa-user', label: 'Profil', route: '/profile' },
 ]
 
 const adminNavigation: NavItem[] = [
-  { key: 'admin', icon: 'fa-chart-line', label: 'Overview', route: '/admin' },
-  { key: 'admin-bookings', icon: 'fa-calendar-check', label: 'Bookings', route: '/admin/bookings' },
-  { key: 'admin-venues', icon: 'fa-building', label: 'Venues', route: '/admin/venues' },
-  { key: 'admin-users', icon: 'fa-users', label: 'Users', route: '/admin/users' },
-  { key: 'admin-news', icon: 'fa-newspaper', label: 'News', route: '/admin/news' },
-  { key: 'admin-inventory', icon: 'fa-boxes-stacked', label: 'Inventory', route: '/admin/inventory' },
+  { key: 'admin', icon: 'fa-chart-line', label: 'Ringkasan', route: '/admin' },
+  { key: 'admin-bookings', icon: 'fa-calendar-check', label: 'Tempahan', route: '/admin/bookings' },
+  { key: 'admin-venues', icon: 'fa-building', label: 'Venue', route: '/admin/venues' },
+  { key: 'admin-users', icon: 'fa-users', label: 'Pengguna', route: '/admin/users' },
+  { key: 'admin-news', icon: 'fa-newspaper', label: 'Berita', route: '/admin/news' },
+  { key: 'admin-inventory', icon: 'fa-boxes-stacked', label: 'Inventori', route: '/admin/inventory' },
 ]
 
 const mobileMoreItems: NavItem[] = [
-  { key: 'profile', icon: 'fa-user', label: 'Profile', route: '/profile' },
-  { key: 'admin-news', icon: 'fa-newspaper', label: 'News', route: '/admin/news' },
-  { key: 'admin-inventory', icon: 'fa-boxes-stacked', label: 'Inventory', route: '/admin/inventory' },
+  { key: 'profile', icon: 'fa-user', label: 'Profil', route: '/profile' },
+  { key: 'admin-news', icon: 'fa-newspaper', label: 'Berita', route: '/admin/news' },
+  { key: 'admin-inventory', icon: 'fa-boxes-stacked', label: 'Inventori', route: '/admin/inventory' },
 ]
 
 function activeKey(pathname: string, admin: boolean): string {
@@ -60,9 +60,9 @@ function activeKey(pathname: string, admin: boolean): string {
 
 function moreItemsFor(admin: boolean, signedInIsAdmin: boolean): NavItem[] {
   if (admin) return mobileMoreItems
-  const items: NavItem[] = [{ key: 'profile', icon: 'fa-user', label: 'Profile', route: '/profile' }]
+  const items: NavItem[] = [{ key: 'profile', icon: 'fa-user', label: 'Profil', route: '/profile' }]
   if (signedInIsAdmin) {
-    items.push({ key: 'admin', icon: 'fa-shield-halved', label: 'Admin workspace', route: '/admin' })
+    items.push({ key: 'admin', icon: 'fa-shield-halved', label: 'Ruang kerja admin', route: '/admin' })
   }
   return items
 }
@@ -93,7 +93,7 @@ function NotificationBell() {
       <button
         className="icon-button"
         type="button"
-        aria-label={`Notifications${unread ? ` (${unread} unread)` : ''}`}
+        aria-label={`Notifikasi${unread ? ` (${unread} belum dibaca)` : ''}`}
         onClick={() => setOpen((value) => !value)}
       >
         <Icon name="fa-bell" />
@@ -106,14 +106,14 @@ function NotificationBell() {
       {open ? (
         <div className="absolute right-0 z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-[var(--line)] bg-white shadow-[var(--shadow-lift)]">
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-            <strong className="text-xs font-extrabold text-forest-950">Notifications</strong>
+            <strong className="text-xs font-extrabold text-forest-950">Notifikasi</strong>
             {unread > 0 ? (
               <button
                 className="text-[10px] font-extrabold text-gold-700 hover:underline"
                 type="button"
                 onClick={() => markAllRead.mutate()}
               >
-                Mark all as read
+                Tanda semua sebagai dibaca
               </button>
             ) : null}
           </div>
@@ -142,7 +142,7 @@ function NotificationBell() {
                 </button>
               ))
             ) : (
-              <p className="px-4 py-8 text-center text-xs text-slate-400">You are all caught up.</p>
+              <p className="px-4 py-8 text-center text-xs text-slate-400">Tiada notifikasi baharu.</p>
             )}
           </div>
         </div>
@@ -169,7 +169,7 @@ export function Shell({
   const [moreOpen, setMoreOpen] = useState(false)
   const navigation = admin ? adminNavigation : userNavigation
   const active = activeKey(pathname, admin)
-  const topSubtitle = admin ? 'Operations and access' : 'Campus spaces, made simple'
+  const topSubtitle = admin ? 'Operasi dan akses' : 'Ruang kampus, dipermudah'
   const avatarLabel = me?.name ? initials(me.name) : 'AR'
   const signedInIsAdmin = hasAdminRole(me?.roles)
 
@@ -180,21 +180,21 @@ export function Shell({
 
   const visibleNav =
     navigation.length > 5
-      ? [...navigation.slice(0, 4), { key: 'more', icon: 'fa-ellipsis', label: 'More', route: '#' } as NavItem]
+      ? [...navigation.slice(0, 4), { key: 'more', icon: 'fa-ellipsis', label: 'Lagi', route: '#' } as NavItem]
       : navigation
 
   return (
     <div className="app-shell">
-      <aside className="sidebar" aria-label="Primary navigation">
+      <aside className="sidebar" aria-label="Navigasi utama">
         <div>
           <Link className="sidebar-brand" href={admin ? '/admin' : '/dashboard'}>
             <span className="brand-mark">M</span>
             <span>
               <strong>MITS Booking</strong>
-              <span>{admin ? 'Admin workspace' : 'School workspace'}</span>
+              <span>{admin ? 'Ruang kerja admin' : 'Ruang kerja sekolah'}</span>
             </span>
           </Link>
-          <p className="nav-label">{admin ? 'Manage' : 'Workspace'}</p>
+          <p className="nav-label">{admin ? 'Urus' : 'Ruang kerja'}</p>
           <nav className="nav-list">
             {navigation.map((item) => (
               <Link
@@ -209,46 +209,46 @@ export function Shell({
           </nav>
           {!admin && signedInIsAdmin ? (
             <>
-              <p className="nav-label mt-8">Manage</p>
+              <p className="nav-label mt-8">Urus</p>
               <nav className="nav-list">
                 <Link className="nav-item" href="/admin">
                   <Icon name="fa-shield-halved" />
-                  <span>Admin workspace</span>
+                  <span>Ruang kerja admin</span>
                 </Link>
               </nav>
             </>
           ) : null}
           {admin ? (
             <>
-              <p className="nav-label mt-8">Workspace</p>
+              <p className="nav-label mt-8">Ruang kerja</p>
               <nav className="nav-list">
                 <Link className="nav-item" href="/dashboard">
                   <Icon name="fa-house" />
-                  <span>Booking workspace</span>
+                  <span>Ruang kerja tempahan</span>
                 </Link>
               </nav>
             </>
           ) : null}
-          <p className="nav-label mt-8">Support</p>
+          <p className="nav-label mt-8">Sokongan</p>
           <nav className="nav-list">
             <button
               className="nav-item w-full"
               type="button"
-              onClick={() => showToast('Need a hand?', 'Contact the school technician for account or venue support.')}
+              onClick={() => showToast('Perlu bantuan?', 'Hubungi juruteknik sekolah untuk sokongan akaun atau venue.')}
             >
               <Icon name="fa-circle-question" />
-              <span>Help centre</span>
+              <span>Pusat bantuan</span>
             </button>
             <a className="nav-item" href="/api/auth/logout">
               <Icon name="fa-arrow-right-from-bracket" />
-              <span>Sign out</span>
+              <span>Log keluar</span>
             </a>
           </nav>
         </div>
         <p className="sidebar-footer">
           MITS · Alam Impian Klang
           <br />
-          <span className="mono">workspace / 2026</span>
+          <span className="mono">ruang kerja / 2026</span>
         </p>
       </aside>
       <div className="main-wrap">
@@ -259,7 +259,7 @@ export function Shell({
           </div>
           <div className="topbar-actions">
             <NotificationBell />
-            <Link className="avatar" href={admin ? '/admin/users' : '/profile'} aria-label="Open profile">
+            <Link className="avatar" href={admin ? '/admin/users' : '/profile'} aria-label="Buka profil">
               {avatarLabel}
             </Link>
           </div>
@@ -268,7 +268,7 @@ export function Shell({
           {children}
         </main>
       </div>
-      <nav className="mobile-nav" aria-label="Mobile navigation">
+      <nav className="mobile-nav" aria-label="Navigasi mudah alih">
         {visibleNav.map((item) =>
           item.route === '#' ? (
             <button
@@ -283,15 +283,15 @@ export function Shell({
           ) : (
             <Link key={item.key} href={item.route} className={active === item.key ? 'active' : ''}>
               <Icon name={item.icon} />
-              <span>{item.label.replace(' a space', '')}</span>
+              <span>{item.label}</span>
             </Link>
           )
         )}
       </nav>
       {moreOpen ? (
         <Modal
-          title="More workspace tools"
-          subtitle="Everything else is still one tap away."
+          title="Alat ruang kerja lain"
+          subtitle="Semua yang lain masih satu ketikan jauhnya."
           onClose={() => setMoreOpen(false)}
         >
           <div className="grid gap-2">

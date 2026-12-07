@@ -7,7 +7,14 @@ import { Modal } from '@/components/modal'
 import { useToast } from '@/components/toast'
 import { formatDate } from '@/lib/utils'
 
-const categories = ['Booking', 'Facilities', 'General', 'Event']
+const categoryLabels: Record<string, string> = {
+  Booking: 'Tempahan',
+  Facilities: 'Kemudahan',
+  General: 'Umum',
+  Event: 'Acara',
+}
+
+const categories = Object.keys(categoryLabels)
 
 export default function AdminNewsPage() {
   const { data: news = [] } = useNews()
@@ -21,7 +28,7 @@ export default function AdminNewsPage() {
 
   const handlePublish = () => {
     if (!title.trim() || !description.trim()) {
-      showToast('Complete the notice', 'Title and description are required.', 'error')
+      showToast('Lengkapkan notis', 'Tajuk dan penerangan diperlukan.', 'error')
       return
     }
     createNews.mutate(
@@ -32,29 +39,29 @@ export default function AdminNewsPage() {
           setTitle('')
           setCategory('Booking')
           setDescription('')
-          showToast('Notice published', 'The update is now visible in the campus workspace.')
+          showToast('Notis diterbitkan', 'Kemas kini kini kelihatan di ruang kerja kampus.')
         },
-        onError: (error) => showToast('Could not publish', error.message, 'error'),
+        onError: (error) => showToast('Tidak dapat menerbitkan', error.message, 'error'),
       }
     )
   }
 
   const handleDelete = (id: string) => {
     deleteNews.mutate(id, {
-      onSuccess: () => showToast('Notice deleted', 'The notice is no longer visible to users.'),
-      onError: (error) => showToast('Could not delete', error.message, 'error'),
+      onSuccess: () => showToast('Notis dipadam', 'Notis tidak lagi kelihatan kepada pengguna.'),
+      onError: (error) => showToast('Tidak dapat memadam', error.message, 'error'),
     })
   }
 
   return (
     <>
       <PageIntro
-        eyebrow="Communication"
-        title="Campus notices"
-        subtitle="Publish short updates where people will actually see them before booking."
+        eyebrow="Komunikasi"
+        title="Notis kampus"
+        subtitle="Terbitkan kemas kini ringkas di tempat orang benar-benar melihatnya sebelum menempah."
         action={
           <button className="button-primary" type="button" onClick={() => setModalOpen(true)}>
-            <Icon name="fa-plus" /> Publish notice
+            <Icon name="fa-plus" /> Terbitkan notis
           </button>
         }
       />
@@ -63,7 +70,7 @@ export default function AdminNewsPage() {
           {news.map((item) => (
             <article key={item.id} className="card flex flex-col p-5">
               <div className="flex items-center justify-between gap-3">
-                <Badge label={item.category} tone="gold" icon="fa-tag" />
+                <Badge label={categoryLabels[item.category] ?? item.category} tone="gold" icon="fa-tag" />
                 <span className="text-[11px] font-bold text-slate-400">
                   {formatDate(item.createdAt.slice(0, 10), { day: 'numeric', month: 'short', year: 'numeric' })}
                 </span>
@@ -76,26 +83,26 @@ export default function AdminNewsPage() {
                 disabled={deleteNews.isPending}
                 onClick={() => handleDelete(item.id)}
               >
-                <Icon name="fa-trash-can" /> Delete notice
+                <Icon name="fa-trash-can" /> Padam notis
               </button>
             </article>
           ))}
         </div>
       ) : (
-        <EmptyState title="No notices yet" text="Publish a short update to keep the campus informed." />
+        <EmptyState title="Belum ada notis" text="Terbitkan kemas kini ringkas untuk memaklumkan kampus." />
       )}
       {modalOpen ? (
         <Modal
-          title="Publish a notice"
-          subtitle="Keep the campus informed with a short, useful update."
+          title="Terbitkan notis"
+          subtitle="Maklumkan kampus dengan kemas kini ringkas dan berguna."
           onClose={() => setModalOpen(false)}
           footer={
             <>
               <button className="button-secondary" type="button" onClick={() => setModalOpen(false)}>
-                Cancel
+                Batal
               </button>
               <button className="button-primary" type="button" disabled={createNews.isPending} onClick={handlePublish}>
-                <Icon name="fa-paper-plane" /> Publish notice
+                <Icon name="fa-paper-plane" /> Terbitkan notis
               </button>
             </>
           }
@@ -103,19 +110,19 @@ export default function AdminNewsPage() {
           <div className="grid gap-4">
             <div>
               <label className="form-label" htmlFor="news-title">
-                Title
+                Tajuk
               </label>
               <input
                 className="form-control"
                 id="news-title"
-                placeholder="What should people know?"
+                placeholder="Apa yang perlu orang tahu?"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
               />
             </div>
             <div>
               <label className="form-label" htmlFor="news-category">
-                Category
+                Kategori
               </label>
               <select
                 className="form-control"
@@ -124,18 +131,20 @@ export default function AdminNewsPage() {
                 onChange={(event) => setCategory(event.target.value)}
               >
                 {categories.map((item) => (
-                  <option key={item}>{item}</option>
+                  <option key={item} value={item}>
+                    {categoryLabels[item]}
+                  </option>
                 ))}
               </select>
             </div>
             <div>
               <label className="form-label" htmlFor="news-description">
-                Description
+                Penerangan
               </label>
               <textarea
                 className="form-control"
                 id="news-description"
-                placeholder="Add the practical details..."
+                placeholder="Tambah butiran praktikal..."
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
               />

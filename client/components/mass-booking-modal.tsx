@@ -28,15 +28,15 @@ export function MassBookingModal({
 
   const handleSubmit = () => {
     if (!userId) {
-      showToast('Choose who to book for', 'Pick the person this booking belongs to.', 'error')
+      showToast('Pilih untuk siapa tempahan dibuat', 'Pilih pengguna yang memiliki tempahan ini.', 'error')
       return
     }
     if (!reason.trim()) {
-      showToast('Add a reason', 'Tell the team what these blocks are for.', 'error')
+      showToast('Tambah sebab', 'Beritahu pasukan tujuan blok ini.', 'error')
       return
     }
     if (endDate < startDate) {
-      showToast('Check the date range', 'The end date must be after the start date.', 'error')
+      showToast('Semak julat tarikh', 'Tarikh tamat mesti selepas tarikh mula.', 'error')
       return
     }
     massBooking.mutate(
@@ -52,14 +52,14 @@ export function MassBookingModal({
         onSuccess: (result) => {
           onClose()
           showToast(
-            'Date range created',
-            `${result.createdCount} ${duration}-minute blocks were added to the booking register${
-              result.conflictCount ? `. ${result.conflictCount} conflicts kept as-is.` : '.'
+            'Julat tarikh dicipta',
+            `${result.createdCount} blok ${duration} minit telah ditambah ke daftar tempahan${
+              result.conflictCount ? `. ${result.conflictCount} konflik dikekalkan.` : '.'
             }`
           )
         },
         onError: (error) => {
-          showToast('Could not create bookings', error.message, 'error')
+          showToast('Tidak dapat mencipta tempahan', error.message, 'error')
         },
       }
     )
@@ -67,13 +67,13 @@ export function MassBookingModal({
 
   return (
     <Modal
-      title="Create a recurring booking"
-      subtitle="Reserve blocks in a venue across a date range."
+      title="Cipta tempahan berulang"
+      subtitle="Tempah blok di sesuatu venue merentas julat tarikh."
       onClose={onClose}
       footer={
         <>
           <button className="button-secondary" type="button" onClick={onClose}>
-            Cancel
+            Batal
           </button>
           <button
             className="button-primary"
@@ -81,7 +81,7 @@ export function MassBookingModal({
             disabled={massBooking.isPending}
             onClick={handleSubmit}
           >
-            <Icon name="fa-calendar-plus" /> Create bookings
+            <Icon name="fa-calendar-plus" /> Cipta tempahan
           </button>
         </>
       }
@@ -89,7 +89,7 @@ export function MassBookingModal({
       <div className="grid gap-4">
         <div>
           <label className="form-label" htmlFor="mass-user">
-            Book for
+            Tempah untuk
           </label>
           <select
             className="form-control"
@@ -97,7 +97,7 @@ export function MassBookingModal({
             value={userId}
             onChange={(event) => setUserId(event.target.value)}
           >
-            <option value="">Choose a person</option>
+            <option value="">Pilih pengguna</option>
             {users.map((user) => (
               <option key={user.id} value={user.id}>
                 {user.name} · {user.email}
@@ -115,7 +115,7 @@ export function MassBookingModal({
             value={selectedVenueId}
             onChange={(event) => setSelectedVenueId(event.target.value)}
           >
-            <option value="">Choose a venue</option>
+            <option value="">Pilih venue</option>
             {venues.map((venue) => (
               <option key={venue.id} value={venue.id}>
                 {venue.name}
@@ -125,7 +125,7 @@ export function MassBookingModal({
         </div>
         <div>
           <label className="form-label" htmlFor="mass-duration">
-            Duration per block
+            Tempoh setiap blok
           </label>
           <select
             className="form-control"
@@ -143,7 +143,7 @@ export function MassBookingModal({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="form-label" htmlFor="mass-start">
-              From
+              Dari
             </label>
             <input
               className="form-control"
@@ -156,7 +156,7 @@ export function MassBookingModal({
           </div>
           <div>
             <label className="form-label" htmlFor="mass-end">
-              To
+              Hingga
             </label>
             <input
               className="form-control"
@@ -170,18 +170,18 @@ export function MassBookingModal({
         </div>
         <div>
           <label className="form-label" htmlFor="mass-reason">
-            Reason
+            Sebab
           </label>
           <input
             className="form-control"
             id="mass-reason"
-            placeholder="e.g. Exam week preparation"
+            placeholder="cth. Persediaan minggu peperiksaan"
             value={reason}
             onChange={(event) => setReason(event.target.value)}
           />
         </div>
         <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
-          Existing bookings are kept and reported as conflicts. Blocks that would end after 23:30 are skipped.
+          Tempahan sedia ada dikekalkan dan dilaporkan sebagai konflik. Blok yang akan tamat selepas 23:30 dilangkau.
         </p>
       </div>
     </Modal>

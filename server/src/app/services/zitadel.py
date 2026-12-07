@@ -77,6 +77,9 @@ class ZitadelClient:
             "nonce": nonce,
             "code_challenge": code_challenge,
             "code_challenge_method": "S256",
+            # Request Malay from the hosted login. Zitadel falls back to its
+            # default language until Malay custom texts are configured.
+            "ui_locales": "ms",
         }
         return f"{self.discovery()['authorization_endpoint']}?{urlencode(params)}"
 
@@ -93,34 +96,48 @@ class ZitadelClient:
             raise ZitadelError(f"token exchange failed ({response.status_code}): {response.text}")
         return response.json()
 
-    def verify_id_token(self, id_token: str, *, nonce: str) -> dict:
+    def _signing_key(self, token: str):
         key_set = self.jwks if self.jwks is not None else self._fetch_jwks()
         try:
-            kid = jwt.get_unverified_header(id_token).get("kid")
+            kid = jwt.get_unverified_header(token).get("kid")
         except jwt.PyJWTError as exc:
-            raise ZitadelError(f"malformed id_token: {exc}") from exc
+            raise ZitadelError(f"malformed token: {exc}") from exc
         try:
             parsed = jwt.PyJWKSet.from_dict(key_set)
-            key = parsed[kid] if kid else parsed.keys[0]
+            return parsed[kid] if kid else parsed.keys[0]
         except (jwt.PyJWTError, KeyError, IndexError) as exc:
             raise ZitadelError(f"unknown signing key: {exc}") from exc
 
+    def _decode(self, token: str, *, verify_audience: bool) -> dict:
+        key = self._signing_key(token)
         algorithms = self.discovery().get("id_token_signing_alg_values_supported") or ["RS256"]
+        options = {"require": ["exp", "iat", "sub", "iss"], "verify_aud": verify_audience}
         try:
-            claims = jwt.decode(
-                id_token,
+            return jwt.decode(
+                token,
                 key.key,
                 algorithms=[alg for alg in algorithms if alg != "none"],
-                audience=self.client_id,
+                audience=self.client_id if verify_audience else None,
                 issuer=self.issuer.rstrip("/"),
-                options={"require": ["exp", "iat", "sub", "aud", "iss"]},
+                options=options,
                 leeway=CLOCK_SKEW_SECONDS,
             )
         except jwt.PyJWTError as exc:
-            raise ZitadelError(f"id_token rejected: {exc}") from exc
+            raise ZitadelError(f"token rejected: {exc}") from exc
+
+    def verify_id_token(self, id_token: str, *, nonce: str) -> dict:
+        claims = self._decode(id_token, verify_audience=True)
         if claims.get("nonce") != nonce:
             raise ZitadelError("nonce mismatch")
         return claims
+
+    def verify_access_token(self, access_token: str) -> dict:
+        """Fallback for apps that put project roles in the access token only.
+
+        Signature, issuer and expiry are verified; audience is not required
+        because Zitadel may scope it to the project instead of the client.
+        """
+        return self._decode(access_token, verify_audience=False)
 
     def end_session_url(self, *, post_logout_redirect_uri: str | None = None) -> str:
         endpoint = self.discovery()["end_session_endpoint"]

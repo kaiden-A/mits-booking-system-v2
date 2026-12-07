@@ -10,19 +10,19 @@ import { safeNext } from '@/lib/utils'
 const errorFromParams = (params: URLSearchParams) => {
   switch (params.get('error')) {
     case 'access_denied':
-      return 'Sign in was cancelled or not allowed.'
+      return 'Log masuk dibatalkan atau tidak dibenarkan.'
     case 'invalid_state':
-      return 'Sign in failed. Please try again.'
+      return 'Log masuk gagal. Sila cuba lagi.'
     case 'token_exchange_failed':
-      return 'Could not complete sign in. Please try again.'
+      return 'Tidak dapat melengkapkan log masuk. Sila cuba lagi.'
     case 'invalid_token':
-      return 'Sign in verification failed. Please try again.'
+      return 'Pengesahan log masuk gagal. Sila cuba lagi.'
     case 'forbidden':
-      return 'Your account does not have access to this workspace.'
+      return 'Akaun anda tiada akses ke ruang kerja ini.'
     case 'inactive':
-      return 'This account has been disabled.'
+      return 'Akaun ini telah dinyahaktifkan.'
     default:
-      return params.get('error') ? 'Sign in failed. Please try again.' : ''
+      return params.get('error') ? 'Log masuk gagal. Sila cuba lagi.' : ''
   }
 }
 
@@ -34,7 +34,7 @@ function LoginContent() {
 
   const [checking, setChecking] = useState(true)
 
-  // Reuse an existing session instead of round-tripping through Zitadel.
+  // Guna semula sesi sedia ada tanpa melalui Zitadel sekali lagi.
   useEffect(() => {
     let cancelled = false
     void fetch('/api/me')
@@ -70,30 +70,30 @@ function LoginContent() {
             <div>
               <strong className="block text-sm">MITS Booking</strong>
               <span className="block text-[10px] uppercase tracking-[0.18em] text-emerald-200/70">
-                Campus workspace
+                Ruang kerja kampus
               </span>
             </div>
           </div>
           <div className="mt-28 max-w-lg">
-            <p className="eyebrow">A calmer way to book</p>
+            <p className="eyebrow">Cara tempahan yang lebih tenang</p>
             <h1 className="mt-3 text-5xl font-extrabold leading-[1.03] tracking-[-0.07em] text-white">
-              Make room for the work that matters.
+              Berikan ruang untuk kerja yang penting.
             </h1>
             <p className="mt-6 max-w-md text-sm leading-7 text-emerald-100/70">
-              One shared place for MITS teams to find a space, check the schedule, and keep the day
-              moving.
+              Satu tempat dikongsi untuk pasukan MITS mencari ruang, menyemak jadual, dan memastikan hari
+              berjalan lancar.
             </p>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 text-xs text-emerald-100/60">
           <span>
-            <strong className="block text-2xl text-gold-500">9</strong>spaces
+            <strong className="block text-2xl text-gold-500">9</strong>ruang
           </span>
           <span>
-            <strong className="block text-2xl text-gold-500">07:30</strong>first slot
+            <strong className="block text-2xl text-gold-500">07:30</strong>slot pertama
           </span>
           <span>
-            <strong className="block text-2xl text-gold-500">15m</strong>flexible blocks
+            <strong className="block text-2xl text-gold-500">15 min</strong>blok fleksibel
           </span>
         </div>
       </section>
@@ -104,14 +104,14 @@ function LoginContent() {
             <div>
               <strong className="block text-sm text-forest-950">MITS Booking</strong>
               <span className="block text-[10px] uppercase tracking-[0.18em] text-slate-500">
-                Campus workspace
+                Ruang kerja kampus
               </span>
             </div>
           </div>
-          <p className="eyebrow">Welcome back</p>
-          <h1 className="page-heading mt-2">Your spaces, in one place.</h1>
+          <p className="eyebrow">Selamat kembali</p>
+          <h1 className="page-heading mt-2">Ruang anda, di satu tempat.</h1>
           <p className="page-subtitle">
-            Continue with your MITS account to see availability and manage bookings.
+            Teruskan dengan akaun MITS anda untuk melihat ketersediaan dan mengurus tempahan.
           </p>
           {error ? (
             <p className="mt-4 rounded-lg bg-amber-50 p-3 text-xs font-bold text-amber-900" role="alert">
@@ -119,17 +119,17 @@ function LoginContent() {
             </p>
           ) : null}
           {checking ? (
-            <p className="mt-8 text-xs font-bold text-slate-500">Checking your session…</p>
+            <p className="mt-8 text-xs font-bold text-slate-500">Menyemak sesi anda…</p>
           ) : (
             <a className="button-primary mt-8 w-full" href={loginHref}>
               <i className="fa-solid fa-arrow-right-to-bracket" aria-hidden="true" />
-              Continue with MITS account
+              Teruskan dengan akaun MITS
             </a>
           )}
           <p className="mt-8 text-center text-xs leading-6 text-slate-500">
-            Authentication is handled by Zitadel.
+            Pengesahan dikendalikan oleh Zitadel.
             <br />
-            Need help? Contact the school technician.
+            Perlu bantuan? Hubungi juruteknik sekolah.
           </p>
         </div>
       </main>

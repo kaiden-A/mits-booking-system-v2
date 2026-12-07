@@ -32,7 +32,7 @@ export function Modal({ title, subtitle, onClose, children, footer }: ModalProps
             <h2 id="modal-title">{title}</h2>
             <p>{subtitle}</p>
           </div>
-          <button className="icon-button" type="button" aria-label="Close dialog" onClick={onClose}>
+          <button className="icon-button" type="button" aria-label="Tutup dialog" onClick={onClose}>
             <i className="fa-solid fa-xmark" aria-hidden="true" />
           </button>
         </div>

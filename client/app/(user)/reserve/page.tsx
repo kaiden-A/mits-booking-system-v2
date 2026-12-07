@@ -31,9 +31,9 @@ export default function ReservePage() {
     const afternoon = available.filter((slot) => toMinutes(slot.start) >= 720 && toMinutes(slot.start) < 1080)
     const evening = available.filter((slot) => toMinutes(slot.start) >= 1080)
     return [
-      ['Morning', morning],
-      ['Afternoon', afternoon],
-      ['Evening', evening],
+      ['Pagi', morning],
+      ['Tengah hari', afternoon],
+      ['Malam', evening],
     ] as const
   }, [available])
 
@@ -47,11 +47,11 @@ export default function ReservePage() {
 
   const handleSubmit = () => {
     if (!reason.trim()) {
-      showToast('Add a reason', 'Tell your team what this space is needed for.', 'error')
+      showToast('Tambah sebab', 'Beritahu pasukan anda tujuan ruang ini diperlukan.', 'error')
       return
     }
     if (selected.length === 0) {
-      showToast('Choose a start time', 'Pick at least one block to continue.', 'error')
+      showToast('Pilih masa mula', 'Pilih sekurang-kurangnya satu blok untuk meneruskan.', 'error')
       return
     }
     createReservations.mutate(
@@ -69,8 +69,8 @@ export default function ReservePage() {
               .map((conflict) => timeRange(conflict.start, conflict.end))
               .join(', ')
             showToast(
-              'Time just became unavailable',
-              `${blocked} is already booked. Choose another start time.`,
+              'Masa baru sahaja tidak tersedia',
+              `${blocked} telah ditempah. Pilih masa mula lain.`,
               'error'
             )
             const conflictingStarts = new Set(result.conflicts.map((conflict) => conflict.start))
@@ -78,11 +78,11 @@ export default function ReservePage() {
             return
           }
           const count = result.created.length
-          showToast('Booking confirmed', `${count} block${count === 1 ? '' : 's'} added to your calendar.`)
+          showToast('Tempahan disahkan', `${count} blok ditambah ke kalendar anda.`)
           router.push('/bookings')
         },
         onError: (error) => {
-          showToast('Booking failed', error.message, 'error')
+          showToast('Tempahan gagal', error.message, 'error')
         },
       }
     )
@@ -90,14 +90,14 @@ export default function ReservePage() {
 
   let gridMarkup: React.ReactNode
   if (!venue?.active) {
-    gridMarkup = <EmptyState title="Venue is paused" text={`${venue?.name ?? 'This venue'} is not accepting bookings right now. Ask the school technician if you expected it to be available.`} />
+    gridMarkup = <EmptyState title="Venue dijeda" text={`${venue?.name ?? 'Venue ini'} tidak menerima tempahan sekarang. Hubungi juruteknik sekolah jika anda menjangka ia tersedia.`} />
   } else if (date < initialDate) {
-    gridMarkup = <EmptyState title="Pick a future date" text="Availability only covers today and upcoming days." />
+    gridMarkup = <EmptyState title="Pilih tarikh akan datang" text="Ketersediaan hanya meliputi hari ini dan hari akan datang." />
   } else if (!available.length && !isLoading) {
     gridMarkup = (
       <EmptyState
-        title="Nothing fits this duration"
-        text={`No ${duration}-minute block fits around existing bookings on ${formatLongDate(date)}. Try a shorter duration or another day.`}
+        title="Tiada blok yang sesuai untuk tempoh ini"
+        text={`Tiada blok ${duration} minit yang sesuai dengan tempahan sedia ada pada ${formatLongDate(date)}. Cuba tempoh lebih pendek atau hari lain.`}
       />
     )
   } else {
@@ -105,14 +105,14 @@ export default function ReservePage() {
       <>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="eyebrow">Start times</p>
-            <h2 className="mt-1 text-lg font-extrabold tracking-[-0.04em] text-forest-950">Blocks that fit</h2>
+            <p className="eyebrow">Masa mula</p>
+            <h2 className="mt-1 text-lg font-extrabold tracking-[-0.04em] text-forest-950">Blok yang sesuai</h2>
             <p className="mt-1 text-xs text-slate-500">
-              {venue?.name ?? 'Select a venue'} · {formatLongDate(date)} · {duration} minutes
+              {venue?.name ?? 'Pilih venue'} · {formatLongDate(date)} · {duration} minit
             </p>
           </div>
           <button className="button-secondary" type="button" onClick={selectAll} disabled={available.length === 0}>
-            <Icon name="fa-check-double" /> Select all available
+            <Icon name="fa-check-double" /> Pilih semua yang tersedia
           </button>
         </div>
         {groups.map(([label, rows]) => (
@@ -120,7 +120,7 @@ export default function ReservePage() {
             <div className="mb-2 flex items-center justify-between">
               <h3 className="text-xs font-extrabold uppercase tracking-[0.1em] text-forest-800">{label}</h3>
               <span className="text-[10px] font-bold text-slate-400">
-                {rows.length} start{rows.length === 1 ? '' : 's'} available
+                {rows.length} masa mula tersedia
               </span>
             </div>
             <div className="availability-grid">
@@ -145,9 +145,9 @@ export default function ReservePage() {
   return (
     <>
       <PageIntro
-        eyebrow="New booking"
-        title="Reserve a space"
-        subtitle="Start with the venue and date, then choose how long your session runs. Only start times that fit are shown."
+        eyebrow="Tempahan baharu"
+        title="Tempah ruang"
+        subtitle="Mulakan dengan venue dan tarikh, kemudian pilih tempoh sesi anda. Hanya masa mula yang sesuai dipaparkan."
       />
       <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.45fr)_minmax(17rem,0.55fr)]">
         <section className="card p-5 sm:p-7">
@@ -165,18 +165,18 @@ export default function ReservePage() {
                   setSelected([])
                 }}
               >
-                <option value="">Choose a venue</option>
+                <option value="">Pilih venue</option>
                 {venues.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.name} · {item.capacity} seats
+                    {item.name} · {item.capacity} tempat duduk
                   </option>
                 ))}
               </select>
-              <p className="mt-1.5 text-[11px] text-slate-500">{venue?.location || 'Select a venue to see its location'}</p>
+              <p className="mt-1.5 text-[11px] text-slate-500">{venue?.location || 'Pilih venue untuk melihat lokasinya'}</p>
             </div>
             <div>
               <label className="form-label" htmlFor="reserve-date">
-                Date
+                Tarikh
               </label>
               <input
                 className="form-control"
@@ -193,12 +193,12 @@ export default function ReservePage() {
           </div>
           <div className="my-7 border-t border-slate-100" />
           <div>
-            <p className="eyebrow">Session length</p>
-            <h2 className="mt-1 text-lg font-extrabold tracking-[-0.04em] text-forest-950">How long is your session?</h2>
+            <p className="eyebrow">Tempoh sesi</p>
+            <h2 className="mt-1 text-lg font-extrabold tracking-[-0.04em] text-forest-950">Berapa lama sesi anda?</h2>
             <p className="mt-1 text-xs text-slate-500">
-              Classes are not locked to 30 minutes — pick the length that actually fits your lesson.
+              Kelas tidak terhad kepada 30 minit — pilih tempoh yang benar-benar sesuai dengan pengajaran anda.
             </p>
-            <div className="duration-chips mt-4" role="group" aria-label="Booking duration">
+            <div className="duration-chips mt-4" role="group" aria-label="Tempoh tempahan">
               {durationOptions.map((option) => (
                 <button
                   key={option.value}
@@ -216,25 +216,25 @@ export default function ReservePage() {
             </div>
           </div>
           <div className="my-7 border-t border-slate-100" />
-          {isLoading ? <p className="text-sm text-slate-500">Checking availability…</p> : gridMarkup}
+          {isLoading ? <p className="text-sm text-slate-500">Menyemak ketersediaan…</p> : gridMarkup}
         </section>
         <aside className="summary-card">
-          <h3>Booking summary</h3>
+          <h3>Ringkasan tempahan</h3>
           <div className="mt-2">
             <div className="summary-row">
               <span>Venue</span>
               <strong>{venue?.name ?? '—'}</strong>
             </div>
             <div className="summary-row">
-              <span>Date</span>
+              <span>Tarikh</span>
               <strong>{formatLongDate(date)}</strong>
             </div>
             <div className="summary-row">
-              <span>Duration</span>
-              <strong>{duration} min</strong>
+              <span>Tempoh</span>
+              <strong>{duration} minit</strong>
             </div>
             <div className="summary-row">
-              <span>Blocks selected</span>
+              <span>Blok dipilih</span>
               <strong>{selected.length}</strong>
             </div>
           </div>
@@ -249,12 +249,12 @@ export default function ReservePage() {
           ) : null}
           <div className="mt-5 border-t border-slate-100 pt-4">
             <label className="form-label" htmlFor="reserve-reason">
-              Reason
+              Sebab
             </label>
             <input
               className="form-control"
               id="reserve-reason"
-              placeholder="Tell your team what this space is needed for"
+              placeholder="Beritahu pasukan anda tujuan ruang ini diperlukan"
               value={reason}
               onChange={(event) => setReason(event.target.value)}
             />
@@ -266,10 +266,10 @@ export default function ReservePage() {
             onClick={handleSubmit}
           >
             <Icon name="fa-calendar-check" />
-            {createReservations.isPending ? 'Confirming…' : `Confirm ${selected.length} block${selected.length === 1 ? '' : 's'}`}
+            {createReservations.isPending ? 'Mengesahkan…' : `Sahkan ${selected.length} blok`}
           </button>
           <p className="mt-3 text-center text-[10px] leading-4 text-slate-400">
-            Blocks that end after 23:30 are not offered. Conflicts are caught before you confirm.
+            Blok yang tamat selepas 23:30 tidak ditawarkan. Konflik dikesan sebelum anda mengesahkan.
           </p>
         </aside>
       </div>

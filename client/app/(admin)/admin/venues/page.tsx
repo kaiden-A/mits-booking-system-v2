@@ -21,15 +21,15 @@ export default function AdminVenuesPage() {
       { venueId, active: !active },
       {
         onSuccess: () =>
-          showToast(!active ? 'Venue activated' : 'Venue paused', `The venue is now ${!active ? 'available for booking' : 'hidden from new bookings'}.`),
-        onError: (error) => showToast('Could not update venue', error.message, 'error'),
+          showToast(!active ? 'Venue diaktifkan' : 'Venue dijeda', `Venue kini ${!active ? 'tersedia untuk tempahan' : 'tersembunyi daripada tempahan baharu'}.`),
+        onError: (error) => showToast('Tidak dapat mengemas kini venue', error.message, 'error'),
       }
     )
   }
 
   const handleCreate = () => {
     if (!name.trim() || !location.trim() || !capacity || Number(capacity) < 1) {
-      showToast('Check the details', 'Name, location, and a capacity of at least 1 are required.', 'error')
+      showToast('Semak butiran', 'Nama, lokasi, dan kapasiti sekurang-kurangnya 1 diperlukan.', 'error')
       return
     }
     createVenue.mutate(
@@ -40,9 +40,9 @@ export default function AdminVenuesPage() {
           setName('')
           setLocation('')
           setCapacity('')
-          showToast('Venue added', 'The venue is ready for bookings.')
+          showToast('Venue ditambah', 'Venue sedia untuk tempahan.')
         },
-        onError: (error) => showToast('Could not add venue', error.message, 'error'),
+        onError: (error) => showToast('Tidak dapat menambah venue', error.message, 'error'),
       }
     )
   }
@@ -50,12 +50,12 @@ export default function AdminVenuesPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Facilities"
-        title="Venues"
-        subtitle="Keep every space useful, discoverable, and honest about its current status."
+        eyebrow="Kemudahan"
+        title="Venue"
+        subtitle="Pastikan setiap ruang berguna, mudah ditemui, dan jujur tentang status semasanya."
         action={
           <button className="button-primary" type="button" onClick={() => setModalOpen(true)}>
-            <Icon name="fa-plus" /> Add venue
+            <Icon name="fa-plus" /> Tambah venue
           </button>
         }
       />
@@ -68,7 +68,7 @@ export default function AdminVenuesPage() {
                   <Icon name="fa-building" />
                 </span>
                 <Badge
-                  label={venue.active ? 'Active' : 'Paused'}
+                  label={venue.active ? 'Aktif' : 'Dijeda'}
                   tone={venue.active ? 'success' : 'danger'}
                   icon={venue.active ? 'fa-circle-check' : 'fa-pause'}
                 />
@@ -77,9 +77,9 @@ export default function AdminVenuesPage() {
               <p className="mt-1 text-xs text-slate-500">{venue.location}</p>
               <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4">
                 <div>
-                  <span className="form-label">Capacity</span>
+                  <span className="form-label">Kapasiti</span>
                   <p className="text-sm font-extrabold text-forest-950">
-                    {venue.capacity} <span className="text-xs font-medium text-slate-500">seats</span>
+                    {venue.capacity} <span className="text-xs font-medium text-slate-500">tempat duduk</span>
                   </p>
                 </div>
               </div>
@@ -89,26 +89,26 @@ export default function AdminVenuesPage() {
                 disabled={toggleVenue.isPending}
                 onClick={() => handleToggle(venue.id, venue.active)}
               >
-                <Icon name={venue.active ? 'fa-pause' : 'fa-play'} /> {venue.active ? 'Pause venue' : 'Activate venue'}
+                <Icon name={venue.active ? 'fa-pause' : 'fa-play'} /> {venue.active ? 'Jeda venue' : 'Aktifkan venue'}
               </button>
             </article>
           ))}
         </div>
       ) : (
-        <EmptyState title="No venues yet" text="Add your first venue to start accepting bookings." />
+        <EmptyState title="Belum ada venue" text="Tambah venue pertama anda untuk mula menerima tempahan." />
       )}
       {modalOpen ? (
         <Modal
-          title="Add a venue"
-          subtitle="Give people enough information to choose the right space."
+          title="Tambah venue"
+          subtitle="Berikan maklumat yang cukup supaya orang boleh memilih ruang yang betul."
           onClose={() => setModalOpen(false)}
           footer={
             <>
               <button className="button-secondary" type="button" onClick={() => setModalOpen(false)}>
-                Cancel
+                Batal
               </button>
               <button className="button-primary" type="button" disabled={createVenue.isPending} onClick={handleCreate}>
-                <Icon name="fa-plus" /> Add venue
+                <Icon name="fa-plus" /> Tambah venue
               </button>
             </>
           }
@@ -116,31 +116,31 @@ export default function AdminVenuesPage() {
           <div className="grid gap-4">
             <div>
               <label className="form-label" htmlFor="venue-name">
-                Venue name
+                Nama venue
               </label>
               <input
                 className="form-control"
                 id="venue-name"
-                placeholder="e.g. Library Discussion Room"
+                placeholder="cth. Bilik Perbincangan Perpustakaan"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
               />
             </div>
             <div>
               <label className="form-label" htmlFor="venue-location">
-                Location
+                Lokasi
               </label>
               <input
                 className="form-control"
                 id="venue-location"
-                placeholder="Block · Level"
+                placeholder="Blok · Aras"
                 value={location}
                 onChange={(event) => setLocation(event.target.value)}
               />
             </div>
             <div>
               <label className="form-label" htmlFor="venue-capacity">
-                Capacity
+                Kapasiti
               </label>
               <input
                 className="form-control"

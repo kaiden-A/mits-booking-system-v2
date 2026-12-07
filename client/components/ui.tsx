@@ -108,7 +108,7 @@ export function BookingCard({
         <div className="flex flex-wrap items-center gap-2">
           <h3>{booking.venueName}</h3>
           <Badge
-            label={booking.status === 'completed' ? 'Completed' : 'Confirmed'}
+            label={booking.status === 'completed' ? 'Selesai' : 'Disahkan'}
             tone={booking.status === 'completed' ? 'muted' : 'success'}
             icon={booking.status === 'completed' ? 'fa-clock-rotate-left' : 'fa-circle-check'}
           />
@@ -133,7 +133,7 @@ export function BookingCard({
         <button
           className="button-quiet shrink-0"
           type="button"
-          aria-label={`Manage booking at ${booking.venueName}`}
+          aria-label={`Urus tempahan di ${booking.venueName}`}
           onClick={() => onManage(booking)}
         >
           <Icon name="fa-ellipsis" />
@@ -161,16 +161,16 @@ export function SlotButton({
   const unavailable = ['booked', 'mine', 'past', 'inactive'].includes(status)
   const statusLabel =
     status === 'booked'
-      ? `Booked${owner ? ` · ${owner}` : ''}`
+      ? `Ditempah${owner ? ` · ${owner}` : ''}`
       : status === 'mine'
-        ? 'Your booking'
+        ? 'Tempahan anda'
         : status === 'past'
-          ? 'Past'
+          ? 'Sudah berlalu'
           : status === 'inactive'
-            ? 'Unavailable'
+            ? 'Tidak tersedia'
             : selected
-              ? 'Selected'
-              : 'Available'
+              ? 'Dipilih'
+              : 'Tersedia'
   const statusIcon =
     status === 'booked'
       ? 'fa-lock'

@@ -3,6 +3,7 @@
 import { useAdminUsers, useToggleUser } from '@/lib/api'
 import { Badge, EmptyState, Icon, PageIntro } from '@/components/ui'
 import { useToast } from '@/components/toast'
+import { roleLabel } from '@/lib/roles'
 
 export default function AdminUsersPage() {
   const { data: users = [] } = useAdminUsers()
@@ -15,10 +16,10 @@ export default function AdminUsersPage() {
       {
         onSuccess: () =>
           showToast(
-            !isActive ? 'Access restored' : 'Access deactivated',
-            `${name} is now ${!isActive ? 'active' : 'inactive'}.`
+            !isActive ? 'Akses dipulihkan' : 'Akses dinyahaktifkan',
+            `${name} kini ${!isActive ? 'aktif' : 'tidak aktif'}.`
           ),
-        onError: (error) => showToast('Could not update access', error.message, 'error'),
+        onError: (error) => showToast('Tidak dapat mengemas kini akses', error.message, 'error'),
       }
     )
   }
@@ -26,9 +27,9 @@ export default function AdminUsersPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Access"
-        title="People and permissions"
-        subtitle="Keep access aligned with who is active on campus. Accounts are created through MITS identity (Zitadel)."
+        eyebrow="Akses"
+        title="Pengguna dan kebenaran"
+        subtitle="Pastikan akses selaras dengan siapa yang aktif di kampus. Akaun dicipta melalui identiti MITS (Zitadel)."
       />
       {users.length ? (
         <>
@@ -36,10 +37,10 @@ export default function AdminUsersPage() {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Person</th>
-                  <th>Role</th>
+                  <th>Pengguna</th>
+                  <th>Peranan</th>
                   <th>Status</th>
-                  <th>Action</th>
+                  <th>Tindakan</th>
                 </tr>
               </thead>
               <tbody>
@@ -50,11 +51,11 @@ export default function AdminUsersPage() {
                       <span className="mt-1 block text-[11px] text-slate-500">{user.email}</span>
                     </td>
                     <td>
-                      <Badge label={user.roles[0] ?? 'guru_biasa'} tone="gold" icon="fa-id-badge" />
+                      <Badge label={roleLabel(user.roles[0] ?? 'guru_biasa')} tone="gold" icon="fa-id-badge" />
                     </td>
                     <td>
                       <Badge
-                        label={user.isActive ? 'Active' : 'Deactivated'}
+                        label={user.isActive ? 'Aktif' : 'Dinyahaktifkan'}
                         tone={user.isActive ? 'success' : 'danger'}
                         icon={user.isActive ? 'fa-circle-check' : 'fa-ban'}
                       />
@@ -67,7 +68,7 @@ export default function AdminUsersPage() {
                         onClick={() => handleToggle(user.id, user.name, user.isActive)}
                       >
                         <Icon name={user.isActive ? 'fa-user-slash' : 'fa-user-check'} />{' '}
-                        {user.isActive ? 'Deactivate' : 'Reactivate'}
+                        {user.isActive ? 'Nyahaktifkan' : 'Aktifkan semula'}
                       </button>
                     </td>
                   </tr>
@@ -84,20 +85,20 @@ export default function AdminUsersPage() {
                     <p className="mt-1 break-all text-xs text-slate-500">{user.email}</p>
                   </div>
                   <Badge
-                    label={user.isActive ? 'Active' : 'Deactivated'}
+                    label={user.isActive ? 'Aktif' : 'Dinyahaktifkan'}
                     tone={user.isActive ? 'success' : 'danger'}
                     icon={user.isActive ? 'fa-circle-check' : 'fa-ban'}
                   />
                 </div>
                 <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-                  <Badge label={user.roles[0] ?? 'guru_biasa'} tone="gold" icon="fa-id-badge" />
+                  <Badge label={roleLabel(user.roles[0] ?? 'guru_biasa')} tone="gold" icon="fa-id-badge" />
                   <button
                     className="button-quiet"
                     type="button"
                     onClick={() => handleToggle(user.id, user.name, user.isActive)}
                   >
                     <Icon name={user.isActive ? 'fa-user-slash' : 'fa-user-check'} />{' '}
-                    {user.isActive ? 'Deactivate' : 'Reactivate'}
+                    {user.isActive ? 'Nyahaktifkan' : 'Aktifkan semula'}
                   </button>
                 </div>
               </article>
@@ -106,8 +107,8 @@ export default function AdminUsersPage() {
         </>
       ) : (
         <EmptyState
-          title="No people yet"
-          text="People appear here after their first sign-in with a MITS identity account."
+          title="Belum ada pengguna"
+          text="Pengguna akan muncul di sini selepas log masuk pertama dengan akaun identiti MITS."
         />
       )}
     </>

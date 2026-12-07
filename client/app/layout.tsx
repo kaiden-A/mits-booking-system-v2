@@ -7,8 +7,8 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 const dmMono = DM_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-dm-mono' })
 
 export const metadata: Metadata = {
-  title: 'MITS Booking | Workspace',
-  description: 'One shared place for MITS teams to find a space, check the schedule, and keep the day moving.',
+  title: 'MITS Booking | Ruang Kerja',
+  description: 'Satu tempat dikongsi untuk pasukan MITS mencari ruang, menyemak jadual, dan memastikan hari berjalan lancar.',
 }
 
 export const viewport = {
@@ -17,10 +17,10 @@ export const viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="ms" data-scroll-behavior="smooth">
       <body className={`${manrope.variable} ${dmMono.variable} font-sans antialiased`}>
         <a className="skip-link" href="#main-content">
-          Skip to main content
+          Langkau ke kandungan utama
         </a>
         <Providers>{children}</Providers>
       </body>

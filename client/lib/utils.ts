@@ -3,12 +3,12 @@ export const SCHOOL_TZ = 'Asia/Kuala_Lumpur'
 export const venueHours = { start: '07:30', end: '23:30' }
 
 export const durationOptions = [
-  { value: 30, label: '30 min' },
-  { value: 45, label: '45 min' },
-  { value: 60, label: '1 hour' },
-  { value: 75, label: '1h 15m' },
-  { value: 90, label: '1h 30m' },
-  { value: 120, label: '2 hours' },
+  { value: 30, label: '30 minit' },
+  { value: 45, label: '45 minit' },
+  { value: 60, label: '1 jam' },
+  { value: 75, label: '1 jam 15 minit' },
+  { value: 90, label: '1 jam 30 minit' },
+  { value: 120, label: '2 jam' },
 ]
 
 export function todayMYT(): string {
@@ -39,7 +39,7 @@ export function timeRange(start: string, end: string = addMinutes(start, 30)): s
 
 export function formatDate(value: string, options: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' }): string {
   if (!value) return ''
-  return new Intl.DateTimeFormat('en-GB', options).format(new Date(`${value}T12:00:00`))
+  return new Intl.DateTimeFormat('ms-MY', options).format(new Date(`${value}T12:00:00`))
 }
 
 export function formatLongDate(value: string): string {

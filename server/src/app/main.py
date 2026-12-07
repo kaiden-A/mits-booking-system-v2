@@ -26,3 +26,9 @@ app.include_router(internal.router)
 @app.get("/healthz")
 def healthz():
     return {"status": "ok"}
+
+
+@app.get("/health")
+def health():
+    """Alias for external health checkers that use /health."""
+    return {"status": "ok"}

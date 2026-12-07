@@ -12,17 +12,17 @@ export default function AdminInventoryPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Planning"
-        title="Bulk booking"
-        subtitle="Reserve a full date range for events, exams, or campus-wide activities."
+        eyebrow="Perancangan"
+        title="Tempahan pukal"
+        subtitle="Tempah julat tarikh penuh untuk acara, peperiksaan, atau aktiviti seluruh kampus."
       />
       <div className="card p-5 sm:p-7">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Venue readiness</p>
-            <h2 className="mt-1">Choose a space to plan around</h2>
+            <p className="eyebrow">Kesediaan venue</p>
+            <h2 className="mt-1">Pilih ruang untuk dirancang</h2>
           </div>
-          <span className="text-xs font-bold text-slate-500">{venues.length} active venues</span>
+          <span className="text-xs font-bold text-slate-500">{venues.length} venue aktif</span>
         </div>
         {venues.length ? (
           <div className="grid gap-3">
@@ -38,18 +38,18 @@ export default function AdminInventoryPage() {
                   <div>
                     <h3 className="text-sm font-extrabold text-forest-950">{venue.name}</h3>
                     <p className="mt-1 text-xs text-slate-500">
-                      {venue.location} · {venue.capacity} seats
+                      {venue.location} · {venue.capacity} tempat duduk
                     </p>
                   </div>
                 </div>
                 <button className="button-secondary" type="button" onClick={() => setMassVenueId(venue.id)}>
-                  <Icon name="fa-calendar-plus" /> Plan dates
+                  <Icon name="fa-calendar-plus" /> Rancang tarikh
                 </button>
               </div>
             ))}
           </div>
         ) : (
-          <EmptyState title="No active venues" text="Activate a venue first so it can receive bulk bookings." />
+          <EmptyState title="Tiada venue aktif" text="Aktifkan venue terlebih dahulu supaya ia boleh menerima tempahan pukal." />
         )}
       </div>
       {massVenueId ? (

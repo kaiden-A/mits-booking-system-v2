@@ -10,9 +10,9 @@ import { useToast } from '@/components/toast'
 import { formatDate, timeRange } from '@/lib/utils'
 
 const filters: Record<string, string> = {
-  all: 'All bookings',
-  active: 'Active',
-  completed: 'Completed',
+  all: 'Semua tempahan',
+  active: 'Aktif',
+  completed: 'Selesai',
 }
 
 export default function AdminBookingsPage() {
@@ -28,11 +28,11 @@ export default function AdminBookingsPage() {
     cancelBooking.mutate(cancelling.id, {
       onSuccess: () => {
         setCancelling(null)
-        showToast('Booking cancelled', 'The time is available for another team.')
+        showToast('Tempahan dibatalkan', 'Masa ini tersedia untuk pasukan lain.')
       },
       onError: (error) => {
         setCancelling(null)
-        showToast('Could not cancel', error.message, 'error')
+        showToast('Tidak dapat membatalkan', error.message, 'error')
       },
     })
   }
@@ -40,12 +40,12 @@ export default function AdminBookingsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Operations"
-        title="Booking register"
-        subtitle="Search the complete campus record, review ownership, and remove conflicts before they become surprises."
+        eyebrow="Operasi"
+        title="Daftar tempahan"
+        subtitle="Cari rekod kampus lengkap, semak pemilikan, dan hapuskan konflik sebelum ia menjadi masalah."
         action={
           <button className="button-primary" type="button" onClick={() => setMassOpen(true)}>
-            <Icon name="fa-calendar-plus" /> Bulk booking
+            <Icon name="fa-calendar-plus" /> Tempahan pukal
           </button>
         }
       />
@@ -66,10 +66,10 @@ export default function AdminBookingsPage() {
           <thead>
             <tr>
               <th>Venue</th>
-              <th>Booked by</th>
-              <th>Date &amp; time</th>
+              <th>Ditempah oleh</th>
+              <th>Tarikh &amp; masa</th>
               <th>Status</th>
-              <th>Action</th>
+              <th>Tindakan</th>
             </tr>
           </thead>
           <tbody>
@@ -87,12 +87,12 @@ export default function AdminBookingsPage() {
                   <td>
                     {formatDate(booking.bookingDate, { day: 'numeric', month: 'short', year: 'numeric' })}
                     <span className="mono mt-1 block text-[11px] text-slate-500">
-                      {timeRange(booking.startTime, booking.endTime)} · {booking.durationMin} min
+                      {timeRange(booking.startTime, booking.endTime)} · {booking.durationMin} minit
                     </span>
                   </td>
                   <td>
                     <Badge
-                      label={booking.status === 'completed' ? 'Completed' : 'Confirmed'}
+                      label={booking.status === 'completed' ? 'Selesai' : 'Disahkan'}
                       tone={booking.status === 'completed' ? 'muted' : 'success'}
                       icon={booking.status === 'completed' ? 'fa-clock-rotate-left' : 'fa-circle-check'}
                     />
@@ -104,10 +104,10 @@ export default function AdminBookingsPage() {
                         type="button"
                         onClick={() => setCancelling(booking)}
                       >
-                        <Icon name="fa-trash-can" /> Cancel
+                        <Icon name="fa-trash-can" /> Batal
                       </button>
                     ) : (
-                      <span className="text-xs text-slate-400">Archived</span>
+                      <span className="text-xs text-slate-400">Diarkibkan</span>
                     )}
                   </td>
                 </tr>
@@ -115,7 +115,7 @@ export default function AdminBookingsPage() {
             ) : (
               <tr>
                 <td colSpan={5}>
-                  <div className="py-10 text-center text-sm text-slate-500">No bookings match this view.</div>
+                  <div className="py-10 text-center text-sm text-slate-500">Tiada tempahan untuk paparan ini.</div>
                 </td>
               </tr>
             )}
@@ -132,7 +132,7 @@ export default function AdminBookingsPage() {
                   <p className="mt-1 text-xs text-slate-500">{booking.userName}</p>
                 </div>
                 <Badge
-                  label={booking.status === 'completed' ? 'Completed' : 'Confirmed'}
+                  label={booking.status === 'completed' ? 'Selesai' : 'Disahkan'}
                   tone={booking.status === 'completed' ? 'muted' : 'success'}
                   icon={booking.status === 'completed' ? 'fa-clock-rotate-left' : 'fa-circle-check'}
                 />
@@ -149,27 +149,27 @@ export default function AdminBookingsPage() {
               </div>
               {booking.status === 'upcoming' ? (
                 <button className="button-quiet mt-3" type="button" onClick={() => setCancelling(booking)}>
-                  <Icon name="fa-trash-can" /> Cancel booking
+                  <Icon name="fa-trash-can" /> Batal tempahan
                 </button>
               ) : null}
             </article>
           ))
         ) : (
-          <EmptyState title="No matching bookings" text="Try another status filter." />
+          <EmptyState title="Tiada tempahan padanan" text="Cuba penapis status lain." />
         )}
       </div>
       {cancelling ? (
         <Modal
-          title="Cancel this booking?"
-          subtitle="This action cannot be undone."
+          title="Batal tempahan ini?"
+          subtitle="Tindakan ini tidak boleh dibatalkan."
           onClose={() => setCancelling(null)}
           footer={
             <>
               <button className="button-secondary" type="button" onClick={() => setCancelling(null)}>
-                Keep booking
+                Kekalkan tempahan
               </button>
               <button className="button-danger" type="button" onClick={confirmCancel}>
-                <Icon name="fa-trash-can" /> Cancel booking
+                <Icon name="fa-trash-can" /> Batal tempahan
               </button>
             </>
           }

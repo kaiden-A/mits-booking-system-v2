@@ -20,44 +20,44 @@ export default function DashboardPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Your workspace at a glance"
-        title="Good morning"
-        subtitle="See your next booking, check what is free, and make a new reservation without digging through menus."
+        eyebrow="Ruang kerja anda sepintas lalu"
+        title="Selamat pagi"
+        subtitle="Lihat tempahan seterusnya, semak ruang kosong, dan buat tempahan baharu tanpa menyelongkar menu."
       />
       <section className="hero-card mb-6">
         <div className="relative z-10 grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="hero-eyebrow">Ready when you are</p>
-            <h2>Find a space for your next session.</h2>
-            <p>Choose a venue, a duration, and a start time. We will show only the blocks that genuinely fit.</p>
+            <p className="hero-eyebrow">Sedia bila anda sedia</p>
+            <h2>Cari ruang untuk sesi seterusnya.</h2>
+            <p>Pilih venue, tempoh, dan masa mula. Kami hanya akan tunjukkan blok yang benar-benar sesuai.</p>
             <Link className="button-primary" href="/reserve">
-              <Icon name="fa-calendar-plus" /> Reserve a space
+              <Icon name="fa-calendar-plus" /> Tempah ruang
             </Link>
           </div>
           <div className="hidden min-w-48 rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm sm:block">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-emerald-200/60">
-              Next on your calendar
+              Seterusnya dalam kalendar anda
             </p>
             <p className="mt-3 font-mono text-xl text-gold-500">
               {nextBooking ? timeRange(nextBooking.startTime, nextBooking.endTime) : '—'}
             </p>
             <p className="mt-1 text-xs text-emerald-100/70">
-              {nextBooking ? nextBooking.venueName : 'No upcoming bookings'}
+              {nextBooking ? nextBooking.venueName : 'Tiada tempahan akan datang'}
             </p>
           </div>
         </div>
       </section>
       <div className="stat-grid mb-8">
-        <StatCard icon="fa-calendar-check" value={upcoming.length} label="Upcoming bookings" />
-        <StatCard icon="fa-building" value={activeVenues.length} label="Active spaces" />
-        <StatCard icon="fa-signal" value={campus?.bookings ?? 0} label="Bookings today" />
+        <StatCard icon="fa-calendar-check" value={upcoming.length} label="Tempahan akan datang" />
+        <StatCard icon="fa-building" value={activeVenues.length} label="Ruang aktif" />
+        <StatCard icon="fa-signal" value={campus?.bookings ?? 0} label="Tempahan hari ini" />
       </div>
       <div className="grid gap-7 xl:grid-cols-[1.35fr_0.65fr]">
         <section>
           <div className="section-heading">
-            <h2>Coming up</h2>
+            <h2>Akan datang</h2>
             <Link href="/bookings">
-              View all <Icon name="fa-arrow-right" />
+              Lihat semua <Icon name="fa-arrow-right" />
             </Link>
           </div>
           <div className="grid gap-3">
@@ -65,9 +65,9 @@ export default function DashboardPage() {
               visibleBookings.map((booking) => <BookingCard key={booking.id} booking={booking} />)
             ) : (
               <EmptyState
-                title="Nothing booked yet"
-                text="Your next reservation will appear here."
-                actionLabel="Reserve a space"
+                title="Belum ada tempahan"
+                text="Tempahan seterusnya akan muncul di sini."
+                actionLabel="Tempah ruang"
                 actionHref="/reserve"
               />
             )}
@@ -76,30 +76,30 @@ export default function DashboardPage() {
         <aside className="grid gap-4">
           <div className="card p-5">
             <div className="section-heading mb-4">
-              <h2>Today at MITS</h2>
-              <Badge label="Live" tone="success" icon="fa-signal" />
+              <h2>Hari ini di MITS</h2>
+              <Badge label="Langsung" tone="success" icon="fa-signal" />
             </div>
             <div className="flex items-end justify-between">
               <div>
                 <strong className="block text-3xl tracking-[-0.07em] text-forest-950">
                   {campus?.bookings ?? 0}
                 </strong>
-                <span className="text-xs font-bold text-slate-500">active bookings today</span>
+                <span className="text-xs font-bold text-slate-500">tempahan aktif hari ini</span>
               </div>
               <div className="h-16 w-16 rounded-full border-[7px] border-gold-200 border-t-forest-700" />
             </div>
             <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">
-              A quick view of the campus schedule, updated as bookings change.
+              Pandangan pantas jadual kampus, dikemas kini apabila tempahan berubah.
             </p>
           </div>
           <div className="card border-l-4 border-l-gold-500 p-5">
-            <p className="eyebrow">Notice</p>
-            <h2 className="mt-2 text-sm font-extrabold text-forest-950">Booking window reminder</h2>
+            <p className="eyebrow">Notis</p>
+            <h2 className="mt-2 text-sm font-extrabold text-forest-950">Peringatan tetingkap tempahan</h2>
             <p className="mt-2 text-xs leading-5 text-slate-500">
-              Please cancel unused rooms early so other teams can plan around them.
+              Sila batalkan bilik yang tidak digunakan lebih awal supaya pasukan lain boleh merancang.
             </p>
             <Link className="text-link mt-3 inline-flex" href="/schedule">
-              Check schedule <Icon name="fa-arrow-right" />
+              Semak jadual <Icon name="fa-arrow-right" />
             </Link>
           </div>
         </aside>

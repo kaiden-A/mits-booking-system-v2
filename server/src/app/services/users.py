@@ -63,7 +63,7 @@ def list_users(db: Session) -> list[dict[str, Any]]:
 def set_user_active(db: Session, user_id, is_active: bool) -> dict[str, Any]:
     user = db.get(User, user_id)
     if not user:
-        raise HTTPException(status_code=404, detail="User not found")
+        raise HTTPException(status_code=404, detail="Pengguna tidak ditemui")
     user.is_active = is_active
     db.commit()
     return {"id": user.id, "name": user.name, "email": user.email, "is_active": user.is_active}

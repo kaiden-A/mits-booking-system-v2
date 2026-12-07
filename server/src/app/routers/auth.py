@@ -123,6 +123,18 @@ def callback(
         return RedirectResponse(f"{LOGIN_FAILURE}?error=token_exchange_failed", status_code=302)
 
     roles = role_keys(claims)
+    if not roles:
+        # Some Zitadel apps only put project roles in the access token. Verify
+        # it and use those roles rather than denying a legitimate user.
+        access_token = tokens.get("access_token")
+        if access_token:
+            try:
+                roles = role_keys(zitadel.verify_access_token(access_token))
+                if roles:
+                    log.info("using roles from the access token; ID token had none")
+            except ZitadelError as exc:
+                log.warning("access token role fallback failed: %s", exc)
+
     required = set(settings.zitadel_required_role)
     if not required or not (roles & required):
         log.info(
