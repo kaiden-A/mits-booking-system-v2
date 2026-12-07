@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
@@ -163,6 +163,7 @@ export function Shell({
   children: React.ReactNode
 }) {
   const pathname = usePathname()
+  const router = useRouter()
   const { data: me } = useMe()
   const { showToast } = useToast()
   const [moreOpen, setMoreOpen] = useState(false)
@@ -171,6 +172,11 @@ export function Shell({
   const topSubtitle = admin ? 'Operations and access' : 'Campus spaces, made simple'
   const avatarLabel = me?.name ? initials(me.name) : 'AR'
   const signedInIsAdmin = hasAdminRole(me?.roles)
+
+  // UX only: every /api/admin route still enforces the role server-side.
+  useEffect(() => {
+    if (admin && me && !signedInIsAdmin) router.replace('/dashboard')
+  }, [admin, me, signedInIsAdmin, router])
 
   const visibleNav =
     navigation.length > 5

@@ -1,34 +1,25 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
-import { getSessionFromRequest } from '@/lib/auth'
-import { hasAdminRole } from '@/lib/roles'
+import { NextResponse, type NextRequest } from "next/server";
 
-const USER_ROUTES = ['/dashboard', '/reserve', '/schedule', '/bookings', '/profile']
-const ADMIN_ROUTES = ['/admin']
+// Mirrors the API's SESSION_COOKIE_NAME. This guard is UX only: the FastAPI
+// server owns the session and enforces every permission.
+const SESSION_COOKIE = process.env.SESSION_COOKIE_NAME ?? "app_session";
+const PROTECTED = ["/dashboard", "/reserve", "/schedule", "/bookings", "/profile", "/admin"];
 
-export async function proxy(request: NextRequest) {
-  const session = await getSessionFromRequest(request)
-  const { pathname } = request.nextUrl
+const within = (pathname: string, base: string) =>
+  pathname === base || pathname.startsWith(`${base}/`);
 
-  const isAdminRoute = ADMIN_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`))
-  const isUserRoute = USER_ROUTES.includes(pathname)
-  const isLoginRoute = pathname === '/login'
+export function proxy(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  if (!PROTECTED.some((path) => within(pathname, path))) return NextResponse.next();
+  if (req.cookies.get(SESSION_COOKIE)?.value) return NextResponse.next();
 
-  if (isLoginRoute && session) {
-    return NextResponse.redirect(new URL(hasAdminRole(session.roles) ? '/admin' : '/dashboard', request.url))
-  }
-
-  if ((isUserRoute || isAdminRoute) && !session) {
-    return NextResponse.redirect(new URL('/login', request.url))
-  }
-
-  if (isAdminRoute && session && !hasAdminRole(session.roles)) {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
-  }
-
-  return NextResponse.next()
+  const url = req.nextUrl.clone();
+  url.pathname = "/login";
+  url.search = "";
+  url.searchParams.set("next", pathname);
+  return NextResponse.redirect(url);
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/reserve', '/schedule', '/bookings', '/profile', '/admin/:path*', '/login'],
-}
+  matcher: ["/((?!api|_next|assets|favicon|icon|.*\\..*).*)"],
+};

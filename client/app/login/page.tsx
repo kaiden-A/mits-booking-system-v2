@@ -1,8 +1,11 @@
 'use client'
 
-import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
-import { Suspense } from 'react'
+import { Suspense, useEffect, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+
+import type { Me } from '@/lib/api'
+import { hasAdminRole } from '@/lib/roles'
+import { safeNext } from '@/lib/utils'
 
 const errorFromParams = (params: URLSearchParams) => {
   switch (params.get('error')) {
@@ -14,16 +17,49 @@ const errorFromParams = (params: URLSearchParams) => {
       return 'Could not complete sign in. Please try again.'
     case 'invalid_token':
       return 'Sign in verification failed. Please try again.'
-    case 'forbidden_org':
-      return 'Your account is not authorized to access this workspace.'
+    case 'forbidden':
+      return 'Your account does not have access to this workspace.'
+    case 'inactive':
+      return 'This account has been disabled.'
     default:
       return params.get('error') ? 'Sign in failed. Please try again.' : ''
   }
 }
 
 function LoginContent() {
+  const router = useRouter()
   const searchParams = useSearchParams()
   const error = errorFromParams(searchParams)
+  const next = safeNext(searchParams.get('next'), '')
+
+  const [checking, setChecking] = useState(true)
+
+  // Reuse an existing session instead of round-tripping through Zitadel.
+  useEffect(() => {
+    let cancelled = false
+    void fetch('/api/me')
+      .then(async (res) => {
+        if (cancelled) return
+        if (res.ok) {
+          const me = (await res.json()) as Me
+          if (!cancelled) {
+            router.replace(next || (hasAdminRole(me.roles) ? '/admin' : '/dashboard'))
+            return
+          }
+        }
+        setChecking(false)
+      })
+      .catch(() => {
+        if (!cancelled) setChecking(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [router, next])
+
+  const loginHref = next
+    ? `/api/auth/login?next=${encodeURIComponent(next)}`
+    : '/api/auth/login'
 
   return (
     <div className="min-h-dvh grid lg:grid-cols-[1.02fr_0.98fr]">
@@ -82,10 +118,14 @@ function LoginContent() {
               {error}
             </p>
           ) : null}
-          <Link className="button-primary mt-8 w-full" href="/api/auth/login">
-            <i className="fa-solid fa-arrow-right-to-bracket" aria-hidden="true" />
-            Continue with MITS account
-          </Link>
+          {checking ? (
+            <p className="mt-8 text-xs font-bold text-slate-500">Checking your session…</p>
+          ) : (
+            <a className="button-primary mt-8 w-full" href={loginHref}>
+              <i className="fa-solid fa-arrow-right-to-bracket" aria-hidden="true" />
+              Continue with MITS account
+            </a>
+          )}
           <p className="mt-8 text-center text-xs leading-6 text-slate-500">
             Authentication is handled by Zitadel.
             <br />

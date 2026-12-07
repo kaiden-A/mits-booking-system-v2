@@ -75,7 +75,9 @@ def compute_due(db: Session, now: datetime | None = None) -> dict[str, Any]:
         email_ok = notifier.send_html(
             user.email,
             f"Reminder: {venue.name} at {res.start_time.strftime('%H:%M')}",
-            notifier.render_template(
+            to_name=user.name,
+            tags=["booking_reminder"],
+            html_content=notifier.render_template(
                 "booking_reminder.html.j2",
                 user_name=user.name,
                 venue_name=venue.name,

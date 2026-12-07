@@ -1,8 +1,7 @@
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
-from app.routers import admin, internal, notifications, reservations, users, venues
+from app.routers import auth, admin, internal, notifications, reservations, users, venues
 
 settings = get_settings()
 
@@ -12,14 +11,10 @@ app = FastAPI(
     description="MITS Booking v3 backend - Next.js + FastAPI + Neon",
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.frontend_origin,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# Same-origin only: the browser talks to Next, which rewrites /api to this
+# service. Do not add CORS unless the client and API are genuinely split.
 
+app.include_router(auth.router)
 app.include_router(venues.router)
 app.include_router(reservations.router)
 app.include_router(users.router)

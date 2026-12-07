@@ -54,3 +54,10 @@ export function initials(name: string): string {
     .map((part) => part[0]!.toUpperCase())
     .join('')
 }
+
+// Never push an unvalidated `next` into the router.
+export function safeNext(next: string | null | undefined, fallback = '/'): string {
+  return next && next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')
+    ? next
+    : fallback
+}

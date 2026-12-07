@@ -1,5 +1,11 @@
 # Zitadel Integration with FastAPI — A General Guide
 
+> **Status (2026-12): historical for bearer-token APIs.** MITS now follows the
+> KTAG server-side model: the OIDC code exchange runs once in
+> `app/routers/auth.py`, the API authenticates with its own server-side session
+> cookie, and Next.js only proxies `/api`. Use this guide for the OIDC/JWKS
+> background, not for the active request-authorization flow.
+
 This guide explains how to integrate **Zitadel** (an open-source OIDC identity provider) with a
 **FastAPI** backend for authentication and authorization. The concepts and flow are standard
 OIDC and apply to any backend stack — only the code snippets are FastAPI-specific. Throughout

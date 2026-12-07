@@ -1,5 +1,11 @@
 # Zitadel OIDC Integration Blueprint (Next.js App Router)
 
+> **Status (2026-12): historical.** MITS now follows the KTAG server-side
+> model: FastAPI owns the OIDC flow and the session, and Next.js only rewrites
+> `/api` plus checks that the session cookie exists. The active implementation
+> is `server/src/app/routers/auth.py`; do not reintroduce the route handlers
+> described below.
+
 > **Purpose:** This document is a reusable blueprint for adding **Zitadel** single sign-on (OIDC Authorization Code + PKCE) to any Next.js (App Router) application. It is written from the working implementation in the **Athena-Neura admin** app, so every file below exists in this repository and can be copied/adapted directly.
 
 ---

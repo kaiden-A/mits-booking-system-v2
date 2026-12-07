@@ -137,18 +137,25 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api/bff/${path}`, {
+  const res = await fetch(`/api/${path}`, {
     ...init,
     headers: {
       'content-type': 'application/json',
       ...init?.headers,
     },
   })
+  if (res.status === 401 && typeof window !== 'undefined') {
+    const current = window.location.pathname
+    // Full navigation on purpose: reset client state after the session ends.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.href = `/login?next=${encodeURIComponent(current)}`
+  }
   if (!res.ok) {
     let detail = `Request failed (${res.status})`
     try {
       const body = await res.json()
-      if (typeof body?.detail === 'string') detail = body.detail
+      if (typeof body?.error === 'string') detail = body.error
+      else if (typeof body?.detail === 'string') detail = body.detail
       else if (Array.isArray(body?.detail)) detail = body.detail.map((d: { msg?: string }) => d.msg).join('; ')
     } catch {
       /* keep fallback message */
