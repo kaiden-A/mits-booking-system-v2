@@ -126,6 +126,13 @@ function LoginContent() {
               Teruskan dengan akaun MITS
             </a>
           )}
+          {process.env.NEXT_PUBLIC_DEV_LOGIN === '1' ? (
+            <p className="mt-4 text-center text-[11px] text-slate-400">
+              <a className="font-bold text-forest-700 hover:underline" href="/dev/login">
+                Log masuk dev
+              </a>
+            </p>
+          ) : null}
           <p className="mt-8 text-center text-xs leading-6 text-slate-500">
             Pengesahan dikendalikan oleh Zitadel.
             <br />

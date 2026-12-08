@@ -35,6 +35,14 @@ class Settings(BaseSettings):
     admin_session_ttl_days: int = 7
     cookie_secure: bool = False
 
+    # --- development login (never enable in production) ----------------------
+    # A second database for dev personas and seeded rooms. Requests carrying
+    # the app_dev cookie are routed here; production requests are unaffected.
+    database_url_dev: str = ""
+    dev_login_enabled: bool = False
+    dev_session_ttl_hours: int = 12
+    dev_email_recipients: Annotated[list[str], NoDecode] = []
+
     # --- domain --------------------------------------------------------------
     venue_open: str = "07:30"
     venue_close: str = "23:30"
@@ -52,7 +60,7 @@ class Settings(BaseSettings):
 
     model_config = {"env_file": ".env", "extra": "ignore"}
 
-    @field_validator("zitadel_required_role", "admin_roles", mode="before")
+    @field_validator("zitadel_required_role", "admin_roles", "dev_email_recipients", mode="before")
     @classmethod
     def split_list(cls, value: Any) -> Any:
         if isinstance(value, str):
@@ -65,6 +73,18 @@ class Settings(BaseSettings):
             raise ValueError("APP_SECRET must be set when APP_ENV=prod")
         return self
 
+    @model_validator(mode="after")
+    def dev_flags_are_dev_only(self) -> "Settings":
+        if self.app_env == "prod" and self.dev_login_enabled:
+            raise ValueError("DEV_LOGIN_ENABLED must be false when APP_ENV=prod")
+        if self.app_env == "prod" and self.dev_email_recipients:
+            raise ValueError("DEV_EMAIL_RECIPIENTS must be empty when APP_ENV=prod")
+        if self.dev_login_enabled and not self.database_url_dev:
+            raise ValueError("DATABASE_URL_DEV is required when DEV_LOGIN_ENABLED=true")
+        if self.database_url_dev and self.database_url_dev == self.database_url:
+            raise ValueError("DATABASE_URL_DEV must be different from DATABASE_URL")
+        return self
+
     @property
     def issuer(self) -> str:
         return self.zitadel_issuer.rstrip("/")
@@ -74,6 +94,12 @@ class Settings(BaseSettings):
         if self.database_url.startswith("postgresql://"):
             return self.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
         return self.database_url
+
+    @property
+    def dev_sqlalchemy_url(self) -> str:
+        if self.database_url_dev.startswith("postgresql://"):
+            return self.database_url_dev.replace("postgresql://", "postgresql+psycopg://", 1)
+        return self.database_url_dev
 
 
 @lru_cache

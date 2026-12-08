@@ -23,20 +23,21 @@ MESSAGE = (
 def _due_bookings(db: Session, now: datetime) -> list[tuple[Reservation, User, Venue]]:
     settings = get_settings()
     lead = timedelta(minutes=settings.notification_lead_minutes)
+    window_end = now + lead
     rows = db.execute(
         select(Reservation, User, Venue)
         .join(User, User.id == Reservation.user_id)
         .join(Venue, Venue.id == Reservation.venue_id)
         .where(
             text(
-                "(booking_date + start_time) AT TIME ZONE :tz >= :window_start"
-                " AND (booking_date + start_time) AT TIME ZONE :tz <= :now"
+                "(booking_date + start_time) AT TIME ZONE :tz >= :now"
+                " AND (booking_date + start_time) AT TIME ZONE :tz <= :window_end"
             ),
         )
         .params(
             tz=settings.school_tz,
-            window_start=now - lead,
             now=now,
+            window_end=window_end,
         )
     ).all()
     return [(res, user, venue) for res, user, venue in rows]

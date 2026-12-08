@@ -28,14 +28,16 @@ def create_session(
     settings: Settings,
     user_agent: str | None = None,
     ip: str | None = None,
+    ttl: timedelta | None = None,
 ) -> str:
     """Creates a server-side session and returns the raw cookie token."""
     token = security.new_session_token()
+    lifetime = ttl or session_ttl(user, settings)
     db.add(
         Session(
             token_hash=security.hash_token(token),
             user_id=user.id,
-            expires_at=datetime.now(timezone.utc) + session_ttl(user, settings),
+            expires_at=datetime.now(timezone.utc) + lifetime,
             user_agent=(user_agent or "")[:400] or None,
             ip=(ip or "")[:64] or None,
         )
@@ -44,7 +46,9 @@ def create_session(
     return token
 
 
-def session_user(db: DbSession, token: str | None, *, settings: Settings) -> User | None:
+def session_user(
+    db: DbSession, token: str | None, *, settings: Settings, rolling: bool = True
+) -> User | None:
     if not token:
         return None
     now = datetime.now(timezone.utc)
@@ -56,11 +60,13 @@ def session_user(db: DbSession, token: str | None, *, settings: Settings) -> Use
     if user is None or not user.is_active:
         return None
 
-    # Rolling refresh: sessions stay alive while they are being used.
-    ttl = session_ttl(user, settings)
-    if row.expires_at - now < ttl / 2:
-        row.expires_at = now + ttl
-        db.commit()
+    # Rolling refresh: sessions stay alive while they are being used. Dev
+    # sessions keep their short fixed TTL instead.
+    if rolling:
+        ttl = session_ttl(user, settings)
+        if row.expires_at - now < ttl / 2:
+            row.expires_at = now + ttl
+            db.commit()
 
     return user
 
