@@ -21,11 +21,14 @@ export default function AdminVenuesPage() {
       { venueId, active: !active },
       {
         onSuccess: () =>
-          showToast(!active ? 'Venue diaktifkan' : 'Venue dijeda', `Venue kini ${!active ? 'tersedia untuk tempahan' : 'tersembunyi daripada tempahan baharu'}.`),
+          showToast(!active ? 'Venue diaktifkan' : 'Venue ditutup', `Venue kini ${!active ? 'tersedia untuk tempahan' : 'tersembunyi daripada tempahan baharu'}.`),
         onError: (error) => showToast('Tidak dapat mengemas kini venue', error.message, 'error'),
       }
     )
   }
+
+  const isToggling = (venueId: string) =>
+    toggleVenue.isPending && toggleVenue.variables?.venueId === venueId
 
   const handleCreate = () => {
     if (!name.trim() || !location.trim() || !capacity || Number(capacity) < 1) {
@@ -68,7 +71,7 @@ export default function AdminVenuesPage() {
                   <Icon name="fa-building" />
                 </span>
                 <Badge
-                  label={venue.active ? 'Aktif' : 'Dijeda'}
+                  label={venue.active ? 'Aktif' : 'Tutup'}
                   tone={venue.active ? 'success' : 'danger'}
                   icon={venue.active ? 'fa-circle-check' : 'fa-pause'}
                 />
@@ -87,9 +90,18 @@ export default function AdminVenuesPage() {
                 className={`button-${venue.active ? 'secondary' : 'primary'} mt-5 w-full`}
                 type="button"
                 disabled={toggleVenue.isPending}
+                aria-busy={isToggling(venue.id)}
                 onClick={() => handleToggle(venue.id, venue.active)}
               >
-                <Icon name={venue.active ? 'fa-pause' : 'fa-play'} /> {venue.active ? 'Jeda venue' : 'Aktifkan venue'}
+                {isToggling(venue.id) ? (
+                  <>
+                    <Icon name="fa-circle-notch" className="fa-spin" /> Menyimpan…
+                  </>
+                ) : (
+                  <>
+                    <Icon name={venue.active ? 'fa-pause' : 'fa-play'} /> {venue.active ? 'Tutup venue' : 'Aktifkan venue'}
+                  </>
+                )}
               </button>
             </article>
           ))}
@@ -108,7 +120,15 @@ export default function AdminVenuesPage() {
                 Batal
               </button>
               <button className="button-primary" type="button" disabled={createVenue.isPending} onClick={handleCreate}>
-                <Icon name="fa-plus" /> Tambah venue
+                {createVenue.isPending ? (
+                  <>
+                    <Icon name="fa-circle-notch" className="fa-spin" /> Menambah…
+                  </>
+                ) : (
+                  <>
+                    <Icon name="fa-plus" /> Tambah venue
+                  </>
+                )}
               </button>
             </>
           }

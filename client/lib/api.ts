@@ -338,7 +338,16 @@ export function useToggleVenue() {
         method: 'PATCH',
         body: JSON.stringify({ active: input.active }),
       }),
-    onSuccess: () => {
+    onSuccess: (venue) => {
+      // Flip the card immediately from the server's response instead of
+      // waiting for the refetch round-trip.
+      queryClient.setQueryData<Venue[]>(['venues', false], (current) =>
+        current ? current.map((item) => (item.id === venue.id ? venue : item)) : current
+      )
+    },
+    // Refetch on both success and failure: if the request was applied but the
+    // response failed, the list must still show the state the server stored.
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['venues'] })
       queryClient.invalidateQueries({ queryKey: ['adminOverview'] })
     },
@@ -353,7 +362,7 @@ export function useToggleUser() {
         method: 'PATCH',
         body: JSON.stringify({ isActive: input.isActive }),
       }),
-    onSuccess: () => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['adminUsers'] })
     },
   })

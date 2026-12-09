@@ -1,7 +1,5 @@
 import uuid
 
-from pydantic import BaseModel
-
 from app.schemas.common import CamelModel
 
 
@@ -22,5 +20,5 @@ class UserOut(CamelModel):
     is_active: bool
 
 
-class UserStatusIn(BaseModel):
+class UserStatusIn(CamelModel):
     is_active: bool

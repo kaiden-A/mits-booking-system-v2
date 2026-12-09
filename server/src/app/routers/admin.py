@@ -17,7 +17,7 @@ from app.schemas.users import UserOut, UserStatusIn
 from app.schemas.venues import VenueCreateIn, VenueOut, VenueStatusIn
 from app.services import availability, bookings
 from app.services.users import set_user_active
-from app.services.venues import list_venues
+from app.services.venues import get_venue, list_venues
 from app.services import users as users_service
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
@@ -131,16 +131,17 @@ def update_venue_status(
     db: Annotated[Session, Depends(get_db)] = None,
     admin: Annotated[UserPrincipal, Depends(require_admin)] = None,
 ):
-    venue = db.get(Venue, venue_id)
-    if not venue:
-        raise HTTPException(status_code=404, detail="Venue tidak ditemui")
+    venue = get_venue(db, venue_id)
     venue.active = payload.active
     db.commit()
     db.refresh(venue)
-    for item in list_venues(db):
-        if item["id"] == venue_id:
-            return item
-    raise HTTPException(status_code=404, detail="Venue tidak ditemui")
+    return {
+        "id": venue.id,
+        "name": venue.name,
+        "location": venue.location,
+        "capacity": venue.capacity,
+        "active": venue.active,
+    }
 
 
 @router.get("/users", response_model=list[UserOut])

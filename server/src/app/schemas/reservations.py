@@ -1,7 +1,7 @@
 import uuid
 from datetime import date, time
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
 from app.schemas.common import CamelModel
 
@@ -42,7 +42,7 @@ class AdminReservationOut(ReservationOut):
     user_email: str
 
 
-class CreateReservationIn(BaseModel):
+class CreateReservationIn(CamelModel):
     venue_id: uuid.UUID
     date: date
     start_times: list[str] = Field(min_length=1)
@@ -61,7 +61,7 @@ class CreateReservationResult(CamelModel):
     conflicts: list[ConflictOut] = []
 
 
-class MassBookingIn(BaseModel):
+class MassBookingIn(CamelModel):
     user_id: uuid.UUID
     venue_id: uuid.UUID
     date_begin: date

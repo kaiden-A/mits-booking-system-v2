@@ -24,6 +24,9 @@ export default function AdminUsersPage() {
     )
   }
 
+  const isToggling = (userId: string) =>
+    toggleUser.isPending && toggleUser.variables?.userId === userId
+
   return (
     <>
       <PageIntro
@@ -65,10 +68,19 @@ export default function AdminUsersPage() {
                         className="button-quiet"
                         type="button"
                         disabled={toggleUser.isPending}
+                        aria-busy={isToggling(user.id)}
                         onClick={() => handleToggle(user.id, user.name, user.isActive)}
                       >
-                        <Icon name={user.isActive ? 'fa-user-slash' : 'fa-user-check'} />{' '}
-                        {user.isActive ? 'Nyahaktifkan' : 'Aktifkan semula'}
+                        {isToggling(user.id) ? (
+                          <>
+                            <Icon name="fa-circle-notch" className="fa-spin" /> Menyimpan…
+                          </>
+                        ) : (
+                          <>
+                            <Icon name={user.isActive ? 'fa-user-slash' : 'fa-user-check'} />{' '}
+                            {user.isActive ? 'Nyahaktifkan' : 'Aktifkan semula'}
+                          </>
+                        )}
                       </button>
                     </td>
                   </tr>
@@ -95,10 +107,20 @@ export default function AdminUsersPage() {
                   <button
                     className="button-quiet"
                     type="button"
+                    disabled={toggleUser.isPending}
+                    aria-busy={isToggling(user.id)}
                     onClick={() => handleToggle(user.id, user.name, user.isActive)}
                   >
-                    <Icon name={user.isActive ? 'fa-user-slash' : 'fa-user-check'} />{' '}
-                    {user.isActive ? 'Nyahaktifkan' : 'Aktifkan semula'}
+                    {isToggling(user.id) ? (
+                      <>
+                        <Icon name="fa-circle-notch" className="fa-spin" /> Menyimpan…
+                      </>
+                    ) : (
+                      <>
+                        <Icon name={user.isActive ? 'fa-user-slash' : 'fa-user-check'} />{' '}
+                        {user.isActive ? 'Nyahaktifkan' : 'Aktifkan semula'}
+                      </>
+                    )}
                   </button>
                 </div>
               </article>

@@ -1,7 +1,5 @@
 import uuid
 
-from pydantic import BaseModel
-
 from app.schemas.common import CamelModel
 
 
@@ -13,11 +11,11 @@ class VenueOut(CamelModel):
     active: bool
 
 
-class VenueCreateIn(BaseModel):
+class VenueCreateIn(CamelModel):
     name: str
     location: str
     capacity: int
 
 
-class VenueStatusIn(BaseModel):
+class VenueStatusIn(CamelModel):
     active: bool

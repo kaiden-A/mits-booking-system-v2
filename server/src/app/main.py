@@ -2,9 +2,12 @@ import logging
 
 from fastapi import FastAPI
 
+from app import errors
 from app.config import get_settings
 from app.routers import auth, admin, dev_auth, internal, notifications, reservations, users, venues
 from app.services.dev_mode import database_target, dev_mode_active
+
+errors.configure_logging()
 
 settings = get_settings()
 
@@ -13,6 +16,8 @@ app = FastAPI(
     version="0.1.0",
     description="MITS Booking v3 backend - Next.js + FastAPI + Neon",
 )
+
+errors.install(app)
 
 # Same-origin only: the browser talks to Next, which rewrites /api to this
 # service. Do not add CORS unless the client and API are genuinely split.

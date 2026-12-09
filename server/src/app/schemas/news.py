@@ -1,8 +1,6 @@
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel
-
 from app.schemas.common import CamelModel
 
 
@@ -14,7 +12,7 @@ class NewsOut(CamelModel):
     created_at: datetime
 
 
-class NewsIn(BaseModel):
+class NewsIn(CamelModel):
     title: str
     description: str
     category: str

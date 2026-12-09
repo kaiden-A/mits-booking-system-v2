@@ -489,7 +489,9 @@ a {
 }
 
 .button-primary:disabled,
-.button-secondary:disabled {
+.button-secondary:disabled,
+.button-danger:disabled,
+.button-quiet:disabled {
   cursor: not-allowed;
   opacity: 0.48;
   transform: none;
