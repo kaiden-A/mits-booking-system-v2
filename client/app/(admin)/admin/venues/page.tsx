@@ -21,8 +21,8 @@ export default function AdminVenuesPage() {
       { venueId, active: !active },
       {
         onSuccess: () =>
-          showToast(!active ? 'Venue diaktifkan' : 'Venue ditutup', `Venue kini ${!active ? 'tersedia untuk tempahan' : 'tersembunyi daripada tempahan baharu'}.`),
-        onError: (error) => showToast('Tidak dapat mengemas kini venue', error.message, 'error'),
+          showToast(!active ? 'Ruang Diaktifkan' : 'Ruang Dinyahaktifkan', `Ruang kini ${!active ? 'tersedia untuk tempahan' : 'tidak tersedia untuk tempahan baharu'}.`),
+        onError: (error) => showToast('Ruang Tidak Dapat Dikemas Kini', error.message, 'error'),
       }
     )
   }
@@ -32,7 +32,7 @@ export default function AdminVenuesPage() {
 
   const handleCreate = () => {
     if (!name.trim() || !location.trim() || !capacity || Number(capacity) < 1) {
-      showToast('Semak butiran', 'Nama, lokasi, dan kapasiti sekurang-kurangnya 1 diperlukan.', 'error')
+      showToast('Semak Butiran', 'Sila lengkapkan maklumat ruang. Kapasiti mestilah sekurang-kurangnya 1 orang.', 'error')
       return
     }
     createVenue.mutate(
@@ -43,9 +43,9 @@ export default function AdminVenuesPage() {
           setName('')
           setLocation('')
           setCapacity('')
-          showToast('Venue ditambah', 'Venue sedia untuk tempahan.')
+          showToast('Ruang Ditambah', 'Ruang kini tersedia untuk tempahan.')
         },
-        onError: (error) => showToast('Tidak dapat menambah venue', error.message, 'error'),
+        onError: (error) => showToast('Ruang Tidak Dapat Ditambah', error.message, 'error'),
       }
     )
   }
@@ -54,11 +54,11 @@ export default function AdminVenuesPage() {
     <>
       <PageIntro
         eyebrow="Kemudahan"
-        title="Venue"
-        subtitle="Pastikan setiap ruang berguna, mudah ditemui, dan jujur tentang status semasanya."
+        title="Pengurusan Ruang"
+        subtitle="Urus maklumat dan status ruang yang tersedia untuk tempahan."
         action={
           <button className="button-primary" type="button" onClick={() => setModalOpen(true)}>
-            <Icon name="fa-plus" /> Tambah venue
+            <Icon name="fa-plus" /> Tambah Ruang
           </button>
         }
       />
@@ -71,7 +71,7 @@ export default function AdminVenuesPage() {
                   <Icon name="fa-building" />
                 </span>
                 <Badge
-                  label={venue.active ? 'Aktif' : 'Tutup'}
+                  label={venue.active ? 'Aktif' : 'Tidak Aktif'}
                   tone={venue.active ? 'success' : 'danger'}
                   icon={venue.active ? 'fa-circle-check' : 'fa-pause'}
                 />
@@ -82,7 +82,7 @@ export default function AdminVenuesPage() {
                 <div>
                   <span className="form-label">Kapasiti</span>
                   <p className="text-sm font-extrabold text-forest-950">
-                    {venue.capacity} <span className="text-xs font-medium text-slate-500">tempat duduk</span>
+                    {venue.capacity} <span className="text-xs font-medium text-slate-500">orang</span>
                   </p>
                 </div>
               </div>
@@ -99,7 +99,7 @@ export default function AdminVenuesPage() {
                   </>
                 ) : (
                   <>
-                    <Icon name={venue.active ? 'fa-pause' : 'fa-play'} /> {venue.active ? 'Tutup venue' : 'Aktifkan venue'}
+                    <Icon name={venue.active ? 'fa-pause' : 'fa-play'} /> {venue.active ? 'Nyahaktifkan Ruang' : 'Aktifkan Ruang'}
                   </>
                 )}
               </button>
@@ -107,12 +107,12 @@ export default function AdminVenuesPage() {
           ))}
         </div>
       ) : (
-        <EmptyState title="Belum ada venue" text="Tambah venue pertama anda untuk mula menerima tempahan." />
+        <EmptyState title="Tiada Ruang" text="Tambah ruang pertama untuk mula menerima tempahan." />
       )}
       {modalOpen ? (
         <Modal
-          title="Tambah venue"
-          subtitle="Berikan maklumat yang cukup supaya orang boleh memilih ruang yang betul."
+          title="Tambah Ruang"
+          subtitle="Masukkan maklumat ruang yang akan dipaparkan kepada pengguna."
           onClose={() => setModalOpen(false)}
           footer={
             <>
@@ -126,7 +126,7 @@ export default function AdminVenuesPage() {
                   </>
                 ) : (
                   <>
-                    <Icon name="fa-plus" /> Tambah venue
+                    <Icon name="fa-plus" /> Tambah Ruang
                   </>
                 )}
               </button>
@@ -136,7 +136,7 @@ export default function AdminVenuesPage() {
           <div className="grid gap-4">
             <div>
               <label className="form-label" htmlFor="venue-name">
-                Nama venue
+                Nama Ruang
               </label>
               <input
                 className="form-control"

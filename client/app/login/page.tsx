@@ -18,7 +18,7 @@ const errorFromParams = (params: URLSearchParams) => {
     case 'invalid_token':
       return 'Pengesahan log masuk gagal. Sila cuba lagi.'
     case 'forbidden':
-      return 'Akaun anda tiada akses ke ruang kerja ini.'
+      return 'Akaun anda tidak mempunyai akses ke sistem ini.'
     case 'inactive':
       return 'Akaun ini telah dinyahaktifkan.'
     default:
@@ -70,30 +70,30 @@ function LoginContent() {
             <div>
               <strong className="block text-sm">MITS Booking</strong>
               <span className="block text-[10px] uppercase tracking-[0.18em] text-emerald-200/70">
-                Ruang kerja kampus
+                Sistem Tempahan Ruang Kampus
               </span>
             </div>
           </div>
           <div className="mt-28 max-w-lg">
-            <p className="eyebrow">Cara tempahan yang lebih tenang</p>
+            <p className="eyebrow">Portal Tempahan Ruang</p>
             <h1 className="mt-3 text-5xl font-extrabold leading-[1.03] tracking-[-0.07em] text-white">
-              Berikan ruang untuk kerja yang penting.
+              Tempah ruang untuk keperluan pengajaran dan pembelajaran.
             </h1>
             <p className="mt-6 max-w-md text-sm leading-7 text-emerald-100/70">
-              Satu tempat dikongsi untuk pasukan MITS mencari ruang, menyemak jadual, dan memastikan hari
-              berjalan lancar.
+              Satu sistem untuk warga MITS menyemak ketersediaan ruang, membuat tempahan dan mengurus
+              jadual.
             </p>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 text-xs text-emerald-100/60">
           <span>
-            <strong className="block text-2xl text-gold-500">9</strong>ruang
+            <strong className="block text-2xl text-gold-500">9</strong>Ruang
           </span>
           <span>
-            <strong className="block text-2xl text-gold-500">07:30</strong>slot pertama
+            <strong className="block text-2xl text-gold-500">07:30</strong>Slot pertama
           </span>
           <span>
-            <strong className="block text-2xl text-gold-500">15 min</strong>blok fleksibel
+            <strong className="block text-2xl text-gold-500">15 min</strong>Slot masa
           </span>
         </div>
       </section>
@@ -104,14 +104,14 @@ function LoginContent() {
             <div>
               <strong className="block text-sm text-forest-950">MITS Booking</strong>
               <span className="block text-[10px] uppercase tracking-[0.18em] text-slate-500">
-                Ruang kerja kampus
+                Sistem Tempahan Ruang Kampus
               </span>
             </div>
           </div>
-          <p className="eyebrow">Selamat kembali</p>
-          <h1 className="page-heading mt-2">Ruang anda, di satu tempat.</h1>
+          <p className="eyebrow">Akaun Pengguna</p>
+          <h1 className="page-heading mt-2">Log Masuk ke Sistem Tempahan Ruang</h1>
           <p className="page-subtitle">
-            Teruskan dengan akaun MITS anda untuk melihat ketersediaan dan mengurus tempahan.
+            Sila log masuk dengan akaun MITS anda untuk menyemak ketersediaan dan mengurus tempahan.
           </p>
           {error ? (
             <p className="mt-4 rounded-lg bg-amber-50 p-3 text-xs font-bold text-amber-900" role="alert">
@@ -119,11 +119,11 @@ function LoginContent() {
             </p>
           ) : null}
           {checking ? (
-            <p className="mt-8 text-xs font-bold text-slate-500">Menyemak sesi anda…</p>
+            <p className="mt-8 text-xs font-bold text-slate-500">Menyemak sesi…</p>
           ) : (
             <a className="button-primary mt-8 w-full" href={loginHref}>
               <i className="fa-solid fa-arrow-right-to-bracket" aria-hidden="true" />
-              Teruskan dengan akaun MITS
+              Log Masuk dengan Akaun MITS
             </a>
           )}
           {process.env.NEXT_PUBLIC_DEV_LOGIN === '1' ? (
@@ -134,9 +134,9 @@ function LoginContent() {
             </p>
           ) : null}
           <p className="mt-8 text-center text-xs leading-6 text-slate-500">
-            Pengesahan dikendalikan oleh Zitadel.
+            Pengesahan identiti dikendalikan oleh Zitadel.
             <br />
-            Perlu bantuan? Hubungi juruteknik sekolah.
+            Untuk bantuan, sila hubungi juruteknik sekolah.
           </p>
         </div>
       </main>

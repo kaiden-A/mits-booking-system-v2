@@ -10,7 +10,7 @@ import { useToast } from '@/components/toast'
 import { formatDate, timeRange } from '@/lib/utils'
 
 const filters: Record<string, string> = {
-  all: 'Semua tempahan',
+  all: 'Semua Tempahan',
   active: 'Aktif',
   completed: 'Selesai',
 }
@@ -28,11 +28,11 @@ export default function AdminBookingsPage() {
     cancelBooking.mutate(cancelling.id, {
       onSuccess: () => {
         setCancelling(null)
-        showToast('Tempahan dibatalkan', 'Masa ini tersedia untuk pasukan lain.')
+        showToast('Tempahan Dibatalkan', 'Slot ini kini tersedia untuk pengguna lain.')
       },
       onError: (error) => {
         setCancelling(null)
-        showToast('Tidak dapat membatalkan', error.message, 'error')
+        showToast('Pembatalan Gagal', error.message, 'error')
       },
     })
   }
@@ -40,12 +40,12 @@ export default function AdminBookingsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Operasi"
-        title="Daftar tempahan"
-        subtitle="Cari rekod kampus lengkap, semak pemilikan, dan hapuskan konflik sebelum ia menjadi masalah."
+        eyebrow="Tempahan"
+        title="Senarai Tempahan"
+        subtitle="Semak semua tempahan, pemilik dan status tempahan."
         action={
           <button className="button-primary" type="button" onClick={() => setMassOpen(true)}>
-            <Icon name="fa-calendar-plus" /> Tempahan pukal
+            <Icon name="fa-calendar-plus" /> Tempahan Pukal
           </button>
         }
       />
@@ -65,9 +65,9 @@ export default function AdminBookingsPage() {
         <table className="data-table">
           <thead>
             <tr>
-              <th>Venue</th>
-              <th>Ditempah oleh</th>
-              <th>Tarikh &amp; masa</th>
+              <th>Ruang</th>
+              <th>Pengguna</th>
+              <th>Tarikh dan Masa</th>
               <th>Status</th>
               <th>Tindakan</th>
             </tr>
@@ -104,10 +104,10 @@ export default function AdminBookingsPage() {
                         type="button"
                         onClick={() => setCancelling(booking)}
                       >
-                        <Icon name="fa-trash-can" /> Batal
+                        <Icon name="fa-trash-can" /> Batalkan
                       </button>
                     ) : (
-                      <span className="text-xs text-slate-400">Diarkibkan</span>
+                      <span className="text-xs text-slate-400">Tiada tindakan</span>
                     )}
                   </td>
                 </tr>
@@ -115,7 +115,7 @@ export default function AdminBookingsPage() {
             ) : (
               <tr>
                 <td colSpan={5}>
-                  <div className="py-10 text-center text-sm text-slate-500">Tiada tempahan untuk paparan ini.</div>
+                  <div className="py-10 text-center text-sm text-slate-500">Tiada tempahan untuk dipaparkan.</div>
                 </td>
               </tr>
             )}
@@ -149,27 +149,27 @@ export default function AdminBookingsPage() {
               </div>
               {booking.status === 'upcoming' ? (
                 <button className="button-quiet mt-3" type="button" onClick={() => setCancelling(booking)}>
-                  <Icon name="fa-trash-can" /> Batal tempahan
+                  <Icon name="fa-trash-can" /> Batalkan Tempahan
                 </button>
               ) : null}
             </article>
           ))
         ) : (
-          <EmptyState title="Tiada tempahan padanan" text="Cuba penapis status lain." />
+          <EmptyState title="Tiada Tempahan Sepadan" text="Sila pilih penapis status yang lain." />
         )}
       </div>
       {cancelling ? (
         <Modal
-          title="Batal tempahan ini?"
+          title="Batalkan Tempahan Ini?"
           subtitle="Tindakan ini tidak boleh dibatalkan."
           onClose={() => setCancelling(null)}
           footer={
             <>
               <button className="button-secondary" type="button" onClick={() => setCancelling(null)}>
-                Kekalkan tempahan
+                Kekalkan Tempahan
               </button>
               <button className="button-danger" type="button" onClick={confirmCancel}>
-                <Icon name="fa-trash-can" /> Batal tempahan
+                <Icon name="fa-trash-can" /> Batalkan Tempahan
               </button>
             </>
           }

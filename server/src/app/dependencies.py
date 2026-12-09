@@ -56,7 +56,7 @@ def current_user(
 
 def get_current_user(user: User | None = Depends(current_user)) -> UserPrincipal:
     if user is None:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Belum log masuk.")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Sila log masuk untuk meneruskan.")
     return _principal(user)
 
 
@@ -66,7 +66,7 @@ def get_optional_user(user: User | None = Depends(current_user)) -> UserPrincipa
 
 def require_admin(user: UserPrincipal = Depends(get_current_user)) -> UserPrincipal:
     if not user.is_admin:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Peranan admin diperlukan")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Peranan pentadbir diperlukan.")
     return user
 
 

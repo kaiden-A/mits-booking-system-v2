@@ -27,7 +27,7 @@ export default function SchedulePage() {
             {segment.start}–{segment.end}
           </span>
           <span className="day-row-status">
-            <Icon name="fa-circle" /> Waktu lapang
+            <Icon name="fa-circle" /> Tersedia
           </span>
         </div>
       ) : (
@@ -42,7 +42,7 @@ export default function SchedulePage() {
             </span>
           </div>
           {segment.isMine ? (
-            <Badge label="Tempahan anda" tone="success" icon="fa-user-check" />
+            <Badge label="Tempahan Anda" tone="success" icon="fa-user-check" />
           ) : (
             <Badge label="Ditempah" tone="danger" icon="fa-lock" />
           )}
@@ -50,20 +50,20 @@ export default function SchedulePage() {
       )
     )
   ) : (
-    <EmptyState title="Tiada jadual untuk hari ini" text="Pilih tarikh atau venue lain untuk melihat tempahan." />
+    <EmptyState title="Tiada Tempahan untuk Tarikh Ini" text="Pilih tarikh atau ruang lain untuk melihat jadual." />
   )
 
   return (
     <>
       <PageIntro
-        eyebrow="Jadual kampus"
-        title="Semak ketersediaan"
-        subtitle="Laluan harian blok ditempah dan waktu lapang, supaya anda tahu apa yang sesuai sebelum menempah."
+        eyebrow="Jadual Ruang"
+        title="Ketersediaan Ruang"
+        subtitle="Semak slot yang ditempah dan waktu tersedia bagi setiap ruang."
       />
       <div className="filter-bar mb-7">
         <div className="filter-field">
           <label className="form-label" htmlFor="schedule-venue">
-            Venue
+            Ruang
           </label>
           <select
             className="form-control"
@@ -92,7 +92,7 @@ export default function SchedulePage() {
         </div>
         <div className="pb-0.5">
           <Badge
-            label={venue?.active ? 'Venue aktif' : 'Venue tidak tersedia'}
+            label={venue?.active ? 'Ruang Aktif' : 'Ruang Tidak Aktif'}
             tone={venue?.active ? 'success' : 'danger'}
             icon={venue?.active ? 'fa-circle-check' : 'fa-ban'}
           />
@@ -104,13 +104,13 @@ export default function SchedulePage() {
             <p className="eyebrow">{venue?.location ?? ''}</p>
             <h2 className="mt-1 text-xl font-extrabold tracking-[-0.05em] text-forest-950">{venue?.name ?? ''}</h2>
             <p className="mt-1 text-xs text-slate-500">
-              {formatLongDate(date)} · {venue?.capacity ?? 0} tempat duduk · {bookedCount} tempahan · {Math.round((freeMinutes / 60) * 10) / 10} jam lapang
+              {formatLongDate(date)} · kapasiti {venue?.capacity ?? 0} orang · {bookedCount} tempahan · {Math.round((freeMinutes / 60) * 10) / 10} jam tersedia
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Badge label="Waktu lapang" tone="muted" icon="fa-circle" />
+            <Badge label="Tersedia" tone="muted" icon="fa-circle" />
             <Badge label="Ditempah" tone="danger" icon="fa-lock" />
-            <Badge label="Tempahan anda" tone="success" icon="fa-user-check" />
+            <Badge label="Tempahan Anda" tone="success" icon="fa-user-check" />
           </div>
         </div>
         <div className="day-lane">{lane}</div>

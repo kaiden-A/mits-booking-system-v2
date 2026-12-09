@@ -12,17 +12,17 @@ export default function AdminInventoryPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Perancangan"
-        title="Tempahan pukal"
-        subtitle="Tempah julat tarikh penuh untuk acara, peperiksaan, atau aktiviti seluruh kampus."
+        eyebrow="Tempahan"
+        title="Tempahan Pukal"
+        subtitle="Tempah slot bagi sesuatu ruang merentas beberapa hari untuk acara, peperiksaan atau aktiviti kampus."
       />
       <div className="card p-5 sm:p-7">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Kesediaan venue</p>
-            <h2 className="mt-1">Pilih ruang untuk dirancang</h2>
+            <p className="eyebrow">Ketersediaan Ruang</p>
+            <h2 className="mt-1">Pilih Ruang untuk Tempahan Pukal</h2>
           </div>
-          <span className="text-xs font-bold text-slate-500">{venues.length} venue aktif</span>
+          <span className="text-xs font-bold text-slate-500">{venues.length} ruang aktif</span>
         </div>
         {venues.length ? (
           <div className="grid gap-3">
@@ -38,18 +38,18 @@ export default function AdminInventoryPage() {
                   <div>
                     <h3 className="text-sm font-extrabold text-forest-950">{venue.name}</h3>
                     <p className="mt-1 text-xs text-slate-500">
-                      {venue.location} · {venue.capacity} tempat duduk
+                      {venue.location} · kapasiti {venue.capacity} orang
                     </p>
                   </div>
                 </div>
                 <button className="button-secondary" type="button" onClick={() => setMassVenueId(venue.id)}>
-                  <Icon name="fa-calendar-plus" /> Rancang tarikh
+                  <Icon name="fa-calendar-plus" /> Pilih Tarikh
                 </button>
               </div>
             ))}
           </div>
         ) : (
-          <EmptyState title="Tiada venue aktif" text="Aktifkan venue terlebih dahulu supaya ia boleh menerima tempahan pukal." />
+          <EmptyState title="Tiada Ruang Aktif" text="Aktifkan ruang terlebih dahulu sebelum membuat tempahan pukal." />
         )}
       </div>
       {massVenueId ? (

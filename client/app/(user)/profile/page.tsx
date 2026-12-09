@@ -17,8 +17,8 @@ export default function ProfilePage() {
     <>
       <PageIntro
         eyebrow="Akaun"
-        title="Profil anda"
-        subtitle="Identiti MITS anda diuruskan dengan selamat melalui akaun sekolah."
+        title="Profil Pengguna"
+        subtitle="Maklumat identiti MITS anda diuruskan dengan selamat melalui akaun sekolah."
       />
       <div className="grid gap-6 lg:grid-cols-[0.7fr_1.3fr]">
         <section className="card p-6 text-center">
@@ -28,22 +28,22 @@ export default function ProfilePage() {
           <h2 className="mt-4 text-lg font-extrabold tracking-[-0.04em] text-forest-950">{me?.name ?? '…'}</h2>
           <p className="mt-1 text-xs text-slate-500">{me?.email ?? ''}</p>
           <div className="mt-3 flex justify-center">
-            <Badge label="Akaun MITS aktif" tone="success" icon="fa-circle-check" />
+            <Badge label="Akaun MITS Aktif" tone="success" icon="fa-circle-check" />
           </div>
         </section>
         <section className="card p-6">
-          <p className="eyebrow">Maklumat akaun</p>
+          <p className="eyebrow">Maklumat Akaun</p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <div>
-              <span className="form-label">Nama penuh</span>
+              <span className="form-label">Nama Penuh</span>
               <p className="text-sm font-bold text-forest-950">{me?.name ?? '…'}</p>
             </div>
             <div>
-              <span className="form-label">Alamat e-mel</span>
+              <span className="form-label">Alamat E-mel</span>
               <p className="break-all text-sm font-bold text-forest-950">{me?.email ?? '…'}</p>
             </div>
             <div>
-              <span className="form-label">Tahap akses</span>
+              <span className="form-label">Tahap Akses</span>
               <p className="text-sm font-bold text-forest-950">{roleName}</p>
             </div>
             <div>
@@ -55,8 +55,8 @@ export default function ProfilePage() {
           </div>
           <div className="mt-7 rounded-xl bg-forest-50 p-4 text-xs leading-5 text-forest-800">
             <Icon name="fa-shield-halved" className="mr-1" />
-            Kata laluan, pengesahan berbilang faktor, dan sesi diuruskan oleh Zitadel. Anda tidak perlu
-            menyimpan kata laluan tempahan yang berasingan.
+            Kata laluan, pengesahan berbilang faktor dan sesi diuruskan oleh Zitadel. Anda tidak perlu
+            menyimpan kata laluan berasingan untuk sistem ini.
           </div>
         </section>
       </div>

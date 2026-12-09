@@ -28,15 +28,15 @@ export function MassBookingModal({
 
   const handleSubmit = () => {
     if (!userId) {
-      showToast('Pilih untuk siapa tempahan dibuat', 'Pilih pengguna yang memiliki tempahan ini.', 'error')
+      showToast('Pilih Pengguna', 'Sila pilih pengguna bagi tempahan ini.', 'error')
       return
     }
     if (!reason.trim()) {
-      showToast('Tambah sebab', 'Beritahu pasukan tujuan blok ini.', 'error')
+      showToast('Nyatakan Tujuan', 'Sila nyatakan tujuan tempahan ini.', 'error')
       return
     }
     if (endDate < startDate) {
-      showToast('Semak julat tarikh', 'Tarikh tamat mesti selepas tarikh mula.', 'error')
+      showToast('Semak Julat Tarikh', 'Tarikh tamat mesti selepas tarikh mula.', 'error')
       return
     }
     massBooking.mutate(
@@ -52,14 +52,14 @@ export function MassBookingModal({
         onSuccess: (result) => {
           onClose()
           showToast(
-            'Julat tarikh dicipta',
-            `${result.createdCount} blok ${duration} minit telah ditambah ke daftar tempahan${
-              result.conflictCount ? `. ${result.conflictCount} konflik dikekalkan.` : '.'
+            'Tempahan Pukal Dicipta',
+            `${result.createdCount} slot ${duration} minit telah ditambah ke senarai tempahan${
+              result.conflictCount ? `. ${result.conflictCount} konflik dikesan.` : '.'
             }`
           )
         },
         onError: (error) => {
-          showToast('Tidak dapat mencipta tempahan', error.message, 'error')
+          showToast('Tempahan Pukal Tidak Dapat Dicipta', error.message, 'error')
         },
       }
     )
@@ -67,8 +67,8 @@ export function MassBookingModal({
 
   return (
     <Modal
-      title="Cipta tempahan berulang"
-      subtitle="Tempah blok di sesuatu venue merentas julat tarikh."
+      title="Cipta Tempahan Pukal"
+      subtitle="Tempah slot bagi sesuatu ruang merentas julat tarikh."
       onClose={onClose}
       footer={
         <>
@@ -81,7 +81,8 @@ export function MassBookingModal({
             disabled={massBooking.isPending}
             onClick={handleSubmit}
           >
-            <Icon name="fa-calendar-plus" /> Cipta tempahan
+            <Icon name={massBooking.isPending ? 'fa-circle-notch' : 'fa-calendar-plus'} className={massBooking.isPending ? 'fa-spin' : ''} />{' '}
+            {massBooking.isPending ? 'Mencipta…' : 'Cipta Tempahan'}
           </button>
         </>
       }
@@ -89,7 +90,7 @@ export function MassBookingModal({
       <div className="grid gap-4">
         <div>
           <label className="form-label" htmlFor="mass-user">
-            Tempah untuk
+            Pengguna
           </label>
           <select
             className="form-control"
@@ -107,7 +108,7 @@ export function MassBookingModal({
         </div>
         <div>
           <label className="form-label" htmlFor="mass-venue">
-            Venue
+            Ruang
           </label>
           <select
             className="form-control"
@@ -115,7 +116,7 @@ export function MassBookingModal({
             value={selectedVenueId}
             onChange={(event) => setSelectedVenueId(event.target.value)}
           >
-            <option value="">Pilih venue</option>
+            <option value="">Pilih Ruang</option>
             {venues.map((venue) => (
               <option key={venue.id} value={venue.id}>
                 {venue.name}
@@ -125,7 +126,7 @@ export function MassBookingModal({
         </div>
         <div>
           <label className="form-label" htmlFor="mass-duration">
-            Tempoh setiap blok
+            Tempoh Setiap Slot
           </label>
           <select
             className="form-control"
@@ -143,7 +144,7 @@ export function MassBookingModal({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="form-label" htmlFor="mass-start">
-              Dari
+              Tarikh Mula
             </label>
             <input
               className="form-control"
@@ -156,7 +157,7 @@ export function MassBookingModal({
           </div>
           <div>
             <label className="form-label" htmlFor="mass-end">
-              Hingga
+              Tarikh Tamat
             </label>
             <input
               className="form-control"
@@ -170,18 +171,18 @@ export function MassBookingModal({
         </div>
         <div>
           <label className="form-label" htmlFor="mass-reason">
-            Sebab
+            Tujuan
           </label>
           <input
             className="form-control"
             id="mass-reason"
-            placeholder="cth. Persediaan minggu peperiksaan"
+            placeholder="Contoh: Persediaan minggu peperiksaan"
             value={reason}
             onChange={(event) => setReason(event.target.value)}
           />
         </div>
         <p className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900">
-          Tempahan sedia ada dikekalkan dan dilaporkan sebagai konflik. Blok yang akan tamat selepas 23:30 dilangkau.
+          Tempahan sedia ada akan dikekalkan dan dilaporkan sebagai konflik. Slot yang tamat selepas 23:30 akan dilangkau.
         </p>
       </div>
     </Modal>

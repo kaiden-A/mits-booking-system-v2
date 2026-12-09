@@ -24,25 +24,25 @@ interface NavItem {
 
 const userNavigation: NavItem[] = [
   { key: 'dashboard', icon: 'fa-house', label: 'Ringkasan', route: '/dashboard' },
-  { key: 'reserve', icon: 'fa-calendar-plus', label: 'Tempah ruang', route: '/reserve' },
-  { key: 'schedule', icon: 'fa-table-cells-large', label: 'Semak jadual', route: '/schedule' },
-  { key: 'bookings', icon: 'fa-clipboard-list', label: 'Tempahan saya', route: '/bookings' },
+  { key: 'reserve', icon: 'fa-calendar-plus', label: 'Tempah Ruang', route: '/reserve' },
+  { key: 'schedule', icon: 'fa-table-cells-large', label: 'Jadual Ruang', route: '/schedule' },
+  { key: 'bookings', icon: 'fa-clipboard-list', label: 'Tempahan Saya', route: '/bookings' },
   { key: 'profile', icon: 'fa-user', label: 'Profil', route: '/profile' },
 ]
 
 const adminNavigation: NavItem[] = [
   { key: 'admin', icon: 'fa-chart-line', label: 'Ringkasan', route: '/admin' },
   { key: 'admin-bookings', icon: 'fa-calendar-check', label: 'Tempahan', route: '/admin/bookings' },
-  { key: 'admin-venues', icon: 'fa-building', label: 'Venue', route: '/admin/venues' },
+  { key: 'admin-venues', icon: 'fa-building', label: 'Ruang', route: '/admin/venues' },
   { key: 'admin-users', icon: 'fa-users', label: 'Pengguna', route: '/admin/users' },
-  { key: 'admin-news', icon: 'fa-newspaper', label: 'Berita', route: '/admin/news' },
-  { key: 'admin-inventory', icon: 'fa-boxes-stacked', label: 'Inventori', route: '/admin/inventory' },
+  { key: 'admin-news', icon: 'fa-newspaper', label: 'Notis', route: '/admin/news' },
+  { key: 'admin-inventory', icon: 'fa-boxes-stacked', label: 'Tempahan Pukal', route: '/admin/inventory' },
 ]
 
 const mobileMoreItems: NavItem[] = [
   { key: 'profile', icon: 'fa-user', label: 'Profil', route: '/profile' },
-  { key: 'admin-news', icon: 'fa-newspaper', label: 'Berita', route: '/admin/news' },
-  { key: 'admin-inventory', icon: 'fa-boxes-stacked', label: 'Inventori', route: '/admin/inventory' },
+  { key: 'admin-news', icon: 'fa-newspaper', label: 'Notis', route: '/admin/news' },
+  { key: 'admin-inventory', icon: 'fa-boxes-stacked', label: 'Tempahan Pukal', route: '/admin/inventory' },
 ]
 
 function activeKey(pathname: string, admin: boolean): string {
@@ -62,7 +62,7 @@ function moreItemsFor(admin: boolean, signedInIsAdmin: boolean): NavItem[] {
   if (admin) return mobileMoreItems
   const items: NavItem[] = [{ key: 'profile', icon: 'fa-user', label: 'Profil', route: '/profile' }]
   if (signedInIsAdmin) {
-    items.push({ key: 'admin', icon: 'fa-shield-halved', label: 'Ruang kerja admin', route: '/admin' })
+    items.push({ key: 'admin', icon: 'fa-shield-halved', label: 'Pentadbiran Sistem', route: '/admin' })
   }
   return items
 }
@@ -113,7 +113,7 @@ function NotificationBell() {
                 type="button"
                 onClick={() => markAllRead.mutate()}
               >
-                Tanda semua sebagai dibaca
+                Tanda Semua sebagai Dibaca
               </button>
             ) : null}
           </div>
@@ -169,7 +169,7 @@ export function Shell({
   const [moreOpen, setMoreOpen] = useState(false)
   const navigation = admin ? adminNavigation : userNavigation
   const active = activeKey(pathname, admin)
-  const topSubtitle = admin ? 'Operasi dan akses' : 'Ruang kampus, dipermudah'
+  const topSubtitle = admin ? 'Pentadbiran dan akses' : 'Tempahan ruang kampus'
   const avatarLabel = me?.name ? initials(me.name) : 'AR'
   const signedInIsAdmin = hasAdminRole(me?.roles)
 
@@ -191,10 +191,10 @@ export function Shell({
             <span className="brand-mark">M</span>
             <span>
               <strong>MITS Booking</strong>
-              <span>{admin ? 'Ruang kerja admin' : 'Ruang kerja sekolah'}</span>
+              <span>{admin ? 'Pentadbiran Sistem' : 'Sistem Tempahan Ruang'}</span>
             </span>
           </Link>
-          <p className="nav-label">{admin ? 'Urus' : 'Ruang kerja'}</p>
+          <p className="nav-label">{admin ? 'Pengurusan' : 'Menu Utama'}</p>
           <nav className="nav-list">
             {navigation.map((item) => (
               <Link
@@ -209,22 +209,22 @@ export function Shell({
           </nav>
           {!admin && signedInIsAdmin ? (
             <>
-              <p className="nav-label mt-8">Urus</p>
+              <p className="nav-label mt-8">Pengurusan</p>
               <nav className="nav-list">
                 <Link className="nav-item" href="/admin">
                   <Icon name="fa-shield-halved" />
-                  <span>Ruang kerja admin</span>
+                  <span>Pentadbiran Sistem</span>
                 </Link>
               </nav>
             </>
           ) : null}
           {admin ? (
             <>
-              <p className="nav-label mt-8">Ruang kerja</p>
+              <p className="nav-label mt-8">Menu Utama</p>
               <nav className="nav-list">
                 <Link className="nav-item" href="/dashboard">
                   <Icon name="fa-house" />
-                  <span>Ruang kerja tempahan</span>
+                  <span>Tempahan Ruang</span>
                 </Link>
               </nav>
             </>
@@ -234,21 +234,21 @@ export function Shell({
             <button
               className="nav-item w-full"
               type="button"
-              onClick={() => showToast('Perlu bantuan?', 'Hubungi juruteknik sekolah untuk sokongan akaun atau venue.')}
+              onClick={() => showToast('Bantuan', 'Untuk bantuan akaun atau tempahan, sila hubungi juruteknik sekolah.')}
             >
               <Icon name="fa-circle-question" />
-              <span>Pusat bantuan</span>
+              <span>Bantuan</span>
             </button>
             <a className="nav-item" href="/api/auth/logout">
               <Icon name="fa-arrow-right-from-bracket" />
-              <span>Log keluar</span>
+              <span>Log Keluar</span>
             </a>
           </nav>
         </div>
         <p className="sidebar-footer">
           MITS · Alam Impian Klang
           <br />
-          <span className="mono">ruang kerja / 2026</span>
+          <span className="mono">sistem tempahan / 2026</span>
         </p>
       </aside>
       <div className="main-wrap">
@@ -290,8 +290,8 @@ export function Shell({
       </nav>
       {moreOpen ? (
         <Modal
-          title="Alat ruang kerja lain"
-          subtitle="Semua yang lain masih satu ketikan jauhnya."
+          title="Menu Lain"
+          subtitle="Pilih menu yang diperlukan."
           onClose={() => setMoreOpen(false)}
         >
           <div className="grid gap-2">

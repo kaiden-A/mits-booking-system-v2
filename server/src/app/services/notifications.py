@@ -13,10 +13,10 @@ from app.models.users import User
 from app.models.venues import Venue
 from app.services import notifier
 
-TITLE = "Jangan lupa menandatangani buku kunci"
+TITLE = "Peringatan Tempahan"
 MESSAGE = (
-    "Tempahan anda di {venue} bermula pada {start}. Sila tandatangani buku kunci "
-    "di pejabat sebelum menggunakan venue."
+    "Tempahan anda di {venue} akan bermula pada {start}. Sila tandatangani buku kunci "
+    "di pejabat sebelum menggunakan ruang."
 )
 
 
@@ -75,7 +75,7 @@ def compute_due(db: Session, now: datetime | None = None) -> dict[str, Any]:
 
         email_ok = notifier.send_html(
             user.email,
-            f"Peringatan: {venue.name} pada {res.start_time.strftime('%H:%M')}",
+            f"Peringatan Tempahan: {venue.name} pada {res.start_time.strftime('%H:%M')}",
             to_name=user.name,
             tags=["booking_reminder"],
             html_content=notifier.render_template(
@@ -139,7 +139,7 @@ def mark_read(db: Session, user_id, notification_id) -> None:
         )
     ).scalar_one_or_none()
     if not row:
-        raise HTTPException(status_code=404, detail="Notifikasi tidak ditemui")
+        raise HTTPException(status_code=404, detail="Notifikasi tidak ditemui.")
     row.read_at = datetime.now(timezone.utc)
     db.commit()
 

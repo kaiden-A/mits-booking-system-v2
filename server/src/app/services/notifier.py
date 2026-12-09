@@ -76,7 +76,7 @@ def _dev_banner(original_to: str, actual_to: str) -> str:
         '<div style="margin:0 0 16px;padding:10px 14px;border:1px solid #f0c36d;'
         "border-radius:10px;background:#fff7e0;color:#7a4a00;font-family:Arial,"
         'Helvetica,sans-serif;font-size:12px;line-height:1.5;">'
-        "<strong>EMEL DEV</strong> — asalnya kepada "
+        "<strong>E-MEL DEV</strong> — asalnya kepada "
         f"<strong>{escape(original_to)}</strong>; dihantar kepada "
         f"<strong>{escape(actual_to)}</strong>."
         "</div>"

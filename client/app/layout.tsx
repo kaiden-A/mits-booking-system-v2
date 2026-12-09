@@ -7,8 +7,9 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 const dmMono = DM_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-dm-mono' })
 
 export const metadata: Metadata = {
-  title: 'MITS Booking | Ruang Kerja',
-  description: 'Satu tempat dikongsi untuk pasukan MITS mencari ruang, menyemak jadual, dan memastikan hari berjalan lancar.',
+  title: 'MITS Booking | Sistem Tempahan Ruang',
+  description:
+    'Sistem tempahan ruang MITS untuk menyemak ketersediaan, membuat tempahan dan mengurus jadual ruang sekolah.',
 }
 
 export const viewport = {

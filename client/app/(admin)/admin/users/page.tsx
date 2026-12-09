@@ -16,10 +16,10 @@ export default function AdminUsersPage() {
       {
         onSuccess: () =>
           showToast(
-            !isActive ? 'Akses dipulihkan' : 'Akses dinyahaktifkan',
+            !isActive ? 'Akses Diaktifkan Semula' : 'Akses Dinyahaktifkan',
             `${name} kini ${!isActive ? 'aktif' : 'tidak aktif'}.`
           ),
-        onError: (error) => showToast('Tidak dapat mengemas kini akses', error.message, 'error'),
+        onError: (error) => showToast('Akses Pengguna Tidak Dapat Dikemas Kini', error.message, 'error'),
       }
     )
   }
@@ -31,8 +31,8 @@ export default function AdminUsersPage() {
     <>
       <PageIntro
         eyebrow="Akses"
-        title="Pengguna dan kebenaran"
-        subtitle="Pastikan akses selaras dengan siapa yang aktif di kampus. Akaun dicipta melalui identiti MITS (Zitadel)."
+        title="Pengguna dan Peranan"
+        subtitle="Urus status dan peranan pengguna. Akaun pengguna dicipta melalui identiti MITS (Zitadel)."
       />
       {users.length ? (
         <>
@@ -129,8 +129,8 @@ export default function AdminUsersPage() {
         </>
       ) : (
         <EmptyState
-          title="Belum ada pengguna"
-          text="Pengguna akan muncul di sini selepas log masuk pertama dengan akaun identiti MITS."
+          title="Tiada Pengguna"
+          text="Pengguna akan dipaparkan di sini selepas log masuk pertama dengan akaun identiti MITS."
         />
       )}
     </>

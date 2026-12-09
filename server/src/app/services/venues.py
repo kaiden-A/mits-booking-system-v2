@@ -28,5 +28,5 @@ def list_venues(db: Session, active_only: bool = False) -> list[dict[str, Any]]:
 def get_venue(db: Session, venue_id) -> Venue:
     venue = db.get(Venue, venue_id)
     if not venue:
-        raise HTTPException(status_code=404, detail="Venue tidak ditemui")
+        raise HTTPException(status_code=404, detail="Ruang tidak ditemui.")
     return venue

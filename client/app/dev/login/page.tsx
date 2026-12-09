@@ -130,7 +130,7 @@ export default function DevLoginPage() {
         if (!res.ok) throw new Error(body?.detail || `Ralat ${res.status}`)
         const delivery = body as Delivery
         setNotice(
-          `${delivery.ok ? 'Emel dihantar' : 'Emel gagal'} kepada ${delivery.to}` +
+          `${delivery.ok ? 'E-mel dihantar' : 'E-mel gagal'} kepada ${delivery.to}` +
             (delivery.redirected ? ` (asal ${delivery.originalTo})` : '') +
             (delivery.mocked ? ' — mod mock' : '') +
             (delivery.messageId ? ` · ${delivery.messageId}` : '')
@@ -189,10 +189,10 @@ export default function DevLoginPage() {
               <p className="eyebrow">Persekitaran pembangunan</p>
             </div>
             <h1 className="mt-2 text-3xl font-extrabold tracking-[-0.05em] text-forest-950">
-              Log masuk dev
+              Log Masuk Dev
             </h1>
             <p className="mt-1 text-sm text-slate-500">
-              Pilih pengguna dan peranan. Sesi ini hanya menyentuh pangkalan data dev.
+              Pilih pengguna dan peranan. Sesi ini hanya menggunakan pangkalan data pembangunan.
             </p>
           </div>
           <a className="button-secondary" href="/login">
@@ -224,7 +224,7 @@ export default function DevLoginPage() {
           <div className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
             <section className="card p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-extrabold text-forest-950">Pengguna dev</h2>
+                <h2 className="text-sm font-extrabold text-forest-950">Pengguna Dev</h2>
                 <Badge
                   label={`${options.database.host}/${options.database.name}`}
                   tone="gold"
@@ -232,7 +232,7 @@ export default function DevLoginPage() {
                 />
               </div>
               <p className="mb-4 rounded-lg bg-amber-50 p-3 text-[11px] leading-5 text-amber-900">
-                Data dev sahaja. Pangkalan data produksi tidak digunakan apabila sesi dev aktif.
+                Data pembangunan sahaja. Pangkalan data pengeluaran tidak digunakan apabila sesi dev aktif.
               </p>
               {options.users.length ? (
                 <div className="grid gap-2">
@@ -253,7 +253,7 @@ export default function DevLoginPage() {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <strong className="text-sm text-forest-950">{user.name}</strong>
                           <span className="text-[10px] font-bold text-slate-400">
-                            {user.isActive ? 'Aktif' : 'Nyahaktif'}
+                            {user.isActive ? 'Aktif' : 'Tidak Aktif'}
                           </span>
                         </div>
                         <p className="mt-0.5 break-all text-[11px] text-slate-500">{user.email}</p>
@@ -273,16 +273,16 @@ export default function DevLoginPage() {
                 </div>
               ) : (
                 <p className="text-sm text-slate-500">
-                  Pangkalan data dev kosong. Jalankan{' '}
+                  Pangkalan data pembangunan kosong. Jalankan{' '}
                   <code>uv run python -m scripts.seed_dev</code>.
                 </p>
               )}
             </section>
 
             <aside className="card h-fit p-5">
-              <h2 className="text-sm font-extrabold text-forest-950">Peranan sesi</h2>
+              <h2 className="text-sm font-extrabold text-forest-950">Peranan Sesi</h2>
               <p className="mt-1 text-[11px] leading-5 text-slate-500">
-                Pilih satu atau lebih. Peranan ditulis pada pengguna dev sebelum sesi dicipta.
+                Pilih satu atau lebih peranan. Peranan akan dikemas kini pada pengguna dev sebelum sesi dicipta.
               </p>
               <div className="mt-4 grid gap-2">
                 {options.roles.map((role) => (
@@ -305,7 +305,7 @@ export default function DevLoginPage() {
                 disabled={busy || !selectedUser || selectedRoles.length === 0}
                 onClick={login}
               >
-                <Icon name="fa-right-to-bracket" /> {busy ? 'Memproses…' : 'Log masuk dev'}
+                <Icon name="fa-right-to-bracket" /> {busy ? 'Memproses…' : 'Log Masuk Dev'}
               </button>
               <button
                 className="button-secondary mt-2 w-full"
@@ -313,7 +313,7 @@ export default function DevLoginPage() {
                 disabled={busy || !selectedUser}
                 onClick={testEmail}
               >
-                <Icon name="fa-paper-plane" /> Hantar emel ujian
+                <Icon name="fa-paper-plane" /> Hantar e-mel ujian
               </button>
               <button
                 className="button-secondary mt-2 w-full"
@@ -321,7 +321,7 @@ export default function DevLoginPage() {
                 disabled={busy}
                 onClick={runReminders}
               >
-                <Icon name="fa-bell" /> Jalankan peringatan due
+                <Icon name="fa-bell" /> Jalankan Peringatan
               </button>
               <p className="mt-2 text-center text-[10px] leading-4 text-slate-400">
                 Hanya tempahan yang bermula dalam 15 minit akan datang.
@@ -332,7 +332,7 @@ export default function DevLoginPage() {
                 disabled={busy}
                 onClick={logout}
               >
-                <Icon name="fa-arrow-right-from-bracket" /> Log keluar
+                <Icon name="fa-arrow-right-from-bracket" /> Log Keluar
               </button>
             </aside>
           </div>
@@ -340,7 +340,7 @@ export default function DevLoginPage() {
 
         <p className="mt-6 text-center text-[10px] leading-4 text-slate-400">
           Dev login hanya didaftarkan apabila <code>APP_ENV=dev</code> dan{' '}
-          <code>DEV_LOGIN_ENABLED=true</code>. Tidak tersedia dalam produksi.
+          <code>DEV_LOGIN_ENABLED=true</code>. Tidak tersedia dalam persekitaran pengeluaran.
         </p>
       </div>
     </main>

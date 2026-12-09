@@ -20,23 +20,23 @@ export default function DashboardPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Ruang kerja anda sepintas lalu"
-        title="Selamat pagi"
-        subtitle="Lihat tempahan seterusnya, semak ruang kosong, dan buat tempahan baharu tanpa menyelongkar menu."
+        eyebrow="Ringkasan"
+        title="Selamat Datang"
+        subtitle="Semak tempahan akan datang, ketersediaan ruang dan buat tempahan baharu."
       />
       <section className="hero-card mb-6">
         <div className="relative z-10 grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <p className="hero-eyebrow">Sedia bila anda sedia</p>
-            <h2>Cari ruang untuk sesi seterusnya.</h2>
-            <p>Pilih venue, tempoh, dan masa mula. Kami hanya akan tunjukkan blok yang benar-benar sesuai.</p>
+            <p className="hero-eyebrow">Tempahan Baharu</p>
+            <h2>Cari Ruang untuk Tempahan Anda</h2>
+            <p>Pilih ruang, tempoh dan masa mula. Hanya slot yang tersedia akan dipaparkan.</p>
             <Link className="button-primary" href="/reserve">
-              <Icon name="fa-calendar-plus" /> Tempah ruang
+              <Icon name="fa-calendar-plus" /> Tempah Ruang
             </Link>
           </div>
           <div className="hidden min-w-48 rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm sm:block">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-emerald-200/60">
-              Seterusnya dalam kalendar anda
+              Tempahan Seterusnya
             </p>
             <p className="mt-3 font-mono text-xl text-gold-500">
               {nextBooking ? timeRange(nextBooking.startTime, nextBooking.endTime) : '—'}
@@ -48,16 +48,16 @@ export default function DashboardPage() {
         </div>
       </section>
       <div className="stat-grid mb-8">
-        <StatCard icon="fa-calendar-check" value={upcoming.length} label="Tempahan akan datang" />
-        <StatCard icon="fa-building" value={activeVenues.length} label="Ruang aktif" />
-        <StatCard icon="fa-signal" value={campus?.bookings ?? 0} label="Tempahan hari ini" />
+        <StatCard icon="fa-calendar-check" value={upcoming.length} label="Tempahan Akan Datang" />
+        <StatCard icon="fa-building" value={activeVenues.length} label="Ruang Aktif" />
+        <StatCard icon="fa-signal" value={campus?.bookings ?? 0} label="Tempahan Hari Ini" />
       </div>
       <div className="grid gap-7 xl:grid-cols-[1.35fr_0.65fr]">
         <section>
           <div className="section-heading">
-            <h2>Akan datang</h2>
+            <h2>Tempahan Akan Datang</h2>
             <Link href="/bookings">
-              Lihat semua <Icon name="fa-arrow-right" />
+              Lihat Semua <Icon name="fa-arrow-right" />
             </Link>
           </div>
           <div className="grid gap-3">
@@ -65,9 +65,9 @@ export default function DashboardPage() {
               visibleBookings.map((booking) => <BookingCard key={booking.id} booking={booking} />)
             ) : (
               <EmptyState
-                title="Belum ada tempahan"
-                text="Tempahan seterusnya akan muncul di sini."
-                actionLabel="Tempah ruang"
+                title="Tiada Tempahan Akan Datang"
+                text="Tempahan akan datang akan dipaparkan di sini."
+                actionLabel="Tempah Ruang"
                 actionHref="/reserve"
               />
             )}
@@ -76,30 +76,30 @@ export default function DashboardPage() {
         <aside className="grid gap-4">
           <div className="card p-5">
             <div className="section-heading mb-4">
-              <h2>Hari ini di MITS</h2>
-              <Badge label="Langsung" tone="success" icon="fa-signal" />
+              <h2>Ringkasan Hari Ini</h2>
+              <Badge label="Terkini" tone="success" icon="fa-signal" />
             </div>
             <div className="flex items-end justify-between">
               <div>
                 <strong className="block text-3xl tracking-[-0.07em] text-forest-950">
                   {campus?.bookings ?? 0}
                 </strong>
-                <span className="text-xs font-bold text-slate-500">tempahan aktif hari ini</span>
+                <span className="text-xs font-bold text-slate-500">tempahan hari ini</span>
               </div>
               <div className="h-16 w-16 rounded-full border-[7px] border-gold-200 border-t-forest-700" />
             </div>
             <p className="mt-5 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">
-              Pandangan pantas jadual kampus, dikemas kini apabila tempahan berubah.
+              Ringkasan jadual kampus yang dikemas kini secara automatik.
             </p>
           </div>
           <div className="card border-l-4 border-l-gold-500 p-5">
             <p className="eyebrow">Notis</p>
-            <h2 className="mt-2 text-sm font-extrabold text-forest-950">Peringatan tetingkap tempahan</h2>
+            <h2 className="mt-2 text-sm font-extrabold text-forest-950">Peringatan Tempahan</h2>
             <p className="mt-2 text-xs leading-5 text-slate-500">
-              Sila batalkan bilik yang tidak digunakan lebih awal supaya pasukan lain boleh merancang.
+              Sila batalkan tempahan yang tidak digunakan supaya ruang dapat digunakan oleh pengguna lain.
             </p>
             <Link className="text-link mt-3 inline-flex" href="/schedule">
-              Semak jadual <Icon name="fa-arrow-right" />
+              Lihat Jadual <Icon name="fa-arrow-right" />
             </Link>
           </div>
         </aside>

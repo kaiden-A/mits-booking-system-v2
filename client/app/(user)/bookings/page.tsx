@@ -28,11 +28,11 @@ export default function BookingsPage() {
     cancelReservation.mutate(cancelling.id, {
       onSuccess: () => {
         setCancelling(null)
-        showToast('Tempahan dibatalkan', 'Masa ini tersedia untuk pasukan lain.')
+        showToast('Tempahan Dibatalkan', 'Slot ini kini tersedia untuk pengguna lain.')
       },
       onError: (error) => {
         setCancelling(null)
-        showToast('Tidak dapat membatalkan', error.message, 'error')
+        showToast('Pembatalan Gagal', error.message, 'error')
       },
     })
   }
@@ -40,9 +40,9 @@ export default function BookingsPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Aktiviti anda"
-        title="Tempahan saya"
-        subtitle="Urus tempahan akan datang dan pastikan jadual anda kemas."
+        eyebrow="Tempahan"
+        title="Tempahan Saya"
+        subtitle="Semak dan urus tempahan anda."
       />
       <div className="mb-6 flex flex-wrap gap-2">
         <button
@@ -50,7 +50,7 @@ export default function BookingsPage() {
           type="button"
           onClick={() => setFilter('upcoming')}
         >
-          Akan datang <span className="ml-1 opacity-70">{upcoming.length}</span>
+          Akan Datang <span className="ml-1 opacity-70">{upcoming.length}</span>
         </button>
         <button
           className={filter === 'completed' ? 'button-primary' : 'button-secondary'}
@@ -67,25 +67,25 @@ export default function BookingsPage() {
           ))
         ) : (
           <EmptyState
-            title={filter === 'completed' ? 'Tiada tempahan selesai' : 'Kalendar anda kosong'}
-            text="Pilih venue dan tarikh untuk membuat tempahan seterusnya."
-            actionLabel="Tempah ruang"
+            title={filter === 'completed' ? 'Tiada Tempahan Selesai' : 'Tiada Tempahan Akan Datang'}
+            text="Pilih ruang dan tarikh untuk membuat tempahan baharu."
+            actionLabel="Tempah Ruang"
             actionHref="/reserve"
           />
         )}
       </div>
       {cancelling ? (
         <Modal
-          title="Batal tempahan ini?"
+          title="Batalkan Tempahan Ini?"
           subtitle="Tindakan ini tidak boleh dibatalkan."
           onClose={() => setCancelling(null)}
           footer={
             <>
               <button className="button-secondary" type="button" onClick={() => setCancelling(null)}>
-                Kekalkan tempahan
+                Kekalkan Tempahan
               </button>
               <button className="button-danger" type="button" onClick={confirmCancel}>
-                <Icon name="fa-trash-can" /> Batal tempahan
+                <Icon name="fa-trash-can" /> Batalkan Tempahan
               </button>
             </>
           }
@@ -96,7 +96,7 @@ export default function BookingsPage() {
               {formatLongDate(cancelling.bookingDate)} · {timeRange(cancelling.startTime, cancelling.endTime)}
             </div>
           </div>
-          <p className="mt-4 text-sm text-slate-600">Membatalkan awal membantu pasukan lain menggunakan ruang ini.</p>
+          <p className="mt-4 text-sm text-slate-600">Pembatalan awal membolehkan ruang ini digunakan oleh pengguna lain.</p>
         </Modal>
       ) : null}
     </>

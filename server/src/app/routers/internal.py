@@ -12,7 +12,7 @@ router = APIRouter(prefix="/internal", tags=["internal"])
 
 def require_internal_secret(x_internal_secret: Annotated[str | None, Header()] = None) -> None:
     if x_internal_secret != get_settings().internal_secret:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Dilarang")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Akses ditolak.")
 
 
 @router.post("/notifications/due")

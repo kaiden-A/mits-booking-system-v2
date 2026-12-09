@@ -31,16 +31,16 @@ def create_reservations(
     today = today_myt(db)
 
     if target_date < today:
-        raise HTTPException(status_code=400, detail="Pilih tarikh akan datang")
+        raise HTTPException(status_code=400, detail="Sila pilih tarikh hari ini atau tarikh akan datang.")
     if not venue.active:
-        raise HTTPException(status_code=400, detail="Venue dijeda")
+        raise HTTPException(status_code=400, detail="Ruang ini tidak aktif.")
 
     starts = sorted(set(start_times))
     valid: list[time] = []
     for raw in starts:
         start = time.fromisoformat(raw)
         if start.minute % 15 != 0:
-            raise HTTPException(status_code=400, detail=f"Slot {raw} bukan pada sempadan 15 minit")
+            raise HTTPException(status_code=400, detail=f"Slot {raw} mesti bermula pada sela 15 minit.")
         if to_minutes(start) < open_min or to_minutes(start) + duration_min > close_min:
             continue
         valid.append(start)
@@ -119,11 +119,11 @@ def mass_book(
     today = today_myt(db)
 
     if date_end < date_begin:
-        raise HTTPException(status_code=400, detail="Tarikh mula mesti sebelum tarikh tamat")
+        raise HTTPException(status_code=400, detail="Tarikh tamat mesti selepas tarikh mula.")
     if date_begin < today:
-        raise HTTPException(status_code=400, detail="Tidak boleh menempah tarikh lalu")
+        raise HTTPException(status_code=400, detail="Tarikh lalu tidak boleh ditempah.")
     if not venue.active:
-        raise HTTPException(status_code=400, detail="Venue dijeda")
+        raise HTTPException(status_code=400, detail="Ruang ini tidak aktif.")
 
     slots = db.scalars(select(TimeSlot).order_by(TimeSlot.start_time)).all()
     all_bookings = db.execute(
@@ -182,9 +182,9 @@ def mass_book(
 def delete_reservation(db: Session, reservation_id, user_id, is_admin: bool = False) -> None:
     res = db.get(Reservation, reservation_id)
     if not res:
-        raise HTTPException(status_code=404, detail="Tempahan tidak ditemui")
+        raise HTTPException(status_code=404, detail="Tempahan tidak ditemui.")
     if not is_admin and res.user_id != user_id:
-        raise HTTPException(status_code=403, detail="Bukan tempahan anda")
+        raise HTTPException(status_code=403, detail="Anda tidak mempunyai kebenaran untuk membatalkan tempahan ini.")
     db.execute(delete(Reservation).where(Reservation.id == reservation_id))
     db.commit()
 

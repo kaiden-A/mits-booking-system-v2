@@ -28,7 +28,7 @@ export default function AdminNewsPage() {
 
   const handlePublish = () => {
     if (!title.trim() || !description.trim()) {
-      showToast('Lengkapkan notis', 'Tajuk dan penerangan diperlukan.', 'error')
+      showToast('Lengkapkan Notis', 'Tajuk dan keterangan diperlukan.', 'error')
       return
     }
     createNews.mutate(
@@ -39,29 +39,29 @@ export default function AdminNewsPage() {
           setTitle('')
           setCategory('Booking')
           setDescription('')
-          showToast('Notis diterbitkan', 'Kemas kini kini kelihatan di ruang kerja kampus.')
+          showToast('Notis Diterbitkan', 'Notis kini dipaparkan kepada pengguna.')
         },
-        onError: (error) => showToast('Tidak dapat menerbitkan', error.message, 'error'),
+        onError: (error) => showToast('Notis Tidak Dapat Diterbitkan', error.message, 'error'),
       }
     )
   }
 
   const handleDelete = (id: string) => {
     deleteNews.mutate(id, {
-      onSuccess: () => showToast('Notis dipadam', 'Notis tidak lagi kelihatan kepada pengguna.'),
-      onError: (error) => showToast('Tidak dapat memadam', error.message, 'error'),
+      onSuccess: () => showToast('Notis Dipadam', 'Notis tidak lagi dipaparkan kepada pengguna.'),
+      onError: (error) => showToast('Notis Tidak Dapat Dipadam', error.message, 'error'),
     })
   }
 
   return (
     <>
       <PageIntro
-        eyebrow="Komunikasi"
-        title="Notis kampus"
-        subtitle="Terbitkan kemas kini ringkas di tempat orang benar-benar melihatnya sebelum menempah."
+        eyebrow="Notis"
+        title="Notis dan Pengumuman"
+        subtitle="Terbitkan notis dan pengumuman untuk pengguna sistem."
         action={
           <button className="button-primary" type="button" onClick={() => setModalOpen(true)}>
-            <Icon name="fa-plus" /> Terbitkan notis
+            <Icon name="fa-plus" /> Terbitkan Notis
           </button>
         }
       />
@@ -89,12 +89,12 @@ export default function AdminNewsPage() {
           ))}
         </div>
       ) : (
-        <EmptyState title="Belum ada notis" text="Terbitkan kemas kini ringkas untuk memaklumkan kampus." />
+        <EmptyState title="Tiada Notis" text="Terbitkan notis untuk memaklumkan pengguna." />
       )}
       {modalOpen ? (
         <Modal
-          title="Terbitkan notis"
-          subtitle="Maklumkan kampus dengan kemas kini ringkas dan berguna."
+          title="Terbitkan Notis"
+          subtitle="Masukkan maklumat notis yang akan dipaparkan kepada pengguna."
           onClose={() => setModalOpen(false)}
           footer={
             <>
@@ -102,7 +102,7 @@ export default function AdminNewsPage() {
                 Batal
               </button>
               <button className="button-primary" type="button" disabled={createNews.isPending} onClick={handlePublish}>
-                <Icon name="fa-paper-plane" /> Terbitkan notis
+                <Icon name="fa-paper-plane" /> Terbitkan Notis
               </button>
             </>
           }
@@ -115,7 +115,7 @@ export default function AdminNewsPage() {
               <input
                 className="form-control"
                 id="news-title"
-                placeholder="Apa yang perlu orang tahu?"
+                placeholder="Masukkan tajuk notis"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
               />
@@ -139,12 +139,12 @@ export default function AdminNewsPage() {
             </div>
             <div>
               <label className="form-label" htmlFor="news-description">
-                Penerangan
+                Keterangan
               </label>
               <textarea
                 className="form-control"
                 id="news-description"
-                placeholder="Tambah butiran praktikal..."
+                placeholder="Masukkan keterangan notis..."
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
               />

@@ -174,11 +174,11 @@ def dev_test_email(
         booking_date=date.today().isoformat(),
         start_time="10:00",
         end_time="11:00",
-        reason="Ujian sistem emel DEV",
+        reason="Ujian sistem e-mel DEV",
     )
     result = notifier.deliver_html(
         user.email,
-        f"Ujian emel dev: {venue_name}",
+        f"Ujian e-mel dev: {venue_name}",
         html,
         to_name=user.name,
         tags=["dev_email_test"],

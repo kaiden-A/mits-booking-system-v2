@@ -163,9 +163,9 @@ export function SlotButton({
     status === 'booked'
       ? `Ditempah${owner ? ` · ${owner}` : ''}`
       : status === 'mine'
-        ? 'Tempahan anda'
+        ? 'Tempahan Anda'
         : status === 'past'
-          ? 'Sudah berlalu'
+          ? 'Telah Berlalu'
           : status === 'inactive'
             ? 'Tidak tersedia'
             : selected

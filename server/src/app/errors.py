@@ -102,7 +102,7 @@ async def validation_error_handler(
     return JSONResponse(
         status_code=422,
         content={
-            "error": "Pengesahan gagal: " + ("; ".join(problems) or "input tidak sah"),
+            "error": "Pengesahan gagal. Sila semak maklumat yang dimasukkan.",
             "detail": jsonable_encoder(raw_errors),
         },
     )

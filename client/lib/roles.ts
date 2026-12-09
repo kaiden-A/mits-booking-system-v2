@@ -1,9 +1,9 @@
 export const ADMIN_ROLES = ['admin_sekolah', 'super_admin']
 
 export const ROLE_LABELS: Record<string, string> = {
-  super_admin: 'Super admin',
-  admin_sekolah: 'Pentadbir sekolah',
-  guru_biasa: 'Guru biasa',
+  super_admin: 'Pentadbir Utama',
+  admin_sekolah: 'Pentadbir Sekolah',
+  guru_biasa: 'Guru',
 }
 
 export function hasAdminRole(roles: string[] | undefined | null): boolean {

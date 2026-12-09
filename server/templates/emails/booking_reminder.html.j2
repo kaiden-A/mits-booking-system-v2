@@ -8,32 +8,33 @@
             <tr>
               <td style="background:#0b3526;padding:22px 28px;">
                 <span style="color:#d7a63c;font-size:14px;font-weight:bold;">MITS Booking</span>
-                <span style="color:#abc8b9;font-size:11px;display:block;margin-top:2px;">Ruang kerja kampus</span>
+                <span style="color:#abc8b9;font-size:11px;display:block;margin-top:2px;">Sistem Tempahan Ruang</span>
               </td>
             </tr>
             <tr>
               <td style="padding:28px;">
-                <h1 style="margin:0 0 12px;color:#062218;font-size:20px;">Peringatan tempahan</h1>
+                <h1 style="margin:0 0 12px;color:#062218;font-size:20px;">Peringatan Tempahan</h1>
                 <p style="margin:0 0 16px;color:#66766d;font-size:14px;line-height:1.6;">
-                  Hai {{ user_name }}, sesi anda di <strong style="color:#14231c;">{{ venue_name }}</strong>
+                  Salam sejahtera, {{ user_name }},<br>
+                  Tempahan anda di <strong style="color:#14231c;">{{ venue_name }}</strong>
                   akan bermula tidak lama lagi.
                 </p>
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf4e3;border-radius:12px;padding:14px 18px;">
                   <tr>
                     <td style="color:#8a5a0a;font-size:13px;line-height:1.8;">
-                      <strong>Venue:</strong> {{ venue_name }}<br>
+                      <strong>Ruang:</strong> {{ venue_name }}<br>
                       <strong>Lokasi:</strong> {{ venue_location }}<br>
                       <strong>Tarikh:</strong> {{ booking_date }}<br>
                       <strong>Masa:</strong> {{ start_time }} &ndash; {{ end_time }}<br>
-                      <strong>Sebab:</strong> {{ reason }}
+                      <strong>Tujuan:</strong> {{ reason }}
                     </td>
                   </tr>
                 </table>
                 <p style="margin:20px 0 0;color:#14231c;font-size:14px;line-height:1.6;">
-                  Jangan lupa <strong>menandatangani buku kunci di pejabat</strong> sebelum menggunakan venue.
+                  Sila <strong>tandatangani buku kunci di pejabat</strong> sebelum menggunakan ruang.
                 </p>
                 <p style="margin:24px 0 0;color:#9aa69e;font-size:11px;line-height:1.6;">
-                  Ini ialah peringatan automatik daripada sistem tempahan MITS.
+                  Ini ialah e-mel automatik daripada Sistem Tempahan Ruang MITS. Sila jangan balas e-mel ini.
                 </p>
               </td>
             </tr>

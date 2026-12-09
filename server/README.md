@@ -43,8 +43,8 @@ recipient. The original recipient is never contacted in dev.
 
 The dev page also has:
 
-- **Hantar emel ujian** — renders the real reminder template through Brevo.
-- **Jalankan peringatan due** — runs the real notification query against the
+- **Hantar e-mel ujian** — renders the real reminder template through Brevo.
+- **Jalankan peringatan** — runs the real notification query against the
   dev database.
 
 ### Disable

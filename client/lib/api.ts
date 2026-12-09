@@ -151,7 +151,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     window.location.href = `/login?next=${encodeURIComponent(current)}`
   }
   if (!res.ok) {
-    let detail = `Permintaan gagal (${res.status})`
+    let detail = `Permintaan gagal (${res.status}). Sila cuba lagi.`
     try {
       const body = await res.json()
       if (typeof body?.error === 'string') detail = body.error

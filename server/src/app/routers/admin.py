@@ -97,10 +97,10 @@ def mass_booking(
 ):
     venue = db.get(Venue, payload.venue_id)
     if not venue:
-        raise HTTPException(status_code=404, detail="Venue tidak ditemui")
+        raise HTTPException(status_code=404, detail="Ruang tidak ditemui.")
     target_user = db.get(User, payload.user_id)
     if not target_user:
-        raise HTTPException(status_code=404, detail="Pengguna tidak ditemui")
+        raise HTTPException(status_code=404, detail="Pengguna tidak ditemui.")
     return bookings.mass_book(
         db, venue, target_user.id, payload.date_begin, payload.date_end, payload.duration_min, payload.reason
     )
@@ -189,7 +189,7 @@ def create_news(
     admin: Annotated[UserPrincipal, Depends(require_admin)] = None,
 ):
     if payload.category not in ("Booking", "Facilities", "General", "Event"):
-        raise HTTPException(status_code=400, detail="Kategori tidak sah")
+        raise HTTPException(status_code=400, detail="Kategori notis tidak sah.")
     news = News(title=payload.title, description=payload.description, category=payload.category)
     db.add(news)
     db.commit()
@@ -205,6 +205,6 @@ def delete_news(
 ):
     news = db.get(News, news_id)
     if not news:
-        raise HTTPException(status_code=404, detail="Notis tidak ditemui")
+        raise HTTPException(status_code=404, detail="Notis tidak ditemui.")
     db.delete(news)
     db.commit()

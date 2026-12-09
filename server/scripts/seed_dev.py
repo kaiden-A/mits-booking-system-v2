@@ -193,7 +193,7 @@ def seed_dev(db) -> None:
             due_start.date(),
             due_start.strftime("%H:%M"),
             due_end.strftime("%H:%M"),
-            "Ujian peringatan emel DEV",
+            "Ujian peringatan e-mel DEV",
         )
 
     # One unread notification for the bell, attached to a fixed booking (not
