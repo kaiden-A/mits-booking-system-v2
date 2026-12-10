@@ -35,13 +35,13 @@ export default function DashboardPage() {
             </Link>
           </div>
           <div className="hidden min-w-48 rounded-xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm sm:block">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-emerald-200/60">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-forest-100/60">
               Tempahan Seterusnya
             </p>
             <p className="mt-3 font-mono text-xl text-gold-500">
               {nextBooking ? timeRange(nextBooking.startTime, nextBooking.endTime) : '—'}
             </p>
-            <p className="mt-1 text-xs text-emerald-100/70">
+            <p className="mt-1 text-xs text-forest-100/70">
               {nextBooking ? nextBooking.venueName : 'Tiada tempahan akan datang'}
             </p>
           </div>

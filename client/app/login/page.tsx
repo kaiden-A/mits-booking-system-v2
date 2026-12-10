@@ -69,23 +69,23 @@ function LoginContent() {
             <span className="brand-mark">M</span>
             <div>
               <strong className="block text-sm">MITS Booking</strong>
-              <span className="block text-[10px] uppercase tracking-[0.18em] text-emerald-200/70">
+              <span className="block text-[10px] uppercase tracking-[0.18em] text-forest-100/70">
                 Sistem Tempahan Ruang Kampus
               </span>
             </div>
           </div>
           <div className="mt-28 max-w-lg">
-            <p className="eyebrow">Portal Tempahan Ruang</p>
+            <p className="hero-eyebrow">Portal Tempahan Ruang</p>
             <h1 className="mt-3 text-5xl font-extrabold leading-[1.03] tracking-[-0.07em] text-white">
               Tempah ruang untuk keperluan pengajaran dan pembelajaran.
             </h1>
-            <p className="mt-6 max-w-md text-sm leading-7 text-emerald-100/70">
+            <p className="mt-6 max-w-md text-sm leading-7 text-forest-100/70">
               Satu sistem untuk warga MITS menyemak ketersediaan ruang, membuat tempahan dan mengurus
               jadual.
             </p>
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 text-xs text-emerald-100/60">
+        <div className="grid grid-cols-3 gap-4 border-t border-white/10 pt-5 text-xs text-forest-100/60">
           <span>
             <strong className="block text-2xl text-gold-500">9</strong>Ruang
           </span>
@@ -126,13 +126,6 @@ function LoginContent() {
               Log Masuk dengan Akaun MITS
             </a>
           )}
-          {process.env.NEXT_PUBLIC_DEV_LOGIN === '1' ? (
-            <p className="mt-4 text-center text-[11px] text-slate-400">
-              <a className="font-bold text-forest-700 hover:underline" href="/dev/login">
-                Log masuk dev
-              </a>
-            </p>
-          ) : null}
           <p className="mt-8 text-center text-xs leading-6 text-slate-500">
             Pengesahan identiti dikendalikan oleh Zitadel.
             <br />

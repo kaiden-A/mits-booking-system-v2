@@ -13,7 +13,6 @@ from app.database import get_db
 from app.dependencies import UserPrincipal, get_current_user, get_zitadel
 from app.schemas.users import MeOut
 from app.services import security, sessions
-from app.services.dev_mode import DEV_COOKIE
 from app.services.users import upsert_user
 from app.services.zitadel import ZitadelClient, ZitadelError, role_keys
 from app.utils import local_path
@@ -79,8 +78,6 @@ def login(
         settings=settings,
         max_age=security.OAUTH_COOKIE_MAX_AGE,
     )
-    # A real Zitadel login must always use the production database.
-    security.clear_cookie(response, DEV_COOKIE, settings=settings)
     return response
 
 
@@ -206,7 +203,6 @@ def logout(
     target = _revoke_and_logout_url(request, db, settings, zitadel)
     response = RedirectResponse(target, status_code=302)
     security.clear_cookie(response, settings.session_cookie_name, settings=settings)
-    security.clear_cookie(response, DEV_COOKIE, settings=settings)
     return response
 
 
@@ -220,5 +216,4 @@ def logout_json(
     target = _revoke_and_logout_url(request, db, settings, zitadel)
     response = JSONResponse({"logoutUrl": target})
     security.clear_cookie(response, settings.session_cookie_name, settings=settings)
-    security.clear_cookie(response, DEV_COOKIE, settings=settings)
     return response

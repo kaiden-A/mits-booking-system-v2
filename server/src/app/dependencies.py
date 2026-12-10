@@ -9,7 +9,6 @@ from app.config import Settings, get_settings
 from app.database import get_db
 from app.models.users import User
 from app.services import sessions
-from app.services.dev_mode import is_dev_request
 from app.services.zitadel import ZitadelClient
 
 
@@ -46,12 +45,7 @@ def current_user(
     settings: Settings = Depends(get_settings),
 ) -> User | None:
     token = request.cookies.get(settings.session_cookie_name)
-    return sessions.session_user(
-        db,
-        token,
-        settings=settings,
-        rolling=not is_dev_request(request, settings),
-    )
+    return sessions.session_user(db, token, settings=settings)
 
 
 def get_current_user(user: User | None = Depends(current_user)) -> UserPrincipal:
