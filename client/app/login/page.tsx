@@ -1,6 +1,7 @@
 'use client'
 
 import { Suspense, useEffect, useState } from 'react'
+import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 import type { Me } from '@/lib/api'
@@ -65,14 +66,21 @@ function LoginContent() {
     <div className="min-h-dvh grid lg:grid-cols-[1.02fr_0.98fr]">
       <section className="hidden min-h-dvh overflow-hidden bg-forest-950 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-16">
         <div>
-          <div className="flex items-center gap-3">
-            <span className="brand-mark">M</span>
-            <div>
-              <strong className="block text-sm">MITS Booking</strong>
-              <span className="block text-[10px] uppercase tracking-[0.18em] text-forest-100/70">
-                Sistem Tempahan Ruang Kampus
+          <div className="flex items-start justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <span className="brand-mark">
+                <Image src="/logo.png" alt="" width={512} height={512} sizes="48px" priority />
               </span>
+              <div>
+                <strong className="block text-sm">MITS Booking</strong>
+                <span className="block text-[10px] uppercase tracking-[0.18em] text-forest-100/70">
+                  Sistem Tempahan Ruang Kampus
+                </span>
+              </div>
             </div>
+            <span className="login-crest">
+              <Image src="/misai-logo.png" alt="Logo MISAI" width={230} height={291} sizes="64px" priority />
+            </span>
           </div>
           <div className="mt-28 max-w-lg">
             <p className="hero-eyebrow">Portal Tempahan Ruang</p>
@@ -100,7 +108,9 @@ function LoginContent() {
       <main className="flex min-h-dvh items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md">
           <div className="mb-12 flex items-center gap-3 lg:hidden">
-            <span className="brand-mark">M</span>
+            <span className="brand-mark">
+              <Image src="/logo.png" alt="" width={512} height={512} sizes="48px" loading="eager" />
+            </span>
             <div>
               <strong className="block text-sm text-forest-950">MITS Booking</strong>
               <span className="block text-[10px] uppercase tracking-[0.18em] text-slate-500">
@@ -131,6 +141,19 @@ function LoginContent() {
             <br />
             Untuk bantuan, sila hubungi juruteknik sekolah.
           </p>
+          <div className="mt-8 flex items-center justify-center gap-3 border-t border-slate-200 pt-5 lg:hidden">
+            <span className="login-school-crest">
+              <Image src="/misai-logo.png" alt="Logo MISAI" width={230} height={291} sizes="34px" />
+            </span>
+            <span>
+              <strong className="block text-[11px] font-extrabold text-forest-950">
+                MISAI · Alam Impian Klang
+              </strong>
+              <span className="block text-[10px] uppercase tracking-[0.14em] text-slate-400">
+                Profesionalis Quranik
+              </span>
+            </span>
+          </div>
         </div>
       </main>
     </div>

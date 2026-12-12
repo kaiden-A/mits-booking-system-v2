@@ -115,7 +115,9 @@ a {
   z-index: 30;
   display: flex;
   width: 17.5rem;
+  height: 100dvh;
   min-height: 100dvh;
+  overflow-y: auto;
   flex-direction: column;
   justify-content: space-between;
   background: linear-gradient(165deg, var(--forest-900), var(--forest-950));
@@ -132,16 +134,18 @@ a {
 
 .brand-mark {
   display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgba(243, 223, 173, 0.6);
-  border-radius: 0.85rem;
-  background: linear-gradient(135deg, var(--gold-500), var(--gold-700));
-  color: var(--forest-950);
-  font-size: 1.25rem;
-  font-weight: 800;
-  box-shadow: 0 8px 24px rgba(215, 166, 60, 0.22);
+  filter: drop-shadow(0 6px 14px rgba(10, 3, 20, 0.32));
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .sidebar-brand strong {
@@ -227,10 +231,68 @@ a {
 }
 
 .sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 1rem 0.65rem 0;
   color: #a58fc4;
   font-size: 0.7rem;
+}
+
+.sidebar-footer p {
+  margin: 0;
+}
+
+.sidebar-crest {
+  display: grid;
+  width: 2.3rem;
+  height: 2.85rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: #fff;
+  padding: 0.16rem;
+  box-shadow: 0 5px 14px rgba(10, 3, 20, 0.3);
+}
+
+.sidebar-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.login-crest {
+  display: grid;
+  width: 4rem;
+  height: 4.7rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 0.28rem;
+  box-shadow: 0 12px 30px rgba(10, 3, 20, 0.35);
+}
+
+.login-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.login-school-crest {
+  display: grid;
+  width: 2.1rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.login-school-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .main-wrap {
@@ -254,6 +316,21 @@ a {
   color: var(--muted);
   font-size: 0.76rem;
   font-weight: 700;
+}
+
+.topbar-brand {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.topbar-logo {
+  display: none;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
 .topbar-title strong {
@@ -1064,6 +1141,10 @@ textarea.form-control {
     padding: 0.75rem 1rem;
   }
 
+  .topbar-logo {
+    display: block;
+  }
+
   .topbar-title {
     font-size: 0.68rem;
   }
@@ -1272,6 +1353,178 @@ textarea.form-control {
 
   .day-row .badge {
     align-self: flex-start;
+  }
+}
+
+.install-menu-row {
+  justify-content: flex-start;
+}
+
+.install-topbar-button {
+  display: none;
+}
+
+.install-card {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(215, 166, 60, 0.38);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, #fff, var(--forest-50));
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.install-card-logo {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+}
+
+.install-card-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.install-card-copy {
+  min-width: 0;
+  flex: 1 1 14rem;
+}
+
+.install-card-copy strong {
+  display: block;
+  color: var(--forest-950);
+  font-size: 0.82rem;
+  letter-spacing: -0.02em;
+}
+
+.install-card-copy span {
+  display: block;
+  margin-top: 0.12rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.install-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.install-card-actions .button-primary,
+.install-card-actions .button-quiet {
+  min-height: 2.4rem;
+  padding: 0.5rem 0.85rem;
+}
+
+.install-dialog-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.install-dialog-brand img {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+}
+
+.install-dialog-brand strong {
+  display: block;
+  color: var(--forest-950);
+  font-size: 0.9rem;
+  letter-spacing: -0.02em;
+}
+
+.install-dialog-brand span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.install-dialog-copy {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.install-steps {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.install-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--forest-50);
+  padding: 0.65rem 0.75rem;
+}
+
+.install-step-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--forest-700);
+  box-shadow: 0 3px 8px rgba(42, 13, 69, 0.08);
+}
+
+.install-step-copy strong {
+  display: block;
+  color: var(--forest-950);
+  font-size: 0.76rem;
+}
+
+.install-step-copy span {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.install-note {
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 767px) {
+  .topbar-actions .icon-button.install-topbar-button {
+    display: grid;
+  }
+
+  .install-card {
+    align-items: flex-start;
+    padding: 0.8rem 0.9rem;
+  }
+
+  .install-card-actions {
+    width: 100%;
+    justify-content: flex-end;
+    margin-left: 0;
   }
 }
 

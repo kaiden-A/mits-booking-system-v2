@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useCampusToday, useMyBookings, useVenues } from '@/lib/api'
 import { Badge, BookingCard, EmptyState, Icon, PageIntro, StatCard } from '@/components/ui'
+import { InstallAppCard } from '@/components/pwa-install'
 import { timeRange } from '@/lib/utils'
 
 export default function DashboardPage() {
@@ -24,6 +25,7 @@ export default function DashboardPage() {
         title="Selamat Datang"
         subtitle="Semak tempahan akan datang, ketersediaan ruang dan buat tempahan baharu."
       />
+      <InstallAppCard />
       <section className="hero-card mb-6">
         <div className="relative z-10 grid gap-7 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>

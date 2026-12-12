@@ -7,9 +7,18 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 const dmMono = DM_Mono({ weight: ['400', '500'], subsets: ['latin'], variable: '--font-dm-mono' })
 
 export const metadata: Metadata = {
+  applicationName: 'MITS Booking',
   title: 'MITS Booking | Sistem Tempahan Ruang',
   description:
     'Sistem tempahan ruang MITS untuk menyemak ketersediaan, membuat tempahan dan mengurus jadual ruang sekolah.',
+  appleWebApp: {
+    capable: true,
+    title: 'MITS Booking',
+    statusBarStyle: 'default',
+  },
+  other: {
+    'apple-mobile-web-app-capable': 'yes',
+  },
 }
 
 export const viewport = {

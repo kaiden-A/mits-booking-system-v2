@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
@@ -12,6 +13,7 @@ import {
 import { Icon } from '@/components/ui'
 import { Modal } from '@/components/modal'
 import { useToast } from '@/components/toast'
+import { InstallAppMenuRow, InstallAppNavItem, InstallAppTopbarButton } from '@/components/pwa-install'
 import { hasAdminRole } from '@/lib/roles'
 import { initials } from '@/lib/utils'
 
@@ -188,7 +190,9 @@ export function Shell({
       <aside className="sidebar" aria-label="Navigasi utama">
         <div>
           <Link className="sidebar-brand" href={admin ? '/admin' : '/dashboard'}>
-            <span className="brand-mark">M</span>
+            <span className="brand-mark">
+              <Image src="/logo.png" alt="" width={512} height={512} sizes="48px" priority />
+            </span>
             <span>
               <strong>MITS Booking</strong>
               <span>{admin ? 'Pentadbiran Sistem' : 'Sistem Tempahan Ruang'}</span>
@@ -231,6 +235,7 @@ export function Shell({
           ) : null}
           <p className="nav-label mt-8">Sokongan</p>
           <nav className="nav-list">
+            <InstallAppNavItem />
             <button
               className="nav-item w-full"
               type="button"
@@ -245,19 +250,28 @@ export function Shell({
             </a>
           </nav>
         </div>
-        <p className="sidebar-footer">
-          MITS · Alam Impian Klang
-          <br />
-          <span className="mono">sistem tempahan / 2026</span>
-        </p>
+        <div className="sidebar-footer">
+          <span className="sidebar-crest">
+            <Image src="/misai-logo.png" alt="Logo MISAI" width={230} height={291} sizes="37px" />
+          </span>
+          <p>
+            MITS · Alam Impian Klang
+            <br />
+            <span className="mono">sistem tempahan / 2026</span>
+          </p>
+        </div>
       </aside>
       <div className="main-wrap">
         <header className="topbar">
-          <div className="topbar-title">
-            <strong>{title}</strong>
-            <span>{subtitle || topSubtitle}</span>
+          <div className="topbar-brand">
+            <Image className="topbar-logo" src="/logo.png" alt="" width={512} height={512} sizes="32px" loading="eager" />
+            <div className="topbar-title">
+              <strong>{title}</strong>
+              <span>{subtitle || topSubtitle}</span>
+            </div>
           </div>
           <div className="topbar-actions">
+            <InstallAppTopbarButton />
             <NotificationBell />
             <Link className="avatar" href={admin ? '/admin/users' : '/profile'} aria-label="Buka profil">
               {avatarLabel}
@@ -295,6 +309,7 @@ export function Shell({
           onClose={() => setMoreOpen(false)}
         >
           <div className="grid gap-2">
+            <InstallAppMenuRow onDone={() => setMoreOpen(false)} />
             {moreItemsFor(admin, signedInIsAdmin).map((item) => (
               <Link key={item.key} className="nav-item" href={item.route} onClick={() => setMoreOpen(false)}>
                 <Icon name={item.icon} />
