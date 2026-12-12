@@ -117,7 +117,7 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
       {children}
       {open ? (
         <Modal
-          title="Pasang Aplikasi"
+          title="Muat Turun Aplikasi"
           subtitle="Akses MITS Booking dari skrin utama peranti anda."
           onClose={() => setOpen(false)}
         >
@@ -131,8 +131,8 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
           {canPrompt ? (
             <>
               <p className="install-dialog-copy">
-                Pasang sistem ini pada telefon atau komputer anda untuk akses lebih pantas dari skrin
-                utama.
+                Muat turun sistem ini pada telefon atau komputer anda untuk akses lebih pantas dari
+                skrin utama.
               </p>
               <button
                 className="button-primary mt-4 w-full"
@@ -141,13 +141,13 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
                 onClick={promptInstall}
               >
                 <Icon name={installing ? 'fa-spinner' : 'fa-download'} className={installing ? 'fa-spin' : ''} />
-                {installing ? 'Membuka dialog pemasangan…' : 'Pasang Sekarang'}
+                {installing ? 'Membuka dialog muat turun…' : 'Muat Turun Sekarang'}
               </button>
             </>
           ) : isIos ? (
             <>
               <p className="install-dialog-copy">
-                Ikut langkah berikut di Safari untuk memasang aplikasi:
+                Ikut langkah berikut di Safari untuk memuat turun aplikasi:
               </p>
               <ol className="install-steps">
                 <li>
@@ -182,7 +182,7 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
           ) : (
             <>
               <p className="install-dialog-copy">
-                Buka menu pelayar anda, kemudian pilih pilihan pemasangan:
+                Buka menu pelayar anda, kemudian pilih pilihan muat turun:
               </p>
               <ol className="install-steps">
                 <li>
@@ -199,7 +199,7 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
                     <Icon name="fa-download" />
                   </span>
                   <span className="install-step-copy">
-                    <strong>Pilih “Pasang aplikasi”</strong>
+                    <strong>Pilih “Muat turun aplikasi”</strong>
                     <span>Pada sesetengah pelayar, pilih “Tambah ke Skrin Utama”.</span>
                   </span>
                 </li>
@@ -207,8 +207,8 @@ export function PwaInstallProvider({ children }: { children: React.ReactNode }) 
             </>
           )}
           <p className="install-note">
-            Pemasangan memerlukan sambungan HTTPS. Jika pilihan tidak kelihatan, buka sistem melalui
-            Chrome, Edge atau Safari.
+            Proses muat turun memerlukan sambungan HTTPS. Jika pilihan tidak kelihatan, buka sistem
+            melalui Chrome, Edge atau Safari.
           </p>
         </Modal>
       ) : null}
@@ -229,7 +229,7 @@ export function InstallAppTopbarButton() {
     <button
       className="icon-button install-topbar-button"
       type="button"
-      aria-label="Pasang aplikasi"
+      aria-label="Muat turun aplikasi"
       onClick={openInstall}
     >
       <Icon name="fa-mobile-screen-button" />
@@ -243,7 +243,7 @@ export function InstallAppNavItem() {
   return (
     <button className="nav-item w-full" type="button" onClick={openInstall}>
       <Icon name="fa-mobile-screen-button" />
-      <span>Pasang Aplikasi</span>
+      <span>Muat Turun Aplikasi</span>
     </button>
   )
 }
@@ -261,7 +261,7 @@ export function InstallAppMenuRow({ onDone }: { onDone?: () => void }) {
       }}
     >
       <Icon name="fa-mobile-screen-button" />
-      Pasang Aplikasi
+      Muat Turun Aplikasi
     </button>
   )
 }
@@ -270,12 +270,12 @@ export function InstallAppCard() {
   const { ready, installed, cardDismissed, openInstall, dismissCard } = usePwaInstall()
   if (!ready || installed || cardDismissed) return null
   return (
-    <section className="install-card" aria-label="Pasang aplikasi">
+    <section className="install-card" aria-label="Muat turun aplikasi">
       <span className="install-card-logo">
         <Image src="/logo.png" alt="" width={512} height={512} sizes="42px" loading="eager" />
       </span>
       <div className="install-card-copy">
-        <strong>Pasang MITS Booking di telefon anda</strong>
+        <strong>Muat turun MITS Booking di telefon anda</strong>
         <span>Akses tempahan ruang terus dari skrin utama, tanpa membuka pelayar.</span>
       </div>
       <div className="install-card-actions">
@@ -283,7 +283,7 @@ export function InstallAppCard() {
           Nanti
         </button>
         <button className="button-primary" type="button" onClick={openInstall}>
-          <Icon name="fa-download" /> Pasang
+          <Icon name="fa-download" /> Muat Turun
         </button>
       </div>
     </section>

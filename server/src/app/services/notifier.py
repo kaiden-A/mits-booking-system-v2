@@ -24,6 +24,25 @@ logger = logging.getLogger(__name__)
 
 TEMPLATES_DIR = Path(__file__).resolve().parent.parent.parent.parent / "templates" / "emails"
 
+# =============================================================================
+# TODO(TEST ONLY): DELETE THIS BLOCK WHEN TESTING IS FINISHED.
+# @mitsai.com addresses are fake test accounts that do not exist. Redirect
+# their mail to a real inbox so booking and reminder emails can be verified.
+# =============================================================================
+TEST_RECIPIENT_DOMAIN = "@mitsai.com"
+TEST_RECIPIENT_REDIRECT = "kaidenadev@gmail.com"
+
+
+def _redirect_test_recipient(to_email: str) -> str:
+    if (to_email or "").strip().lower().endswith(TEST_RECIPIENT_DOMAIN):
+        return TEST_RECIPIENT_REDIRECT
+    return to_email
+
+
+# =============================================================================
+# END OF TEST-ONLY REDIRECT BLOCK.
+# =============================================================================
+
 _env = Environment(
     loader=FileSystemLoader(str(TEMPLATES_DIR)),
     autoescape=select_autoescape(["html"]),
@@ -47,8 +66,13 @@ def send_html(
     tags: list[str] | None = None,
 ) -> bool:
     settings = get_settings()
+    # TODO(TEST ONLY): remove this redirect when testing is finished.
+    recipient = _redirect_test_recipient(to_email)
+    if recipient != to_email:
+        logger.info("[email][TEST] redirected %s -> %s", to_email, recipient)
+
     if not settings.email_enabled or not settings.brevo_api_key:
-        logger.info("[email mock] to=%s subject=%r", to_email, subject)
+        logger.info("[email mock] to=%s subject=%r", recipient, subject)
         return True
 
     payload: dict[str, Any] = {
@@ -56,7 +80,7 @@ def send_html(
             email=settings.email_from,
             name=settings.email_from_name,
         ),
-        "to": [SendTransacEmailRequestToItem(email=to_email, name=to_name)],
+        "to": [SendTransacEmailRequestToItem(email=recipient, name=to_name)],
         "subject": subject,
         "html_content": html_content,
     }
@@ -74,5 +98,5 @@ def send_html(
         logger.warning("[email] Brevo send error: %s", exc)
         return False
 
-    logger.info("[email] sent %s to %s", response.message_id, to_email)
+    logger.info("[email] sent %s to %s", response.message_id, recipient)
     return True

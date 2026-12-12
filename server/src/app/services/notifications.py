@@ -1,4 +1,5 @@
-from datetime import datetime, timedelta, timezone
+import logging
+from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
 from fastapi import HTTPException
@@ -13,11 +14,14 @@ from app.models.users import User
 from app.models.venues import Venue
 from app.services import notifier
 
+logger = logging.getLogger(__name__)
+
 TITLE = "Peringatan Tempahan"
 MESSAGE = (
     "Tempahan anda di {venue} akan bermula pada {start}. Sila tandatangani buku kunci "
     "di pejabat sebelum menggunakan ruang."
 )
+CONFIRMED_TITLE = "Tempahan Disahkan"
 
 
 def _due_bookings(db: Session, now: datetime) -> list[tuple[Reservation, User, Venue]]:
@@ -99,6 +103,133 @@ def compute_due(db: Session, now: datetime | None = None) -> dict[str, Any]:
 
     db.commit()
     return {"created": created, "sent": sent, "skipped": skipped}
+
+
+def send_booking_confirmation(
+    db: Session,
+    user: User,
+    venue: Venue,
+    booking_date: date,
+    reason: str,
+    slots: list[dict[str, Any]],
+) -> bool:
+    """Email one summary for every reservation created by a single booking action."""
+    if not slots:
+        return False
+
+    now = datetime.now(timezone.utc)
+    date_text = booking_date.isoformat()
+    try:
+        html_content = notifier.render_template(
+            "booking_confirmed.html.j2",
+            user_name=user.name,
+            venue_name=venue.name,
+            venue_location=venue.location,
+            booking_date=date_text,
+            reason=reason,
+            slots=slots,
+        )
+    except Exception:
+        logger.exception("[email] failed to render booking confirmation")
+        return False
+
+    email_ok = notifier.send_html(
+        user.email,
+        f"Tempahan Disahkan: {venue.name} pada {date_text}",
+        to_name=user.name,
+        tags=["booking_confirmed"],
+        html_content=html_content,
+    )
+
+    for slot in slots:
+        db.execute(
+            insert(Notification)
+            .values(
+                user_id=user.id,
+                booking_id=slot["id"],
+                type="booking_confirmed",
+                title=CONFIRMED_TITLE,
+                message=(
+                    f"Tempahan anda di {venue.name} pada {date_text} "
+                    f"({slot['start']}–{slot['end']}) telah disahkan."
+                ),
+                scheduled_for=now,
+                sent_at=now if email_ok else None,
+            )
+            .on_conflict_do_nothing(index_elements=["booking_id", "type"])
+        )
+    db.commit()
+    return email_ok
+
+
+def send_booking_cancellation(
+    user: User,
+    venue: Venue,
+    booking_date: date,
+    start_time: str,
+    end_time: str,
+    reason: str,
+) -> bool:
+    date_text = booking_date.isoformat()
+    try:
+        html_content = notifier.render_template(
+            "booking_cancelled.html.j2",
+            user_name=user.name,
+            venue_name=venue.name,
+            venue_location=venue.location,
+            booking_date=date_text,
+            start_time=start_time,
+            end_time=end_time,
+            reason=reason,
+        )
+    except Exception:
+        logger.exception("[email] failed to render booking cancellation")
+        return False
+
+    return notifier.send_html(
+        user.email,
+        f"Tempahan Dibatalkan: {venue.name} pada {date_text}",
+        to_name=user.name,
+        tags=["booking_cancelled"],
+        html_content=html_content,
+    )
+
+
+def send_bulk_booking_confirmation(
+    user: User,
+    venue: Venue,
+    date_begin: date,
+    date_end: date,
+    duration_min: int,
+    reason: str,
+    created_count: int,
+) -> bool:
+    """Email one digest for an admin mass-booking run instead of one mail per slot."""
+    begin_text = date_begin.isoformat()
+    end_text = date_end.isoformat()
+    try:
+        html_content = notifier.render_template(
+            "booking_confirmed_bulk.html.j2",
+            user_name=user.name,
+            venue_name=venue.name,
+            venue_location=venue.location,
+            date_begin=begin_text,
+            date_end=end_text,
+            duration_min=duration_min,
+            reason=reason,
+            created_count=created_count,
+        )
+    except Exception:
+        logger.exception("[email] failed to render bulk booking confirmation")
+        return False
+
+    return notifier.send_html(
+        user.email,
+        f"Tempahan Pukal Disahkan: {venue.name} ({begin_text} – {end_text})",
+        to_name=user.name,
+        tags=["booking_confirmed_bulk"],
+        html_content=html_content,
+    )
 
 
 def list_for_user(db: Session, user_id) -> list[dict[str, Any]]:

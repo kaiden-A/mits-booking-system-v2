@@ -14,7 +14,7 @@ import { Icon } from '@/components/ui'
 import { Modal } from '@/components/modal'
 import { useToast } from '@/components/toast'
 import { InstallAppMenuRow, InstallAppNavItem, InstallAppTopbarButton } from '@/components/pwa-install'
-import { hasAdminRole } from '@/lib/roles'
+import { hasAdminRole, roleLabel } from '@/lib/roles'
 import { initials } from '@/lib/utils'
 
 interface NavItem {
@@ -174,6 +174,11 @@ export function Shell({
   const topSubtitle = admin ? 'Pentadbiran dan akses' : 'Tempahan ruang kampus'
   const avatarLabel = me?.name ? initials(me.name) : 'AR'
   const signedInIsAdmin = hasAdminRole(me?.roles)
+  const primaryRole =
+    me?.roles?.find((role) => role === 'super_admin') ??
+    me?.roles?.find((role) => role === 'admin_sekolah') ??
+    me?.roles?.[0]
+  const accountRole = primaryRole ? roleLabel(primaryRole) : 'Pengguna'
 
   // UX only: every /api/admin route still enforces the role server-side.
   useEffect(() => {
@@ -191,7 +196,7 @@ export function Shell({
         <div>
           <Link className="sidebar-brand" href={admin ? '/admin' : '/dashboard'}>
             <span className="brand-mark">
-              <Image src="/logo.png" alt="" width={512} height={512} sizes="48px" priority />
+              <Image src="/misai-logo.png" alt="Logo MISAI" width={230} height={291} sizes="48px" priority />
             </span>
             <span>
               <strong>MITS Booking</strong>
@@ -244,21 +249,35 @@ export function Shell({
               <Icon name="fa-circle-question" />
               <span>Bantuan</span>
             </button>
-            <a className="nav-item" href="/api/auth/logout">
-              <Icon name="fa-arrow-right-from-bracket" />
-              <span>Log Keluar</span>
-            </a>
           </nav>
         </div>
-        <div className="sidebar-footer">
-          <span className="sidebar-crest">
-            <Image src="/misai-logo.png" alt="Logo MISAI" width={230} height={291} sizes="37px" />
-          </span>
-          <p>
-            MITS · Alam Impian Klang
-            <br />
-            <span className="mono">sistem tempahan / 2026</span>
-          </p>
+        <div className="sidebar-bottom">
+          <div className="sidebar-footer">
+            <p>
+              MITS · Alam Impian Klang
+              <br />
+              <span className="mono">sistem tempahan / 2026</span>
+            </p>
+          </div>
+          <div className="sidebar-account">
+            <Link className="sidebar-account-main" href={admin ? '/admin/users' : '/profile'}>
+              <span className="avatar sidebar-account-avatar" aria-hidden="true">
+                {avatarLabel}
+              </span>
+              <span className="sidebar-account-copy">
+                <strong>{me?.name ?? 'Pengguna MITS'}</strong>
+                <span>{accountRole}</span>
+              </span>
+            </Link>
+            <a
+              className="sidebar-logout"
+              href="/api/auth/logout"
+              aria-label="Log keluar"
+              title="Log keluar"
+            >
+              <Icon name="fa-arrow-right-from-bracket" />
+            </a>
+          </div>
         </div>
       </aside>
       <div className="main-wrap">
@@ -273,9 +292,6 @@ export function Shell({
           <div className="topbar-actions">
             <InstallAppTopbarButton />
             <NotificationBell />
-            <Link className="avatar" href={admin ? '/admin/users' : '/profile'} aria-label="Buka profil">
-              {avatarLabel}
-            </Link>
           </div>
         </header>
         <main id="main-content" className="page-content">
@@ -316,6 +332,10 @@ export function Shell({
                 <span>{item.label}</span>
               </Link>
             ))}
+            <a className="nav-item" href="/api/auth/logout">
+              <Icon name="fa-arrow-right-from-bracket" />
+              <span>Log Keluar</span>
+            </a>
           </div>
         </Modal>
       ) : null}

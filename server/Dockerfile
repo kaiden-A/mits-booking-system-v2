@@ -8,6 +8,7 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 COPY pyproject.toml uv.lock alembic.ini ./
 COPY alembic/ alembic/
 COPY scripts/ scripts/
+COPY templates/ templates/
 COPY src/ src/
 
 RUN uv sync --frozen --no-dev --no-install-project

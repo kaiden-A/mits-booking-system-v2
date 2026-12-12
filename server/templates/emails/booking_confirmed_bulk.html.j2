@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ms">
+  <body style="margin:0;padding:0;background:#f7f5fa;font-family:Arial,Helvetica,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f5fa;padding:24px 0;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e5dfec;">
+            <tr>
+              <td style="background:#54208c;padding:22px 28px;">
+                <span style="color:#d7a63c;font-size:14px;font-weight:bold;">MITS Booking</span>
+                <span style="color:#cdb9e8;font-size:11px;display:block;margin-top:2px;">Sistem Tempahan Ruang</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:28px;">
+                <h1 style="margin:0 0 12px;color:#2a0d45;font-size:20px;">Tempahan Pukal Disahkan</h1>
+                <p style="margin:0 0 16px;color:#6b6375;font-size:14px;line-height:1.6;">
+                  Assalamualaikum, {{ user_name }},<br>
+                  Pentadbir sekolah telah mencipta {{ created_count }} tempahan untuk anda.
+                </p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fbf4e3;border-radius:12px;padding:14px 18px;">
+                  <tr>
+                    <td style="color:#8a5a0a;font-size:13px;line-height:1.8;">
+                      <strong>Ruang:</strong> {{ venue_name }}<br>
+                      <strong>Lokasi:</strong> {{ venue_location }}<br>
+                      <strong>Tarikh:</strong> {{ date_begin }} hingga {{ date_end }}<br>
+                      <strong>Tempoh setiap slot:</strong> {{ duration_min }} minit<br>
+                      <strong>Tujuan:</strong> {{ reason }}
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin:20px 0 0;color:#1b1325;font-size:14px;line-height:1.6;">
+                  Sila semak jadual anda untuk butiran penuh setiap slot. Sila
+                  <strong>tandatangani buku kunci di pejabat</strong> sebelum menggunakan ruang.
+                </p>
+                <p style="margin:24px 0 0;color:#9c94a6;font-size:11px;line-height:1.6;">
+                  Ini ialah e-mel automatik daripada Sistem Tempahan Ruang MITS. Sila jangan balas e-mel ini.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
