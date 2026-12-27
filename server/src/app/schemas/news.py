@@ -16,3 +16,7 @@ class NewsIn(CamelModel):
     title: str
     description: str
     category: str
+
+
+class NewsCreatedOut(NewsOut):
+    emailed_count: int

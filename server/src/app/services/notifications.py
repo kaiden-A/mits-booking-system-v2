@@ -232,6 +232,56 @@ def send_bulk_booking_confirmation(
     )
 
 
+ANNOUNCEMENT_CATEGORY_LABELS = {
+    "Booking": "Tempahan",
+    "Facilities": "Kemudahan",
+    "General": "Umum",
+    "Event": "Acara",
+}
+
+
+def broadcast_announcement(
+    db: Session,
+    title: str,
+    description: str,
+    category: str,
+) -> int:
+    """Email every active user about a newly published announcement."""
+    users = db.execute(
+        select(User.name, User.email)
+        .where(User.is_active.is_(True))
+        .order_by(User.created_at)
+    ).all()
+    if not users:
+        return 0
+
+    category_label = ANNOUNCEMENT_CATEGORY_LABELS.get(category, category)
+    subject = f"Notis {category_label}: {title}"
+    messages: list[dict[str, Any]] = []
+    for name, email in users:
+        try:
+            html_content = notifier.render_template(
+                "announcement.html.j2",
+                user_name=name,
+                title=title,
+                description=description,
+                category_label=category_label,
+            )
+        except Exception:
+            logger.exception("[email] failed to render announcement for %s", email)
+            continue
+        messages.append(
+            {
+                "to_email": email,
+                "to_name": name,
+                "subject": subject,
+                "html_content": html_content,
+            }
+        )
+
+    return notifier.send_bulk_html(messages, tags=["announcement"])
+
+
 def list_for_user(db: Session, user_id) -> list[dict[str, Any]]:
     rows = db.scalars(
         select(Notification)

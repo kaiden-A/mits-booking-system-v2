@@ -75,6 +75,10 @@ export interface NewsItem {
   createdAt: string
 }
 
+export interface CreatedNewsItem extends NewsItem {
+  emailedCount: number
+}
+
 export interface UserInfo {
   id: string
   name: string
@@ -372,7 +376,7 @@ export function useCreateNews() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (input: { title: string; description: string; category: string }) =>
-      request<NewsItem>('admin/news', { method: 'POST', body: JSON.stringify(input) }),
+      request<CreatedNewsItem>('admin/news', { method: 'POST', body: JSON.stringify(input) }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['news'] }),
   })
 }

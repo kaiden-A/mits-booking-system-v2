@@ -34,12 +34,17 @@ export default function AdminNewsPage() {
     createNews.mutate(
       { title: title.trim(), description: description.trim(), category },
       {
-        onSuccess: () => {
+        onSuccess: (created) => {
           setModalOpen(false)
           setTitle('')
           setCategory('Booking')
           setDescription('')
-          showToast('Notis Diterbitkan', 'Notis kini dipaparkan kepada pengguna.')
+          showToast(
+            'Notis Diterbitkan',
+            created.emailedCount > 0
+              ? `Notis kini dipaparkan dan e-mel dihantar kepada ${created.emailedCount} pengguna.`
+              : 'Notis kini dipaparkan kepada pengguna.'
+          )
         },
         onError: (error) => showToast('Notis Tidak Dapat Diterbitkan', error.message, 'error'),
       }
@@ -94,7 +99,7 @@ export default function AdminNewsPage() {
       {modalOpen ? (
         <Modal
           title="Terbitkan Notis"
-          subtitle="Masukkan maklumat notis yang akan dipaparkan kepada pengguna."
+          subtitle="Notis akan dipaparkan kepada pengguna dan dihantar melalui e-mel kepada semua pengguna aktif."
           onClose={() => setModalOpen(false)}
           footer={
             <>

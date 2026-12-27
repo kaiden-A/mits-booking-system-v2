@@ -1,3 +1,4 @@
+import logging
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -11,14 +12,16 @@ from app.models.reservations import Reservation
 from app.models.users import User
 from app.models.venues import Venue
 from app.schemas.admin import AdminOverviewOut
-from app.schemas.news import NewsIn, NewsOut
+from app.schemas.news import NewsCreatedOut, NewsIn, NewsOut
 from app.schemas.reservations import AdminReservationOut, MassBookingIn, MassBookingResult
 from app.schemas.users import UserOut, UserStatusIn
 from app.schemas.venues import VenueCreateIn, VenueOut, VenueStatusIn
-from app.services import availability, bookings
+from app.services import availability, bookings, notifications
 from app.services.users import set_user_active
 from app.services.venues import get_venue, list_venues
 from app.services import users as users_service
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -182,7 +185,7 @@ def list_news(
     ]
 
 
-@router.post("/news", response_model=NewsOut, status_code=status.HTTP_201_CREATED)
+@router.post("/news", response_model=NewsCreatedOut, status_code=status.HTTP_201_CREATED)
 def create_news(
     payload: NewsIn,
     db: Annotated[Session, Depends(get_db)] = None,
@@ -194,7 +197,23 @@ def create_news(
     db.add(news)
     db.commit()
     db.refresh(news)
-    return {"id": news.id, "title": news.title, "description": news.description, "category": news.category, "created_at": news.created_at}
+
+    emailed_count = 0
+    try:
+        emailed_count = notifications.broadcast_announcement(
+            db, news.title, news.description, news.category
+        )
+    except Exception:
+        logger.exception("announcement email broadcast failed for news %s", news.id)
+
+    return {
+        "id": news.id,
+        "title": news.title,
+        "description": news.description,
+        "category": news.category,
+        "created_at": news.created_at,
+        "emailed_count": emailed_count,
+    }
 
 
 @router.delete("/news/{news_id}", status_code=status.HTTP_204_NO_CONTENT)
