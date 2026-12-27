@@ -14,6 +14,7 @@ class User(Base):
         Uuid, primary_key=True, default=uuid.uuid4, server_default=text("gen_random_uuid()")
     )
     zitadel_sub: Mapped[str] = mapped_column(Text, unique=True, nullable=False, index=True)
+    legacy_v1_id: Mapped[str | None] = mapped_column(Text, nullable=True, unique=True, index=True)
     email: Mapped[str] = mapped_column(Text, nullable=False)
     name: Mapped[str] = mapped_column(Text, nullable=False)
     roles: Mapped[str] = mapped_column(Text, nullable=False, default="", server_default=text("''"))

@@ -1,4 +1,5 @@
 sample
+exports/
 
 .env
 node_modules/

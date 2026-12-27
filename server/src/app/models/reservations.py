@@ -23,6 +23,7 @@ class Reservation(Base):
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid, primary_key=True, default=uuid.uuid4, server_default=text("gen_random_uuid()")
     )
+    legacy_v1_id: Mapped[str | None] = mapped_column(Text, nullable=True, unique=True, index=True)
     venue_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("venues.id", ondelete="CASCADE"), nullable=False, index=True
     )
